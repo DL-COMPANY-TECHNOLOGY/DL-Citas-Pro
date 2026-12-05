@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DL CITAS PRO · Tu agenda llena, sin inasistencias</title>
+<meta name="description" content="DL CITAS PRO: agenda de citas, pacientes y recordatorios por WhatsApp para consultorios, odontología, fisioterapia, estética, uñas, barberías y más. Una app de DL COMPANY -TECHNOLOGY-.">
+<meta name="theme-color" content="#1e40af">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DL CITAS PRO">
+<meta property="og:title" content="DL CITAS PRO · Tu agenda llena, sin inasistencias">
+<meta property="og:description" content="Agenda tus citas, recuerda a tus pacientes por WhatsApp con un toque y deja de perder plata por los que no llegan.">
+<meta property="og:image" content="icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#ffffff;--ink:#0f2419;--mid:#4d6157;--low:#7b8d84;--line:#e2e8f0;--soft:#eff6ff;--green:#16a34a;--teal:#1d4ed8;--amber:#f59e0b;--red:#dc2626;--orange:#ea580c;--shadow:0 6px 20px rgba(15,36,25,.07);--in:#f6f8fc}
+body.dark{--bg:#070b14;--card:#0f1626;--ink:#eef2ff;--mid:#a5b4cc;--low:#71809a;--line:#1e293b;--soft:#132042;--shadow:0 6px 20px rgba(0,0,0,.35);--in:#0b1220}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.45;padding-bottom:calc(78px + env(safe-area-inset-bottom));transition:background .25s}
+button,input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+/* Encabezado */
+header.top{position:sticky;top:0;z-index:30;background:linear-gradient(135deg,#1e40af,#0891b2);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;box-shadow:0 4px 18px rgba(29,78,216,.25)}
+.topin{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.topin img{width:38px;height:38px;border-radius:11px;background:#fff2}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:16px;font-weight:900;letter-spacing:.6px;line-height:1.1}
+.brand small{display:block;font-size:11.5px;opacity:.88;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpill{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.hpill.ic{padding:6px 9px}
+.sync{font-size:10.5px;font-weight:800;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 7px;margin-left:4px;vertical-align:middle}
+main{max-width:620px;margin:0 auto;padding:14px 14px 6px}
+/* Tarjetas */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:0 0 12px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:16px;font-weight:900;display:flex;align-items:center;gap:6px}
+.card h3 .more{margin-left:auto;font-size:12px;color:var(--teal);font-weight:800;background:none;border:0;cursor:pointer;padding:0}
+body.dark .card h3 .more{color:#93c5fd}
+.hello{margin:2px 2px 12px}
+.hello h2{margin:0;font-size:21px;font-weight:900}
+.hello p{margin:2px 0 0;color:var(--mid);font-size:13.5px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow);cursor:pointer;text-align:left}
+.kpi .n{font-size:26px;font-weight:900;line-height:1}
+.kpi .t{font-size:12.5px;color:var(--mid);font-weight:800;margin-top:4px}
+.kpi.r .n{color:var(--red)} .kpi.o .n{color:var(--orange)} .kpi.g .n{color:var(--green)} .kpi.b .n{color:var(--teal)}
+body.dark .kpi.b .n{color:#93c5fd}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.qb{border:0;border-radius:16px;padding:12px 6px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-weight:800;font-size:12.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.qb span{font-size:24px}
+/* Botones */
+.btn{border:0;border-radius:14px;padding:12px 14px;font-weight:900;font-size:14.5px;background:var(--teal);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn:disabled{opacity:.55}
+.btn.wide{width:100%}
+.btn.sm{padding:8px 11px;font-size:13px;border-radius:11px}
+.btn.ghost{background:var(--in);color:var(--ink);border:1px solid var(--line)}
+.btn.teal{background:var(--teal)}
+.btn.gold{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.btn.wa{background:#22c55e}
+.btn.red{background:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* Listas */
+.li{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0}
+.li .em{width:42px;height:42px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:23px;flex:none}
+.li .tx{flex:1;min-width:0;cursor:pointer}
+.li .tx b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .tx small{display:block;color:var(--mid);font-size:12.5px}
+.qty{display:flex;align-items:center;gap:4px;flex:none}
+.qty button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--in);font-size:18px;font-weight:900;cursor:pointer;line-height:1}
+.qty .v{min-width:44px;text-align:center;font-weight:900;font-size:14px}
+.qty .v small{display:block;font-size:10.5px;color:var(--low);font-weight:800}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:900;margin-right:4px}
+.tag.r{background:#fee2e2;color:#b91c1c}.tag.o{background:#ffedd5;color:#c2410c}.tag.y{background:#fef3c7;color:#a16207}.tag.g{background:#dcfce7;color:#15803d}.tag.b{background:#ccfbf1;color:#0f766e}.tag.k{background:var(--in);color:var(--mid);border:1px solid var(--line)}
+.empty{text-align:center;color:var(--mid);padding:18px 8px}
+.empty .big{font-size:46px}
+.search{display:flex;gap:8px;margin-bottom:10px}
+.in{width:100%;border:1px solid var(--line);background:var(--in);border-radius:13px;padding:11px 12px;font-size:15px;outline:none}
+.in:focus{border-color:var(--teal)}
+.fl{display:block;font-size:12.5px;font-weight:900;color:var(--mid);margin:10px 2px 5px}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:800;cursor:pointer}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.hint{color:var(--mid);font-size:13.5px;margin:4px 0 10px}
+.fab{position:fixed;right:max(16px,calc(50% - 294px));bottom:calc(88px + env(safe-area-inset-bottom));z-index:25;width:58px;height:58px;border-radius:20px;border:0;background:linear-gradient(135deg,#1e40af,#0891b2);color:#fff;font-size:30px;font-weight:900;box-shadow:0 10px 24px rgba(29,78,216,.4);cursor:pointer}
+/* Mercado */
+.mk{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line)}
+.mk:first-of-type{border-top:0}
+.ck{width:30px;height:30px;border-radius:10px;border:2px solid var(--green);background:transparent;flex:none;cursor:pointer;font-size:17px;color:#fff;font-weight:900}
+.mk.ok .ck{background:var(--green)}
+.mk.ok .tx b{text-decoration:line-through;opacity:.6}
+.mk .tx{flex:1;min-width:0;cursor:pointer}
+.mk .tx b{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk .tx small{color:var(--mid);font-size:12.5px}
+.mk .pr{font-weight:900;font-size:13.5px;color:var(--teal);flex:none}
+body.dark .mk .pr{color:#93c5fd}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px;margin:8px 0;font-weight:800;font-size:13.5px}
+.tot b{font-size:18px}
+.addrow{display:flex;gap:8px;margin-bottom:10px}
+/* Barra de planes */
+.planbar{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fde68a;border-radius:18px;padding:12px 14px;margin:6px 0 14px;color:#7c2d12}
+body.dark .planbar{background:linear-gradient(135deg,#2a1a07,#2b2008);border-color:#5b4310;color:#fde68a}
+.planbar div{flex:1}.planbar b{display:block;font-weight:900}.planbar span{font-size:12.5px;opacity:.85}
+.pend{background:#fef3c7;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:8px 0}
+.okbox{background:#dcfce7;border:1px solid #86efac;color:#166534;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:8px 0}
+body.dark .pend{background:#2b2008;border-color:#5b4310;color:#fde68a}
+body.dark .okbox{background:#0f2a1f;border-color:#166534;color:#bbf7d0}
+/* Navegación inferior */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+nav.tabs .in2{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs button{border:0;background:none;padding:5px 2px;border-radius:12px;font-size:11px;font-weight:800;color:var(--low);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
+nav.tabs button span{font-size:21px;filter:grayscale(.6);opacity:.75}
+nav.tabs button.on{color:var(--teal);background:var(--soft)}
+body.dark nav.tabs button.on{color:#93c5fd}
+nav.tabs button.on span{filter:none;opacity:1}
+nav.tabs i{position:absolute;top:1px;right:calc(50% - 22px);background:var(--red);color:#fff;font-style:normal;font-size:10px;font-weight:900;border-radius:999px;padding:0 5px;min-width:16px;line-height:16px}
+/* Bienvenida */
+.welcome{text-align:center;padding:10px 4px}
+.welcome img{width:96px;height:96px;border-radius:26px;box-shadow:0 12px 30px rgba(29,78,216,.3);margin:8px auto 10px;display:block}
+.welcome h1{margin:0;font-size:25px;font-weight:900}
+.welcome .sub{color:var(--mid);margin:6px auto 16px;max-width:420px}
+.wsteps{display:grid;gap:8px;text-align:left;margin:0 0 16px}
+.wsteps div{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:700}
+.wsteps span{font-size:22px}
+/* Hoja inferior */
+.scrim{position:fixed;inset:0;background:rgba(3,10,7,.55);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.scrim.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .22s ease}
+.sheet h3{margin:0 0 6px;font-size:19px;font-weight:900}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.acts{display:flex;gap:8px;margin-top:14px}.acts>*{flex:1}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.cg{border:1px solid var(--line);background:var(--in);border-radius:13px;padding:8px 4px;font-size:12px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15;text-align:center}
+.cg span{font-size:24px}
+.cg.on{border-color:var(--green);background:var(--soft);box-shadow:inset 0 0 0 2px var(--green)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.plan{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--in)}
+.plan.pro{border:2px solid var(--amber);background:linear-gradient(180deg,#fffbeb,var(--in))}
+body.dark .plan.pro{background:linear-gradient(180deg,#2a1d07,var(--in))}
+.plan h5{margin:0;font-size:15px;font-weight:900}
+.plan .pr{font-size:21px;font-weight:900;margin:4px 0 6px}
+.plan .pr small{display:block;font-size:11px;color:var(--mid);font-weight:800}
+.plan ul{margin:0;padding:0;list-style:none;font-size:12.5px}
+.plan li{padding:2px 0}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:21px;font-weight:900;letter-spacing:2px;text-align:center;background:var(--soft);border:2px dashed var(--teal);border-radius:14px;padding:12px;margin:8px 0}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#0e7490)}
+/* Panel de administrador */
+.adm{position:fixed;inset:0;z-index:55;background:var(--bg);display:none;flex-direction:column}
+.adm.on{display:flex}
+.admhead{background:linear-gradient(135deg,#0b0d11,#1f2937);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 0 4px}
+.admin2{max-width:620px;margin:0 auto;padding:0 14px;display:flex;align-items:center;gap:10px}
+.admin2 b{flex:1;font-size:16px;font-weight:900}
+.admhead .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#e2e8f0}
+.admhead .chip.on{background:#fbbf24;border-color:#fbbf24;color:#1f2937}
+.admbody{flex:1;overflow:auto;width:100%;max-width:620px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
+/* Guía */
+.tour{position:fixed;inset:0;z-index:100;display:none}
+.tour.on{display:block}
+.tblock{position:absolute;inset:0}
+.tspot{position:absolute;border-radius:16px;box-shadow:0 0 0 9999px rgba(3,12,8,.74);border:2px solid #fbbf24;transition:all .3s;pointer-events:none}
+.tspot.none{width:0;height:0;left:50%;top:40%;border:0}
+.tvoz{position:absolute;right:12px;top:12px;border:0;background:#e0ebff;border-radius:10px;width:34px;height:34px;font-size:16px;cursor:pointer}
+.tbar{height:3px;background:#e6efe9;border-radius:2px;margin-top:10px;overflow:hidden}.tbar i{display:block;height:100%;width:0;background:#2563eb}
+.ttip{position:absolute;left:12px;right:12px;max-width:420px;margin:0 auto;background:#fff;color:#0f2419;border-radius:20px;padding:16px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:top .3s}
+.ttip .tstep{font-size:11px;font-weight:900;color:#1d4ed8;letter-spacing:1px;text-transform:uppercase}
+.ttip h5{margin:4px 0 6px;font-size:18px;font-weight:900}
+.ttip .big{font-size:42px;text-align:center;margin:4px 0}
+.ttip p{margin:0;font-size:14.5px;line-height:1.5;color:#3d5148}
+.tacts{display:flex;align-items:center;gap:8px;margin-top:14px}
+.tskip{margin-right:auto;background:none;border:0;color:#7b8d84;font-weight:800;font-size:13px;cursor:pointer;padding:6px 0}
+.tb{border:0;border-radius:12px;padding:10px 14px;font-weight:900;background:#eff6ff;color:#1d4ed8;cursor:pointer}
+.tb.tn{background:#2563eb;color:#fff;margin-left:auto}
+.tdots{display:flex;justify-content:center;gap:5px;margin-top:10px}
+.tdots i{width:6px;height:6px;border-radius:50%;background:#d1e0d6}
+.tdots i.on{background:#2563eb;width:16px;border-radius:9px}
+/* Pie de página DL COMPANY */
+footer.dlf{background:#0b0d11!important;color:#cbd5e1!important;text-align:center!important;padding:34px 20px 30px!important;border-top:1px solid #1f2937!important;margin-top:28px!important;display:block!important}
+footer.dlf .dlf-logo{width:120px;height:120px;border-radius:18px;object-fit:cover;display:block;margin:0 auto 16px;box-shadow:0 10px 30px rgba(0,0,0,.6);border:1px solid #1f2937;cursor:pointer}
+footer.dlf .dlf-by{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#94a3b8;margin:0 0 10px;line-height:1.6}
+footer.dlf .dlf-by strong{color:#fff;font-weight:900;letter-spacing:1.2px;display:inline-block;white-space:nowrap}
+footer.dlf .dlf-tag{display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#fde68a;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.3)}
+footer.dlf .dlf-slogan{margin:4px auto 12px;max-width:520px;font-size:17px;font-weight:900;line-height:1.3;color:#fff;letter-spacing:-.2px}
+footer.dlf .dlf-slogan span{background:linear-gradient(90deg,#7dd3fc,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer.dlf .dlf-desc{font-size:12.5px;line-height:1.65;color:#94a3b8;max-width:620px;margin:0 auto 16px}
+footer.dlf .dlf-desc b{color:#e2e8f0}
+footer.dlf .dlf-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+footer.dlf .dlf-btns a,footer.dlf .dlf-btns button{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1.5px solid #38bdf8;background:rgba(56,189,248,.1);color:#38bdf8!important;font:inherit;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-decoration:none!important;line-height:1;cursor:pointer}
+footer.dlf .dlf-btns a.dlf-site{border-color:#a78bfa;color:#c4b5fd!important;background:rgba(167,139,250,.1)}
+footer.dlf .dlf-social{margin:0 0 18px}
+footer.dlf .dlf-social p,footer.dlf .dlf-apps p{margin:0 0 10px;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#64748b}
+footer.dlf .dlf-social div{display:flex;justify-content:center;gap:12px}
+footer.dlf .dlf-social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#111827;border:1px solid #1f2937;color:#e2e8f0!important}
+footer.dlf .dlf-social svg{width:19px;height:19px}
+footer.dlf .dlf-apps{max-width:620px;margin:0 auto 18px;padding:14px 12px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid #1f2937}
+footer.dlf .dlf-apps div{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+footer.dlf .dlf-apps a{padding:7px 12px;border-radius:10px;background:#111827;border:1px solid #1f2937;color:#e2e8f0!important;font-size:11px;font-weight:800;letter-spacing:.6px;text-decoration:none!important}
+footer.dlf .dlf-legal{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px}
+footer.dlf .dlf-legal a{color:#38bdf8!important;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-decoration:underline!important;text-underline-offset:3px}
+footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#64748b;margin:0;line-height:1.6}
+/* Descargar app: se oculta cuando ya se usa la app instalada */
+body.standalone .dl-only{display:none!important}
+.dlsteps{margin:10px 0 0;padding-left:22px;font-size:14px;line-height:1.5}
+.dlsteps li{margin:6px 0}
+.dlwel{margin-top:8px}
+/* ===== Propios de DL CITAS PRO ===== */
+.btn.ok{background:var(--green)}
+.btn.violet{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.hero{background:linear-gradient(135deg,#1e40af,#0891b2);color:#fff;border:0}
+.hero small{opacity:.92;font-weight:800;font-size:12.5px}
+.hero .n{font-size:30px;font-weight:900;line-height:1.1;margin:2px 0}
+.hero .next{margin-top:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 10px;font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+.hero .next b{font-size:15px}
+.li .em.av{font-size:17px;font-weight:900;color:var(--teal);background:var(--soft)}
+body.dark .li .em.av{color:#93c5fd}
+textarea.in{min-height:140px;resize:vertical;line-height:1.4;font-size:14px}
+textarea.in.short{min-height:74px}
+.acts3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.acts3 .btn{flex-direction:column;padding:10px 4px;font-size:12px;gap:2px}
+.acts3 .btn span{font-size:21px}
+.acts3 .btn:disabled{opacity:.4}
+/* Estados de la cita */
+.st{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:900;white-space:nowrap}
+.st.pend{background:#fef3c7;color:#a16207}
+.st.conf{background:#dbeafe;color:#1d4ed8}
+.st.aten{background:#dcfce7;color:#15803d}
+.st.falto{background:#fee2e2;color:#b91c1c}
+.st.canc{background:var(--in);color:var(--low);border:1px solid var(--line)}
+body.dark .st.pend{background:#2b2008;color:#fde68a}body.dark .st.conf{background:#132042;color:#93c5fd}body.dark .st.aten{background:#0f2a1f;color:#86efac}body.dark .st.falto{background:#3b1212;color:#fca5a5}
+/* Cita en lista */
+.ct{display:flex;align-items:stretch;gap:10px;padding:9px 2px;border-top:1px solid var(--line);cursor:pointer}
+.ct:first-of-type{border-top:0}
+.ct .hr{flex:none;width:56px;text-align:center;font-weight:900;font-size:15px;line-height:1.1;padding-top:2px}
+.ct .hr small{display:block;font-size:10.5px;color:var(--low);font-weight:800}
+.ct .bd{flex:1;min-width:0;border-left:4px solid var(--teal);padding-left:10px}
+.ct .bd b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct .bd small{display:block;color:var(--mid);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct.x{opacity:.55}
+.ct .go{flex:none;align-self:center}
+/* Agenda del día */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:0 0 10px}
+.wd{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:6px 2px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:var(--shadow);position:relative}
+.wd small{display:block;font-size:10.5px;font-weight:800;color:var(--low);text-transform:capitalize}
+.wd b{display:block;font-size:17px;font-weight:900}
+.wd i{display:block;font-style:normal;font-size:10px;font-weight:900;color:var(--teal);min-height:13px}
+.wd.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.wd.on small,.wd.on i{color:#e0f2fe}
+.wd.hoy:not(.on){border:2px solid var(--teal)}
+.wd.off:not(.on){opacity:.55}
+.wnav{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.wnav b{flex:1;text-align:center;font-size:15px;font-weight:900}
+.wnav button{flex:none}
+.slot{display:flex;align-items:center;gap:10px;padding:6px 2px;border-top:1px dashed var(--line)}
+.slot:first-child{border-top:0}
+.slot .hr{flex:none;width:56px;text-align:center;font-weight:800;font-size:13px;color:var(--low)}
+.slot .libre{flex:1;border:1.5px dashed var(--line);background:transparent;border-radius:12px;padding:9px 10px;text-align:left;font:inherit;font-size:13px;font-weight:800;color:var(--teal);cursor:pointer}
+body.dark .slot .libre{color:#93c5fd}
+.slot.alm .libre{color:var(--low);border-style:dotted;cursor:default}
+.slot .ccard{flex:1;min-width:0;border-radius:12px;padding:8px 10px;background:var(--soft);border-left:5px solid var(--teal);cursor:pointer}
+.slot .ccard b{display:block;font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .ccard small{display:block;font-size:12px;color:var(--mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .ccard.x{opacity:.55}
+.slot .ccard.cont{background:transparent;border-left-style:dotted;padding:2px 10px}
+/* Selector de horas y servicios */
+.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.hb{border:1.5px solid var(--line);background:var(--in);border-radius:11px;padding:8px 2px;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.hb.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.hb.oc{opacity:.35;text-decoration:line-through}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+.sb{border:1.5px solid var(--line);background:var(--in);border-radius:12px;padding:8px 10px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);border-left-width:5px}
+.sb b{display:block;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb small{display:block;font-size:11.5px;color:var(--mid);font-weight:800}
+.sb.on{background:var(--soft);box-shadow:inset 0 0 0 2px var(--teal)}
+.alerta{background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;border-radius:12px;padding:8px 11px;font-size:13px;font-weight:800;margin:8px 0}
+body.dark .alerta{background:#3b1212;border-color:#7f1d1d;color:#fecaca}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.rep{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.rep .kpi{padding:10px 8px;cursor:default;text-align:center}
+.rep .kpi .n{font-size:21px}
+.rep .kpi .t{font-size:11.5px}
+.tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.mini{font-size:12px;color:var(--low);font-weight:800}
+.colors{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.colors button{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.colors button.on{border-color:var(--ink)}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:6px 0}
+.dias button{border:1.5px solid var(--line);background:var(--in);border-radius:10px;padding:8px 0;font-weight:900;font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.dias button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.evo{background:var(--in);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;font-size:13px}
+.evo small{display:block;color:var(--low);font-weight:800;font-size:11.5px;margin-bottom:2px}
+.secnav{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.secnav h2{margin:0;font-size:19px;font-weight:900;flex:1}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <img src="icon-192.png" alt="" id="topLogo">
+    <div class="brand"><b>DL CITAS PRO</b><small id="negTxt">Tu agenda llena, sin inasistencias</small></div>
+    <button class="hpill" id="guiaBtn" type="button" aria-label="Ver la guía">🧭 Guía</button>
+    <button class="hpill ic hidden" id="admBtn" type="button" aria-label="Panel de administrador">🛠️</button>
+    <button class="hpill ic" id="temaBtn" type="button" aria-label="Cambiar tema">🌙</button>
+  </div>
+</header>
+
+<main id="main"><div id="view"></div>
+  <div class="planbar" id="planBar">
+    <div><b id="planBarT">Plan Gratis</b><span id="planBarS"></span></div>
+    <button class="btn gold sm" id="plansBtn" type="button">👑 Ver planes</button>
+  </div>
+</main>
+
+<footer class="dlf">
+  <img class="dlf-logo" id="dlfLogo" src="dl-company.png" alt="DL COMPANY -TECHNOLOGY-" onerror="this.style.display='none'">
+  <p class="dlf-by">Desarrollado y administrado por <strong>DL COMPANY -TECHNOLOGY-</strong></p>
+  <p class="dlf-slogan">Transformamos problemas reales en <span>soluciones tecnológicas.</span></p>
+  <span class="dlf-tag">🇨🇴 Empresa colombiana</span>
+  <p class="dlf-desc"><b>DL COMPANY -TECHNOLOGY-</b> nació de un problema real de inventario en una bodega mayorista y hoy crea aplicaciones que resuelven el día a día de negocios y familias. Nuestra visión es llevar tecnología útil, sencilla y a buen precio a cada hogar y empresa de Colombia y Latinoamérica.</p>
+  <p class="dlf-desc"><b>DL CITAS PRO</b> organiza la agenda de tu consultorio o negocio: agendas en segundos sin cruces de horario, tienes la <b>ficha de cada paciente</b> con su historial, le mandas la <b>confirmación y el recordatorio por WhatsApp</b> con un toque, sabes a quién le toca su <b>próximo control</b> y ves cuánto facturas y cuánto pierdes por <b>inasistencias</b>. Menos sillas vacías, más ingresos.</p>
+  <div class="dlf-btns">
+    <a href="https://wa.me/573218641539?text=Hola%20DL%20Company%20%F0%9F%91%8B%20Vengo%20de%20la%20app%20DL%20CITAS%20PRO.%20Necesito%20ayuda%20con%20DL%20CITAS%20PRO" target="_blank" rel="noopener">💬 Soporte por WhatsApp</a>
+    <button type="button" id="fPlans">👑 Planes y precios</button>
+    <button type="button" id="fInstall" class="dl-only">📲 Descargar app</button>
+    <a class="dlf-site" href="https://dl-company-technology.github.io/" target="_blank" rel="noopener">🌐 Conoce DL COMPANY</a>
+  </div>
+  <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
+  <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a><a href="https://dl-company-technology.github.io/DL-fiados/" target="_blank" rel="noopener">DL FIADOS</a><a href="https://dl-company-technology.github.io/DL-Catalogo/" target="_blank" rel="noopener">DL CATÁLOGO</a><a href="https://dl-company-technology.github.io/DL-Precio-Justo/" target="_blank" rel="noopener">DL PRECIO JUSTO</a><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/DL---Despensa/" target="_blank" rel="noopener">DL DESPENSA</a><a href="https://dl-company-technology.github.io/DL--KIDS/" target="_blank" rel="noopener">DL KIDS</a></div></div>
+  <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
+  <p class="dlf-copy">DL CITAS PRO v1.0 · Tu agenda llena, sin inasistencias © <span id="year">2026</span></p>
+</footer>
+
+<nav class="tabs" id="tabs"><div class="in2">
+  <button type="button" data-tab="inicio" id="tabInicio"><span>🏠</span>Inicio</button>
+  <button type="button" data-tab="agenda" id="tabAgenda"><span>📅</span>Agenda</button>
+  <button type="button" data-tab="pacientes" id="tabPacientes"><span>👥</span><em id="tabPacT" style="font-style:normal">Pacientes</em></button>
+  <button type="button" data-tab="recordar" id="tabRecordar"><span>📲</span>Recordar<i id="bRec" class="hidden"></i></button>
+  <button type="button" data-tab="mas" id="tabMas"><span>⚙️</span>Más</button>
+</div></nav>
+<button class="fab hidden" id="fab" type="button" aria-label="Nueva cita">＋</button>
+
+<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<section class="adm" id="adm" aria-label="Panel de administrador">
+  <div class="admhead"><div class="admin2"><button class="hpill" id="admClose" type="button" aria-label="Cerrar panel">✕</button><b>🛠️ Panel DL COMPANY</b><button class="hpill hidden" id="admSalir" type="button">Salir</button></div>
+  <div class="chips" id="admTabs" style="max-width:620px;margin:8px auto 0;padding:0 14px 6px"><button class="chip" data-av="resumen">📊 Resumen</button><button class="chip" data-av="codigos">🎟️ Códigos</button><button class="chip" data-av="visitas">📈 Visitas</button></div></div>
+  <div class="admbody" id="admBody"></div>
+</section>
+<div class="tour" id="tour"><div class="tblock"></div><div class="tspot"></div><div class="ttip" role="dialog" aria-live="polite"></div></div>
+<script>
+"use strict";
+const CFG = {
+  SUPABASE_URL: "https://bezuvyjchyyloatnwrad.supabase.co",
+  SUPABASE_KEY: "sb_publishable_r0uZjerEFfWNXmS31rk8Og_96zh-Ub7",
+  WHATSAPP: "573218641539",
+  PRECIO_PRO: 20000,     // Colombia (pesos, pago único)
+  PRECIO_USD: 7,         // Resto de Latinoamérica (dólares, pago único)
+  // Enlace de pago de Dodo Payments para "DL CITAS PRO". Si está vacío, el botón abre WhatsApp.
+  DODO_LINK: "",
+  GRATIS: { pacientes: 30, profesionales: 1 },
+  MAX_PROF: 10,
+  MAX_CEL: 3
+};
+const APP = "DL CITAS PRO";
+const URL_PUBLICA = "https://dl-company-technology.github.io/dl-citas-pro/";
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const pad = n => String(n).padStart(2, "0");
+const keyDe = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const hoy = () => keyDe(new Date());
+const sumarDias = (k, n) => { const d = new Date(k + "T12:00"); d.setDate(d.getDate() + n); return keyDe(d); };
+const masDias = n => sumarDias(hoy(), n);
+const fmt = n => Number(n || 0).toLocaleString("es-CO");
+const plata = n => (n < 0 ? "-$" : "$") + fmt(Math.round(Math.abs(n || 0)));
+const num = v => { const n = parseFloat(String(v == null ? "" : v).replace(/[$\s.]/g, "").replace(",", ".")); return isFinite(n) ? n : 0; };
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+const EN_CO = (() => { try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; return tz === "America/Bogota" || /-CO$/i.test(navigator.language || ""); } catch (e) { return true; } })();
+const precioTxt = () => EN_CO ? `$${fmt(CFG.PRECIO_PRO)} COP` : `US$${CFG.PRECIO_USD}`;
+const PAISES = [
+  ["", [["🇨🇴", "Colombia"], ["🇺🇸", "Estados Unidos"]]],
+  ["Centroamérica", [["🇬🇹", "Guatemala"], ["🇧🇿", "Belice"], ["🇸🇻", "El Salvador"], ["🇭🇳", "Honduras"], ["🇳🇮", "Nicaragua"], ["🇨🇷", "Costa Rica"], ["🇵🇦", "Panamá"]]],
+  ["Norteamérica y Caribe", [["🇲🇽", "México"], ["🇩🇴", "República Dominicana"], ["🇵🇷", "Puerto Rico"]]],
+  ["Suramérica", [["🇻🇪", "Venezuela"], ["🇪🇨", "Ecuador"], ["🇵🇪", "Perú"], ["🇧🇴", "Bolivia"], ["🇨🇱", "Chile"], ["🇦🇷", "Argentina"], ["🇵🇾", "Paraguay"], ["🇺🇾", "Uruguay"]]],
+  ["Otro", [["🌎", "Otro país"]]]
+];
+function paisGuardado() { try { return localStorage.getItem("dlcit_pais") || (EN_CO ? "Colombia" : "Otro país"); } catch (e) { return EN_CO ? "Colombia" : "Otro país"; } }
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), 2600); }
+function vibrar(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+function waLink(msg) { return `https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(msg)}`; }
+// Celular → formato de WhatsApp (Colombia por defecto)
+function telWa(t) { let d = String(t || "").replace(/\D/g, ""); if (/^3\d{9}$/.test(d)) d = "57" + d; return d.length >= 8 ? d : ""; }
+function abrirWa(tel, msg) { window.open(`https://wa.me/${telWa(tel)}?text=${encodeURIComponent(msg)}`, "_blank", "noopener"); }
+// Horas: minutos desde medianoche
+const aMin = h => { const [a, b] = String(h || "0:0").split(":"); return (+a || 0) * 60 + (+b || 0); };
+const aHM = m => pad(Math.floor(m / 60)) + ":" + pad(m % 60);
+const h12 = m => { if (typeof m === "string") m = aMin(m); let h = Math.floor(m / 60); const ap = h < 12 ? "a. m." : "p. m."; h = h % 12 || 12; return `${h}:${pad(m % 60)} ${ap}`; };
+const h12c = m => { if (typeof m === "string") m = aMin(m); let h = Math.floor(m / 60); const ap = h < 12 ? "am" : "pm"; h = h % 12 || 12; return `${h}:${pad(m % 60)}<small>${ap}</small>`; };
+const ahoraMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const fechaL = k => new Date(k + "T12:00").toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long" });
+const fechaC = k => new Date(k + "T12:00").toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" });
+const fechaD = k => new Date(k + "T12:00").toLocaleDateString("es-CO", { day: "numeric", month: "short" });
+const cuando = k => k === hoy() ? "hoy" : k === masDias(1) ? "mañana" : k === masDias(-1) ? "ayer" : "el " + fechaL(k);
+const durTxt = m => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? " " + (m % 60) + " min" : ""}` : `${m} min`;
+const cap = s => { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); };
+const inicial = n => esc((String(n || "?").trim()[0] || "?").toUpperCase());
+const hace = ts => { if (!ts) return "—"; const m = Math.round((Date.now() - new Date(ts)) / 6e4); return m < 60 ? `hace ${Math.max(m, 1)} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} día${Math.round(m / 1440) === 1 ? "" : "s"}`; };
+const edad = nac => { if (!nac) return null; const n = new Date(nac + "T12:00"), h = new Date(); let a = h.getFullYear() - n.getFullYear(); if (h.getMonth() < n.getMonth() || (h.getMonth() === n.getMonth() && h.getDate() < n.getDate())) a--; return a >= 0 && a < 130 ? a : null; };
+const COLORES = ["#2563eb", "#0891b2", "#16a34a", "#f59e0b", "#ea580c", "#dc2626", "#db2777", "#7c3aed", "#475569"];
+
+// ================= TIPOS DE NEGOCIO =================
+// Cada tipo trae sus servicios de ejemplo (nombre, minutos, precio, días para el próximo control) y cómo llamar a quien atiende.
+const TIPOS = {
+  odonto: { n: "Odontología", e: "🦷", per: "paciente", sv: [["Valoración", 30, 50000, 0], ["Limpieza dental", 45, 90000, 180], ["Resina", 60, 130000, 0], ["Control de ortodoncia", 30, 90000, 30], ["Blanqueamiento", 60, 350000, 0], ["Extracción", 45, 150000, 8]] },
+  fisio: { n: "Fisioterapia", e: "🦵", per: "paciente", sv: [["Valoración", 45, 70000, 0], ["Sesión de fisioterapia", 60, 60000, 3], ["Terapia deportiva", 60, 70000, 7], ["Drenaje linfático", 60, 80000, 7], ["Masaje terapéutico", 60, 70000, 15]] },
+  medico: { n: "Consultorio médico", e: "🩺", per: "paciente", sv: [["Consulta general", 30, 80000, 0], ["Control", 20, 60000, 30], ["Procedimiento", 45, 150000, 8], ["Certificado médico", 20, 40000, 0]] },
+  psico: { n: "Psicología", e: "🧠", per: "paciente", sv: [["Primera consulta", 60, 120000, 7], ["Sesión de terapia", 50, 100000, 7], ["Terapia de pareja", 60, 150000, 15]] },
+  nutri: { n: "Nutrición", e: "🥗", per: "paciente", sv: [["Consulta inicial", 45, 90000, 15], ["Control nutricional", 30, 60000, 30], ["Plan deportivo", 45, 100000, 30]] },
+  estetica: { n: "Estética / Spa", e: "💆", per: "cliente", sv: [["Limpieza facial", 60, 90000, 30], ["Masaje relajante", 60, 80000, 0], ["Depilación", 30, 40000, 30], ["Tratamiento corporal", 60, 120000, 8], ["Pestañas", 90, 90000, 21]] },
+  unas: { n: "Uñas / Manicure", e: "💅", per: "cliente", sv: [["Manicure tradicional", 45, 25000, 15], ["Semipermanente", 60, 45000, 21], ["Pedicure", 60, 35000, 21], ["Uñas acrílicas", 120, 110000, 21], ["Retiro", 30, 20000, 0]] },
+  barberia: { n: "Peluquería / Barbería", e: "💈", per: "cliente", sv: [["Corte", 30, 25000, 21], ["Corte y barba", 45, 35000, 21], ["Barba", 20, 15000, 15], ["Color / tinte", 120, 120000, 45], ["Cepillado", 45, 35000, 0]] },
+  vet: { n: "Veterinaria", e: "🐾", per: "paciente", sv: [["Consulta", 30, 60000, 0], ["Vacunación", 20, 50000, 365], ["Desparasitación", 20, 35000, 90], ["Baño y peluquería", 90, 60000, 30], ["Control", 20, 40000, 15]] },
+  otro: { n: "Otro negocio", e: "📋", per: "cliente", sv: [["Consulta / asesoría", 60, 80000, 0], ["Servicio", 60, 50000, 0], ["Seguimiento", 30, 40000, 30]] }
+};
+const tipo = () => TIPOS[S.meta.tipo] || TIPOS.otro;
+const T = {
+  get per() { return tipo().per; },
+  get Per() { const p = tipo().per; return p[0].toUpperCase() + p.slice(1); },
+  get pers() { return tipo().per + "s"; },
+  get Pers() { return T.Per + "s"; }
+};
+
+// ================= ESTADO (en este celular; con PRO, copia en la nube) =================
+const KEY = "dlcitas_v1";
+let S = null;
+function nuevoEstado() {
+  return { v: 1, setup: false, device: "dc-" + uid() + uid(),
+    meta: { negocio: "", tipo: "", dir: "", tel: "", nequi: "", llave: "", t: 0 },
+    horario: { dias: [1, 2, 3, 4, 5, 6], ini: "08:00", fin: "18:00", alm: true, almIni: "12:00", almFin: "14:00", paso: 30, t: 0 },
+    servicios: [], profs: [], pacientes: [], citas: [], pro: null, nube: null,
+    ajustes: { tema: "", aviso: false, prof: "" } };
+}
+function cargar() {
+  try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+  const base = nuevoEstado();
+  if (!S || typeof S !== "object") S = base;
+  for (const k in base) if (S[k] === undefined) S[k] = base[k];
+  S.ajustes = Object.assign(base.ajustes, S.ajustes || {});
+  S.meta = Object.assign(base.meta, S.meta || {});
+  S.horario = Object.assign(base.horario, S.horario || {});
+}
+let nubeTimer = null;
+function guardar(subirNube) {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("⚠️ No se pudo guardar en este celular"); }
+  if (S.ajustes && S.ajustes.aviso) guardarResumenAviso();
+  if (subirNube !== false && S.pro) { S.nubeSucia = true; clearTimeout(nubeTimer); nubeTimer = setTimeout(subir, 4000); }
+}
+const vivos = arr => (arr || []).filter(x => !x.x);
+const PA = () => vivos(S.pacientes);
+const SV = () => vivos(S.servicios);
+const PF = () => vivos(S.profs);
+const CI = () => vivos(S.citas).filter(c => { const p = paciente(c.p); return p && !p.x; });
+const paciente = id => S.pacientes.find(x => x.id === id);
+const servicio = id => S.servicios.find(x => x.id === id);
+const prof = id => S.profs.find(x => x.id === id);
+const cita = id => S.citas.find(x => x.id === id);
+function tocar(o) { o.t = Date.now(); return o; }
+const esPro = () => !!S.pro;
+const variosProf = () => PF().length > 1;
+
+// ================= CITAS: estados, horarios libres y cruces =================
+const EST = {
+  pend: { e: "🕓", t: "Por confirmar" }, conf: { e: "✅", t: "Confirmada" }, aten: { e: "🟢", t: "Atendida" },
+  falto: { e: "❌", t: "No asistió" }, canc: { e: "🚫", t: "Cancelada" }
+};
+const stTag = c => `<span class="st ${c.est}">${EST[c.est].e} ${EST[c.est].t}</span>`;
+const ocupa = c => c.est === "pend" || c.est === "conf" || c.est === "aten";
+const finCita = c => aMin(c.h) + (c.dur || 30);
+const ordenCitas = (a, b) => (a.f + a.h).localeCompare(b.f + b.h);
+const citasDia = (f, pr) => CI().filter(c => c.f === f && (!pr || !variosProf() || c.pr === pr)).sort(ordenCitas);
+const diaAbierto = f => S.horario.dias.includes(new Date(f + "T12:00").getDay());
+function chocan(f, h, dur, pr, sinId) {
+  const a = aMin(h), b = a + dur;
+  return CI().filter(c => c.id !== sinId && c.f === f && ocupa(c) && (!variosProf() || c.pr === pr) && aMin(c.h) < b && finCita(c) > a);
+}
+// Bloques del día según el horario de atención
+function bloques(f) {
+  const H = S.horario, paso = Math.max(10, H.paso || 30), out = [];
+  const ini = aMin(H.ini), fin = aMin(H.fin), ai = aMin(H.almIni), af = aMin(H.almFin);
+  for (let m = ini; m + paso <= fin; m += paso) out.push({ m, alm: H.alm && m >= ai && m < af });
+  return out;
+}
+// Horas libres para una cita de "dur" minutos
+function libres(f, pr, dur, sinId) {
+  const H = S.horario, fin = aMin(H.fin), ai = aMin(H.almIni), af = aMin(H.almFin), ya = f === hoy() ? ahoraMin() : -1;
+  if (f < hoy() || !diaAbierto(f)) return [];
+  return bloques(f).filter(b => !b.alm && b.m > ya && b.m + dur <= fin && !(H.alm && b.m < af && b.m + dur > ai) && !chocan(f, aHM(b.m), dur, pr, sinId).length).map(b => b.m);
+}
+// Próxima cita activa de un paciente (desde hoy)
+const proxCita = pid => CI().filter(c => c.p === pid && ocupa(c) && c.est !== "aten" && (c.f > hoy() || (c.f === hoy() && finCita(c) >= ahoraMin()))).sort(ordenCitas)[0] || null;
+function statsPaciente(pid) {
+  const cs = CI().filter(c => c.p === pid);
+  return { total: cs.filter(c => c.est !== "canc").length, aten: cs.filter(c => c.est === "aten").length, falto: cs.filter(c => c.est === "falto").length,
+    pagado: cs.filter(c => c.est === "aten" && c.pago && c.pago.m !== "debe").reduce((s, c) => s + num(c.pago.v), 0),
+    debe: cs.filter(c => c.est === "aten" && c.pago && c.pago.m === "debe").reduce((s, c) => s + num(c.pago.v), 0), cs };
+}
+// ===== Listas para la pestaña Recordar =====
+const porRecordarManana = () => CI().filter(c => c.f === masDias(1) && (c.est === "pend" || c.est === "conf") && !c.rec).sort(ordenCitas);
+const sinConfirmarHoy = () => CI().filter(c => c.f === hoy() && c.est === "pend" && finCita(c) > ahoraMin()).sort(ordenCitas);
+const controlesPend = () => PA().filter(p => p.ctrl && p.ctrl <= masDias(7) && !proxCita(p.id)).sort((a, b) => a.ctrl.localeCompare(b.ctrl));
+const cumplenHoy = () => PA().filter(p => p.nac && p.nac.slice(5) === hoy().slice(5));
+const faltaron = () => {
+  const desde = masDias(-30);
+  const ult = new Map();
+  CI().filter(c => (c.est === "falto" || c.est === "canc") && c.f >= desde && c.f <= hoy()).sort(ordenCitas).forEach(c => ult.set(c.p, c));
+  return [...ult.values()].filter(c => !proxCita(c.p) && !c.reag).sort((a, b) => ordenCitas(b, a));
+};
+const nRecordar = () => porRecordarManana().length + sinConfirmarHoy().filter(c => !c.rec).length;
+// Por cobrar: atendidas que quedaron debiendo
+const porCobrar = () => CI().filter(c => c.est === "aten" && c.pago && c.pago.m === "debe");
+
+// ================= HOJAS (ventanas) =================
+let sheetClose = null;
+function openSheet(html, onMount, onClose) {
+  $("#sheet").innerHTML = html; $("#scrim").classList.add("on"); sheetClose = onClose || null; $("#sheet").scrollTop = 0;
+  if (onMount) onMount($("#sheet"));
+}
+function closeSheet() { $("#scrim").classList.remove("on"); const f = sheetClose; sheetClose = null; if (f) f(); }
+$("#scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
+function confirmar(titulo, msg, si, clase) {
+  return new Promise(res => {
+    openSheet(`<h3>${titulo}</h3><p class="hint">${msg}</p><div class="acts"><button class="btn ghost" data-n>Cancelar</button><button class="btn ${clase || ""}" data-y>${si || "Sí"}</button></div>`,
+      sh => { sh.querySelector("[data-n]").onclick = () => closeSheet(); sh.querySelector("[data-y]").onclick = () => { sheetClose = null; closeSheet(); res(true); }; },
+      () => res(false));
+  });
+}
+function avisar(titulo, msg) {
+  return new Promise(res => openSheet(`<h3>${titulo}</h3><p class="hint">${msg}</p><button class="btn wide" data-y>Entendido</button>`,
+    sh => sh.querySelector("[data-y]").onclick = () => closeSheet(), () => res()));
+}
+
+// ================= RENDER =================
+let tab = "inicio", filtro = "todos", busca = "", diaSel = hoy(), profSel = "", repMes = 0;
+function go(t) { tab = t; render(); scrollTo({ top: 0, behavior: "smooth" }); }
+document.querySelectorAll("#tabs [data-tab]").forEach(b => b.onclick = () => go(b.dataset.tab));
+function render() {
+  aplicarTema();
+  const setup = S.setup;
+  $("#tabs").classList.toggle("hidden", !setup);
+  $("#planBar").classList.toggle("hidden", !setup);
+  $("#fab").classList.toggle("hidden", !setup || !["agenda", "pacientes", "inicio"].includes(tab));
+  $("#fab").setAttribute("aria-label", tab === "pacientes" ? "Nuevo " + (setup ? T.per : "paciente") : "Nueva cita");
+  $("#negTxt").textContent = setup ? (S.meta.negocio || "Mi negocio") : "Tu agenda llena, sin inasistencias";
+  if (!setup) { $("#view").innerHTML = vistaBienvenida(); montarBienvenida(); return; }
+  $("#tabPacT").textContent = T.Pers;
+  if (profSel && !PF().some(p => p.id === profSel)) profSel = "";
+  document.querySelectorAll("#tabs [data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === tab || (tab === "reportes" && b.dataset.tab === "mas")));
+  const nr = nRecordar();
+  $("#bRec").textContent = nr; $("#bRec").classList.toggle("hidden", !nr);
+  const pro = esPro(), dueno = !!(S.pro && S.pro.dueno);
+  $("#planBarT").textContent = dueno ? "👑 Plan ilimitado · DL COMPANY" : pro ? "👑 Plan PRO" : "Plan Gratis";
+  $("#planBarS").textContent = dueno ? "Cuenta del dueño: todo ilimitado, sin costo" : pro ? `${T.Pers} ilimitados, varios profesionales y copia en la nube` : `${PA().length} de ${CFG.GRATIS.pacientes} ${T.pers} · 1 profesional`;
+  $("#plansBtn").textContent = pro ? "Ver mi plan" : "👑 Ver planes";
+  const v = { inicio: vistaInicio, agenda: vistaAgenda, pacientes: vistaPacientes, recordar: vistaRecordar, mas: vistaMas, reportes: vistaReportes }[tab] || vistaInicio;
+  $("#view").innerHTML = v();
+  montar();
+}
+
+// ---------- Bienvenida ----------
+let tipoSel = "";
+function vistaBienvenida() {
+  return `<div class="welcome">
+    <img src="icon-512.png" alt="DL CITAS PRO">
+    <h1>Bienvenido a DL CITAS PRO</h1>
+    <p class="sub">La agenda de tu consultorio o negocio, en tu celular. Menos sillas vacías, más ingresos.</p>
+    <div class="wsteps">
+      <div><span>📅</span>Agenda en segundos y sin cruces de horario</div>
+      <div><span>📲</span>Confirma y recuerda cada cita por WhatsApp con un toque</div>
+      <div><span>🗂️</span>Ficha de cada paciente o cliente con su historial</div>
+      <div><span>🔁</span>Sabe a quién le toca su próximo control y cuánto facturas</div>
+    </div>
+    <div class="card" style="text-align:left">
+      <label class="fl">🏷️ ¿Qué tipo de negocio tienes?</label>
+      <div class="tipos" id="wTipos">${Object.entries(TIPOS).map(([k, t]) => `<button type="button" class="cg ${tipoSel === k ? "on" : ""}" data-tipo="${k}"><span>${t.e}</span>${t.n}</button>`).join("")}</div>
+      <label class="fl" for="wNegocio">🏪 ¿Cómo se llama tu consultorio o negocio?</label>
+      <input class="in" id="wNegocio" maxlength="40" placeholder="Ej: Consultorio Dental Sonrisa">
+      <button class="btn wide" id="wEmpezar" style="margin-top:12px">📅 Crear mi agenda</button>
+      <button class="btn ghost wide" id="wRecuperar" style="margin-top:8px">☁️ Ya tengo PRO: recuperar mis datos</button>
+      <button class="btn ghost wide dl-only dlwel" type="button" data-install>📲 Descargar la app en mi celular</button>
+      <p class="hint" style="margin:10px 0 0;font-size:12.5px">No necesitas crear cuenta ni dar tu correo. Tus datos se guardan en este celular. Te dejamos servicios de ejemplo que puedes cambiar.</p>
+    </div>
+  </div>`;
+}
+function montarBienvenida() {
+  document.querySelectorAll("#wTipos [data-tipo]").forEach(b => b.onclick = () => {
+    tipoSel = b.dataset.tipo; document.querySelectorAll("#wTipos [data-tipo]").forEach(x => x.classList.toggle("on", x === b));
+  });
+  $("#wEmpezar").onclick = () => {
+    if (!tipoSel) { toast("Elige el tipo de negocio"); $("#wTipos").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+    S.meta = tocar(Object.assign(S.meta, { negocio: $("#wNegocio").value.trim() || "Mi negocio", tipo: tipoSel }));
+    if (!SV().length) TIPOS[tipoSel].sv.forEach(([n, dur, precio, ctrl], i) => S.servicios.push(tocar({ id: uid(), n, dur, precio, ctrl, color: COLORES[i % COLORES.length] })));
+    if (!PF().length) S.profs.push(tocar({ id: uid(), n: "Agenda principal", color: COLORES[0] }));
+    S.setup = true; guardar(); tab = "inicio"; diaSel = hoy(); render();
+    visita("cuenta");
+    if (TOUR) endTour();
+    setTimeout(() => { if (!tourVisto("app")) startTour("app"); }, 400);
+  };
+  $("#wRecuperar").onclick = () => { if (TOUR) endTour(); recuperarConCodigo(); };
+}
+
+// ---------- Filas comunes ----------
+function filaCita(c, opt) {
+  opt = opt || {};
+  const p = paciente(c.p), s = servicio(c.s), pr = prof(c.pr);
+  const color = (s && s.color) || "var(--teal)";
+  return `<div class="ct ${c.est === "canc" || c.est === "falto" ? "x" : ""}" data-cita="${c.id}">
+    <div class="hr">${opt.fecha ? `<small>${fechaD(c.f)}</small>` : ""}${h12c(c.h)}</div>
+    <div class="bd" style="border-left-color:${color}"><b>${esc(p ? p.n : "—")}</b>
+      <small>${esc(s ? s.n : c.sn || "Cita")} · ${durTxt(c.dur || 30)}${variosProf() && pr ? " · " + esc(pr.n) : ""}</small>
+      <small>${stTag(c)}${c.rec && c.est === "pend" ? ` <span class="mini">📨 recordada</span>` : ""}${p && p.alerg ? ` <span class="st falto">⚠️ Alergias</span>` : ""}</small></div>
+    ${opt.btn || ""}</div>`;
+}
+function filaPaciente(p, extra) {
+  const pc = proxCita(p.id);
+  return `<div class="li"><div class="em av">${inicial(p.n)}</div>
+    <div class="tx" data-pac="${p.id}"><b>${esc(p.n)}</b><small>${extra != null ? extra : pc ? `📅 ${cuando(pc.f) === "hoy" ? "Hoy" : cuando(pc.f) === "mañana" ? "Mañana" : fechaC(pc.f)} · ${h12(pc.h)}` : p.ctrl ? `🔁 Control ${p.ctrl <= hoy() ? "pendiente" : "el " + fechaD(p.ctrl)}` : esc(p.tel || "Sin cita próxima")}</small></div>
+    ${p.tel ? `<button class="btn wa sm" data-wap="${p.id}" aria-label="WhatsApp">💬</button>` : ""}</div>`;
+}
+function saludo() { const h = new Date().getHours(); return h < 12 ? "Buenos días" : h < 19 ? "Buenas tardes" : "Buenas noches"; }
+
+// ---------- Inicio ----------
+function vistaInicio() {
+  const hoyL = citasDia(hoy()).filter(c => c.est !== "canc");
+  const ya = ahoraMin(), sig = hoyL.find(c => ocupa(c) && c.est !== "aten" && finCita(c) > ya);
+  const conf = hoyL.filter(c => c.est === "conf").length, pend = hoyL.filter(c => c.est === "pend").length;
+  const m = mesData(0), rm = porRecordarManana(), ctl = controlesPend(), cum = cumplenHoy(), deb = porCobrar();
+  const libresHoy = diaAbierto(hoy()) ? libres(hoy(), profSel || (PF()[0] || {}).id, 30).length : 0;
+  return `<div class="hello"><h2>${saludo()} 👋</h2><p>${esc(S.meta.negocio || "Mi negocio")} · ${fechaL(hoy())}</p></div>
+  <div class="card hero" id="hero"><small>📅 Citas de hoy</small><div class="n">${hoyL.length ? `${hoyL.length} cita${hoyL.length === 1 ? "" : "s"}` : "Sin citas"}</div>
+    <small>${hoyL.length ? `${hoyL.filter(c => c.est === "aten").length} atendida${hoyL.filter(c => c.est === "aten").length === 1 ? "" : "s"} · ${conf} confirmada${conf === 1 ? "" : "s"} · ${pend} por confirmar` : diaAbierto(hoy()) ? `Tienes ${libresHoy} espacio${libresHoy === 1 ? "" : "s"} libre${libresHoy === 1 ? "" : "s"} hoy` : "Hoy no atiendes según tu horario"}</small>
+    ${sig ? `<div class="next">⏭️ <span>Sigue: <b>${h12(sig.h)}</b> · ${esc(paciente(sig.p).n)}${servicio(sig.s) ? " · " + esc(servicio(sig.s).n) : ""}</span></div>` : ""}</div>
+  <div class="kpis" id="kpis">
+    <button class="kpi b" data-go="recordar" type="button"><div class="n">${nRecordar()}</div><div class="t">📲 Por recordar</div></button>
+    <button class="kpi g" data-go="reportes" type="button"><div class="n">${plata(m.ingresos)}</div><div class="t">💵 Facturado en ${mesN(0)}</div></button>
+  </div>
+  <div class="quick" id="quick">
+    <button class="qb" id="qCita" type="button"><span>📅</span>Nueva cita</button>
+    <button class="qb" id="qPac" type="button"><span>👤</span>Nuevo ${T.per}</button>
+    <button class="qb" id="qLibres" type="button"><span>📤</span>Enviar horarios libres</button>
+  </div>
+  ${!PA().length ? `<div class="card"><div class="empty"><div class="big">🗓️</div><p><b>Agenda tu primera cita.</b><br>Puedes crear el ${T.per} en el mismo paso.</p><button class="btn" id="eCita">📅 Agendar cita</button></div></div>` : ""}
+  ${PA().length ? `<div class="card" id="cHoy"><h3>🗓️ Agenda de hoy <button class="more" data-dia="${hoy()}">Ver agenda ›</button></h3>
+    ${hoyL.length ? hoyL.map(c => filaCita(c, { btn: ocupa(c) && c.est !== "aten" ? `<button class="btn ok sm go" data-aten="${c.id}" aria-label="Atender">🟢</button>` : "" })).join("") : `<p class="hint" style="margin:0">No tienes citas para hoy. Toca <b>📤 Enviar horarios libres</b> para llenar tu agenda.</p>`}</div>` : ""}
+  ${rm.length ? `<div class="pend">📲 <b>${rm.length} cita${rm.length === 1 ? "" : "s"} de mañana sin recordar.</b> Un recordatorio el día antes baja mucho las inasistencias. <button class="btn sm" data-go="recordar" style="margin-top:6px">Recordar ahora</button></div>` : ""}
+  ${ctl.length || cum.length || deb.length ? `<div class="card"><h3>💡 Oportunidades de hoy</h3>
+    ${ctl.length ? `<div class="li"><div class="em">🔁</div><div class="tx" data-go="recordar"><b>${ctl.length} ${ctl.length === 1 ? T.per : T.pers} para su control</b><small>Invítalos a agendar y llena tu agenda</small></div></div>` : ""}
+    ${cum.length ? `<div class="li"><div class="em">🎂</div><div class="tx" data-go="recordar"><b>${cum.map(p => esc(p.n.split(" ")[0])).join(", ")} cumple${cum.length === 1 ? "" : "n"} años hoy</b><small>Felicítalos por WhatsApp</small></div></div>` : ""}
+    ${deb.length ? `<div class="li"><div class="em">💰</div><div class="tx" data-go="recordar"><b>Te deben ${plata(deb.reduce((s, c) => s + num(c.pago.v), 0))}</b><small>${deb.length} cita${deb.length === 1 ? "" : "s"} atendida${deb.length === 1 ? "" : "s"} sin pagar</small></div></div>` : ""}</div>` : ""}
+  ${!S.ajustes.aviso && !S.ajustes.avisoNo && CI().length && "Notification" in window ? `<div class="pend" id="bAviso">🔔 <b>¿Te aviso cada mañana tus citas del día?</b> Recibes una notificación con la agenda y a quién recordar.<div class="row" style="margin-top:8px"><button class="btn sm" id="bAvOn">Activar</button><button class="btn ghost sm" id="bAvNo">Ahora no</button></div></div>` : ""}`;
+}
+
+// ---------- Agenda ----------
+function vistaAgenda() {
+  const f = diaSel, pr = variosProf() ? (profSel || PF()[0].id) : (PF()[0] || {}).id;
+  const ini = sumarDias(f, -((new Date(f + "T12:00").getDay() + 6) % 7)); // lunes de esa semana
+  const dias = Array.from({ length: 7 }, (_, i) => sumarDias(ini, i));
+  const cs = citasDia(f, pr), activas = cs.filter(ocupa);
+  // Línea de tiempo: bloques del horario + citas fuera del horario
+  const bl = bloques(f), usados = new Set(), filas = [];
+  const enBloque = (c, b, paso) => aMin(c.h) >= b.m && aMin(c.h) < b.m + paso;
+  const paso = Math.max(10, S.horario.paso || 30);
+  cs.filter(c => !bl.some(b => enBloque(c, b, paso))).forEach(c => { filas.push({ m: aMin(c.h), c }); usados.add(c.id); });
+  bl.forEach(b => {
+    const aqui = cs.filter(c => enBloque(c, b, paso));
+    if (aqui.length) aqui.forEach(c => { filas.push({ m: aMin(c.h), c }); usados.add(c.id); });
+    else {
+      const cubre = activas.find(c => aMin(c.h) < b.m && finCita(c) > b.m);
+      filas.push({ m: b.m, cont: cubre, alm: b.alm });
+    }
+  });
+  filas.sort((a, b) => a.m - b.m || (a.c ? 0 : 1));
+  const abierto = diaAbierto(f), pasado = f < hoy(), ya = f === hoy() ? ahoraMin() : -1;
+  const n = d => citasDia(d, pr).filter(ocupa).length;
+  return `<div class="wnav"><button class="btn ghost sm" data-sem="-7" aria-label="Semana anterior">‹</button><b>${cap(new Date(f + "T12:00").toLocaleDateString("es-CO", { month: "long", year: "numeric" }))}</b><button class="btn ghost sm" data-sem="7" aria-label="Semana siguiente">›</button><button class="btn ghost sm" id="aFecha" aria-label="Elegir fecha">📆</button>${f !== hoy() ? `<button class="btn sm" data-dia="${hoy()}">Hoy</button>` : ""}</div>
+    <div class="week" id="week">${dias.map(d => `<button type="button" class="wd ${d === f ? "on" : ""} ${d === hoy() ? "hoy" : ""} ${diaAbierto(d) ? "" : "off"}" data-dia="${d}"><small>${new Date(d + "T12:00").toLocaleDateString("es-CO", { weekday: "short" }).replace(".", "")}</small><b>${+d.slice(8)}</b><i>${n(d) ? n(d) + " cita" + (n(d) === 1 ? "" : "s") : ""}</i></button>`).join("")}</div>
+    ${variosProf() ? `<div class="chips" id="profChips">${PF().map(p => `<button class="chip ${p.id === pr ? "on" : ""}" data-prof="${p.id}"><span class="dot" style="background:${p.color}"></span>${esc(p.n)}</button>`).join("")}</div>` : ""}
+    <div class="card" id="cDia"><h3>${cap(fechaL(f))} <span class="tag k" style="margin-left:auto;text-transform:none">${activas.length} cita${activas.length === 1 ? "" : "s"}</span></h3>
+      ${!abierto ? `<p class="hint" style="margin:0 0 6px">🔒 Según tu horario este día no atiendes. Igual puedes agendar si lo necesitas.</p>` : ""}
+      ${filas.length ? filas.map(x => {
+        if (x.c) { const c = x.c, p = paciente(c.p), s = servicio(c.s);
+          return `<div class="slot"><div class="hr">${h12c(c.h)}</div><div class="ccard ${c.est === "canc" || c.est === "falto" ? "x" : ""}" data-cita="${c.id}" style="border-left-color:${(s && s.color) || "var(--teal)"}"><b>${esc(p.n)}</b><small>${esc(s ? s.n : c.sn || "Cita")} · ${h12(c.h)} – ${h12(finCita(c))}</small><small>${stTag(c)}${p.alerg ? ` <span class="st falto">⚠️ Alergias</span>` : ""}</small></div></div>`; }
+        if (x.cont) return `<div class="slot"><div class="hr">${h12c(x.m)}</div><div class="ccard cont" data-cita="${x.cont.id}"><small>↳ ${esc(paciente(x.cont.p).n)} (continúa)</small></div></div>`;
+        if (x.alm) return `<div class="slot alm"><div class="hr">${h12c(x.m)}</div><div class="libre">🍽️ Almuerzo</div></div>`;
+        if (pasado || x.m <= ya) return `<div class="slot alm"><div class="hr">${h12c(x.m)}</div><div class="libre">—</div></div>`;
+        return `<div class="slot"><div class="hr">${h12c(x.m)}</div><button type="button" class="libre" data-nueva="${aHM(x.m)}">${abierto ? "＋ Libre · agendar" : "＋ Agendar (día cerrado)"}</button></div>`;
+      }).join("") : `<p class="hint">Configura tu horario de atención en <b>Más</b>.</p>`}
+    </div>
+    ${!pasado && abierto ? `<button class="btn wa wide" id="aLibres" style="margin-bottom:12px">📤 Enviar horarios libres de este día</button>` : ""}`;
+}
+
+// ---------- Pacientes ----------
+function vistaPacientes() {
+  const q = norm(busca), mesHoy = hoy().slice(5, 7);
+  const F = {
+    todos: () => true, cita: p => !!proxCita(p.id), control: p => p.ctrl && p.ctrl <= masDias(7) && !proxCita(p.id),
+    faltan: p => statsPaciente(p.id).falto > 0, cumple: p => p.nac && p.nac.slice(5, 7) === mesHoy, debe: p => statsPaciente(p.id).debe > 0
+  };
+  const todos = PA(), n = k => todos.filter(F[k]).length;
+  const lista = todos.filter(p => F[filtro] && F[filtro](p) && (!q || norm(p.n + " " + (p.tel || "") + " " + (p.doc || "")).includes(q))).sort((a, b) => a.n.localeCompare(b.n));
+  return `<div class="search"><input class="in" id="busca" placeholder="🔎 Buscar por nombre, celular o documento" value="${esc(busca)}" autocomplete="off"></div>
+    <div class="chips">${[["todos", "Todos"], ["cita", "📅 Con cita"], ["control", "🔁 Control"], ["faltan", "❌ Han faltado"], ["debe", "💰 Deben"], ["cumple", "🎂 Cumplen este mes"]].map(([k, t]) => `<button class="chip ${filtro === k ? "on" : ""}" data-f="${k}">${t} · ${n(k)}</button>`).join("")}</div>
+    <div class="card" id="cLista">${lista.length ? lista.map(p => filaPaciente(p)).join("") : `<div class="empty"><div class="big">👥</div><p>${todos.length ? "No hay " + T.pers + " con ese filtro." : `Aún no tienes ${T.pers}. Toca <b>＋</b> para agregar el primero.`}</p></div>`}</div>
+    ${!esPro() ? `<p class="hint" style="text-align:center">Plan Gratis: ${todos.length} de ${CFG.GRATIS.pacientes} ${T.pers}.</p>` : ""}`;
+}
+
+// ---------- Recordar ----------
+function vistaRecordar() {
+  const rm = CI().filter(c => c.f === masDias(1) && (c.est === "pend" || c.est === "conf")).sort(ordenCitas);
+  const sh = sinConfirmarHoy(), ctl = controlesPend(), cum = cumplenHoy(), fal = faltaron(), deb = porCobrar();
+  const bWa = (attr, id, t) => `<button class="btn wa sm go" data-${attr}="${id}">${t || "📲"}</button>`;
+  return `<div class="card hero"><small>📲 Recordatorios</small><div class="n">${nRecordar() ? nRecordar() + " pendiente" + (nRecordar() === 1 ? "" : "s") : "¡Todo al día! ✅"}</div><small>Un mensaje a tiempo evita sillas vacías. Toca 📲 y se abre WhatsApp con el mensaje listo.</small></div>
+    <div class="card" id="cManana"><h3>📅 Citas de mañana</h3>
+      ${rm.length ? rm.map(c => filaCita(c, { btn: c.rec ? `<button class="btn ghost sm go" data-recordar="${c.id}">📨 ✓</button>` : bWa("recordar", c.id) })).join("") : `<p class="hint" style="margin:0">No hay citas para mañana.</p>`}
+      ${rm.filter(c => !c.rec).length > 1 ? `<p class="hint" style="font-size:12px;margin:8px 0 0">Ve tocando 📲 uno por uno: al volver a la app queda marcado como recordado.</p>` : ""}</div>
+    ${sh.length ? `<div class="card"><h3>🕓 Hoy sin confirmar</h3>${sh.map(c => filaCita(c, { btn: bWa("recordar", c.id) })).join("")}</div>` : ""}
+    <div class="card" id="cCtl"><h3>🔁 Controles por agendar</h3>
+      ${ctl.length ? ctl.map(p => filaPaciente(p, `🔁 ${esc(p.ctrlS || "Control")} · ${p.ctrl < hoy() ? `vencido desde ${fechaD(p.ctrl)}` : p.ctrl === hoy() ? "le toca hoy" : "le toca el " + fechaD(p.ctrl)}`).replace(/<button class="btn wa sm" data-wap="[^"]+"[^>]*>💬<\/button>/, bWa("ctl", p.id))).join("")
+        : `<p class="hint" style="margin:0">Cuando atiendas una cita y elijas <b>próximo control</b>, aquí te aparece el día que le toca para invitarlo a volver.</p>`}</div>
+    ${fal.length ? `<div class="card"><h3>🔄 Reagendar a quienes faltaron o cancelaron</h3>${fal.map(c => filaCita(c, { fecha: true, btn: bWa("reag", c.id) })).join("")}<p class="hint" style="font-size:12px;margin:6px 0 0">Últimos 30 días, sin otra cita agendada.</p></div>` : ""}
+    ${deb.length ? `<div class="card"><h3>💰 Pagos pendientes</h3>${deb.map(c => filaCita(c, { fecha: true, btn: bWa("cobro", c.id, "💰") })).join("")}</div>` : ""}
+    ${cum.length ? `<div class="card"><h3>🎂 Cumpleaños de hoy</h3>${cum.map(p => filaPaciente(p, `🎂 Cumple ${edad(p.nac) != null ? edad(p.nac) + " años" : "años"}`).replace(/<button class="btn wa sm" data-wap="[^"]+"[^>]*>💬<\/button>/, bWa("cumple", p.id, "🎉"))).join("")}</div>` : ""}`;
+}
+
+// ---------- Reportes ----------
+const mesN = off => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - off); return d.toLocaleDateString("es-CO", { month: "long" }); };
+function mesData(off) {
+  const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - off); const k = keyDe(d).slice(0, 7);
+  const cs = CI().filter(c => c.f.slice(0, 7) === k);
+  const aten = cs.filter(c => c.est === "aten"), falto = cs.filter(c => c.est === "falto"), canc = cs.filter(c => c.est === "canc");
+  const cobrado = aten.filter(c => c.pago && c.pago.m !== "debe");
+  const ingresos = cobrado.reduce((s, c) => s + num(c.pago.v), 0);
+  const perdida = falto.reduce((s, c) => s + num(c.precio), 0);
+  const tasa = aten.length + falto.length ? Math.round(falto.length * 100 / (aten.length + falto.length)) : null;
+  const porSv = {}, porPr = {}, porMet = {};
+  aten.forEach(c => { const s = servicio(c.s), n = s ? s.n : c.sn || "Otro"; porSv[n] = porSv[n] || { n, c: 0, v: 0 }; porSv[n].c++; porSv[n].v += c.pago && c.pago.m !== "debe" ? num(c.pago.v) : 0;
+    const p = prof(c.pr), pn = p ? p.n : "—"; porPr[pn] = porPr[pn] || { n: pn, c: 0, v: 0 }; porPr[pn].c++; porPr[pn].v += c.pago && c.pago.m !== "debe" ? num(c.pago.v) : 0; });
+  cobrado.forEach(c => { porMet[c.pago.m] = (porMet[c.pago.m] || 0) + num(c.pago.v); });
+  const nuevos = PA().filter(p => p.creado && keyDe(new Date(p.creado)).slice(0, 7) === k).length;
+  return { k, n: mesN(off), total: cs.length - canc.length, aten: aten.length, falto: falto.length, canc: canc.length, ingresos, perdida, tasa, nuevos,
+    porSv: Object.values(porSv).sort((a, b) => b.c - a.c), porPr: Object.values(porPr).sort((a, b) => b.v - a.v), porMet };
+}
+const METODOS = [["efectivo", "💵 Efectivo"], ["nequi", "📱 Nequi"], ["breb", "🔑 Bre-B"], ["tarjeta", "💳 Tarjeta"], ["transf", "🏦 Transferencia"], ["debe", "⏳ Queda debiendo"]];
+const metN = k => (METODOS.find(m => m[0] === k) || [k, k])[1];
+function vistaReportes() {
+  const pro = esPro(), M = pro ? 6 : 1;
+  if (repMes >= M) repMes = 0;
+  const m = mesData(repMes), meses = Array.from({ length: 6 }, (_, i) => mesData(i)), mx = Math.max(1, ...meses.map(x => x.ingresos));
+  const top = (() => { const t = {}; CI().filter(c => c.est === "aten").forEach(c => { t[c.p] = (t[c.p] || 0) + 1; }); return Object.entries(t).sort((a, b) => b[1] - a[1]).slice(0, pro ? 10 : 3).map(([id, n]) => ({ p: paciente(id), n })).filter(x => x.p); })();
+  return `<div class="secnav"><button class="btn ghost sm" data-go="mas">‹</button><h2>📊 Reportes</h2></div>
+    <div class="chips">${Array.from({ length: 6 }, (_, i) => `<button class="chip ${repMes === i ? "on" : ""}" ${i < M ? `data-rm="${i}"` : `data-pro="reportes"`}>${i >= M ? "🔒 " : ""}${cap(mesN(i))}</button>`).join("")}</div>
+    <div class="card hero"><small>💵 Facturado en ${m.n}</small><div class="n">${plata(m.ingresos)}</div><small>${m.aten} cita${m.aten === 1 ? "" : "s"} atendida${m.aten === 1 ? "" : "s"} · ${m.nuevos} ${m.nuevos === 1 ? T.per + " nuevo" : T.pers + " nuevos"}</small></div>
+    <div class="rep">
+      <div class="kpi"><div class="n">${m.total}</div><div class="t">📅 Citas</div></div>
+      <div class="kpi g"><div class="n">${m.aten}</div><div class="t">🟢 Atendidas</div></div>
+      <div class="kpi r"><div class="n">${m.falto}</div><div class="t">❌ No asistieron</div></div>
+    </div>
+    <div class="card"><h3>❌ Inasistencias</h3>
+      ${m.tasa != null ? `<p class="hint" style="margin:0 0 6px">De cada 100 citas, <b>${m.tasa}</b> no llegaron. ${m.tasa >= 15 ? "Es alto: recuerda <b>todas</b> las citas el día antes desde <b>📲 Recordar</b>." : m.tasa > 0 ? "Vas bien. Sigue recordando el día antes." : "¡Excelente! Nadie faltó."}</p>
+      <div class="bar"><i style="width:${m.tasa}%;background:linear-gradient(90deg,#ef4444,#f97316)"></i></div>` : `<p class="hint" style="margin:0">Aún no hay citas atendidas este mes.</p>`}
+      ${m.perdida ? `<div class="tot" style="margin-top:10px"><span>💸 Dejaste de facturar</span><b style="color:var(--red)">${plata(m.perdida)}</b></div>` : ""}
+      ${m.canc ? `<p class="hint" style="margin:6px 0 0;font-size:12.5px">🚫 ${m.canc} cita${m.canc === 1 ? "" : "s"} cancelada${m.canc === 1 ? "" : "s"}.</p>` : ""}</div>
+    <div class="card"><h3>🩺 Servicios más pedidos</h3>${m.porSv.length ? m.porSv.slice(0, pro ? 20 : 3).map(s => `<div style="margin:6px 0"><b style="font-size:13.5px">${esc(s.n)}</b><span style="float:right;font-weight:900;font-size:13px">${s.c} · ${plata(s.v)}</span><div class="bar"><i style="width:${s.c * 100 / m.porSv[0].c}%"></i></div></div>`).join("") : `<p class="hint" style="margin:0">Cuando atiendas citas aparecerán aquí.</p>`}</div>
+    ${variosProf() && m.porPr.length ? `<div class="card"><h3>👩‍⚕️ Por profesional</h3>${m.porPr.map(s => `<div class="tot"><span>${esc(s.n)} · ${s.c} cita${s.c === 1 ? "" : "s"}</span><b style="font-size:15px">${plata(s.v)}</b></div>`).join("")}</div>` : ""}
+    ${Object.keys(m.porMet).length ? `<div class="card"><h3>💳 Cómo te pagaron</h3>${Object.entries(m.porMet).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="tot"><span>${metN(k)}</span><b style="font-size:15px">${plata(v)}</b></div>`).join("")}
+      ${porCobrar().length ? `<p class="hint" style="margin:6px 0 0">⏳ Por cobrar en total: <b>${plata(porCobrar().reduce((s, c) => s + num(c.pago.v), 0))}</b></p>` : ""}</div>` : ""}
+    <div class="card" id="cMeses"><h3>📈 Últimos 6 meses</h3>
+      ${pro ? meses.map(x => `<div style="margin:6px 0"><small style="font-weight:900;color:var(--mid)">${cap(x.n)}</small><span style="float:right;font-weight:900;font-size:13px">${plata(x.ingresos)} · ${x.aten} citas${x.tasa ? ` · ${x.tasa}% faltas` : ""}</span><div class="bar"><i style="width:${x.ingresos * 100 / mx}%"></i></div></div>`).join("")
+        : `<div class="lock"><div style="filter:blur(4px);opacity:.6;pointer-events:none">${meses.slice(0, 3).map(x => `<div style="margin:6px 0"><small style="font-weight:900">mes</small><div class="bar"><i style="width:${30 + Math.random() * 60}%"></i></div></div>`).join("")}</div><div class="veil"><button class="btn gold sm" data-pro="reportes">👑 Ver 6 meses con PRO</button></div></div>`}</div>
+    <div class="card"><h3>⭐ ${T.Pers} más fieles</h3>${top.length ? top.map(x => filaPaciente(x.p, `${x.n} cita${x.n === 1 ? "" : "s"} atendida${x.n === 1 ? "" : "s"}`)).join("") : `<p class="hint" style="margin:0">Aparecerán cuando atiendas citas.</p>`}</div>`;
+}
+
+// ---------- Más ----------
+function vistaMas() {
+  const pro = esPro(), H = S.horario, DN = ["D", "L", "M", "M", "J", "V", "S"];
+  return `<button class="btn wide" data-go="reportes" id="aRep" style="margin-bottom:12px;background:linear-gradient(135deg,#1e40af,#0891b2)">📊 Ver reportes del negocio</button>
+  <div class="card" id="cNeg"><h3>🏪 Mi negocio</h3>
+    <button class="btn ghost wide" id="aNeg" style="margin-bottom:8px;justify-content:flex-start;text-align:left">${tipo().e} ${esc(S.meta.negocio || "Mi negocio")}${S.meta.dir ? ` · <span class="mini">📍 ${esc(S.meta.dir)}</span>` : ""}</button>
+    <button class="btn ghost wide" id="aHor" style="margin-bottom:8px;justify-content:flex-start">🕐 Horario: ${[1, 2, 3, 4, 5, 6, 0].filter(d => H.dias.includes(d)).map(d => DN[d]).join(" ")} · ${h12(H.ini)} a ${h12(H.fin)}</button>
+    <button class="btn ghost wide" id="aDatos" style="justify-content:flex-start">💳 Datos de pago: ${S.meta.nequi || S.meta.llave ? esc([S.meta.nequi && "Nequi " + S.meta.nequi, S.meta.llave && "Bre-B " + S.meta.llave].filter(Boolean).join(" · ")) : "sin configurar"}</button></div>
+  <div class="card" id="cServ"><h3>🩺 Servicios <span class="tag k" style="margin-left:auto">${SV().length}</span></h3>
+    <p class="hint" style="margin:0 0 8px">Con su duración y precio. Al agendar solo tocas el servicio y la app calcula los horarios libres.</p>
+    <button class="btn ghost wide" id="aServ">🩺 Ver y editar servicios</button></div>
+  <div class="card" id="cProf"><h3>👩‍⚕️ Profesionales ${pro ? "" : `<span class="tag y" style="margin-left:auto">👑 PRO</span>`}</h3>
+    <p class="hint" style="margin:0 0 8px">${variosProf() ? `${PF().length} agendas: ${PF().map(p => esc(p.n)).join(", ")}.` : "¿Atienden varias personas? Cada profesional tiene su propia agenda, sin cruces."}</p>
+    <button class="btn ghost wide" id="aProf">👩‍⚕️ ${variosProf() ? "Administrar profesionales" : "Agregar profesionales"}</button></div>
+  <div class="card" id="cAviso"><h3>🔔 Aviso diario de citas</h3>
+    ${S.ajustes.aviso ? `<div class="okbox">✅ Activo. Cada mañana te avisamos tus citas del día y a quién recordar.</div><button class="btn ghost wide sm" id="avOff">Desactivar aviso</button>`
+      : `<p class="hint" style="margin:0 0 8px">Recibe cada mañana una notificación con tu agenda del día, para que no se te pase ninguna cita.</p><button class="btn wide" id="avOn">🔔 Activar aviso diario</button>`}</div>
+  <div class="card" id="cNube"><h3>☁️ Copia en la nube ${pro ? "" : `<span class="tag y" style="margin-left:auto">👑 PRO</span>`}</h3>
+    ${pro ? `<div class="okbox">✅ Tu agenda y tus ${T.pers} se guardan solos en la nube. Si pierdes o cambias el celular, los recuperas con tu código.</div>
+      <p class="hint" style="font-size:12.5px;margin:4px 0 8px">Última copia: <b>${S.nube && S.nube.ts ? hace(S.nube.ts) : "aún no"}</b> · Usa el mismo código en hasta ${CFG.MAX_CEL} celulares (recepción y consultorio).</p>
+      <div class="grid2"><button class="btn ghost" id="nSubir">☁️ Guardar ahora</button><button class="btn ghost" id="nBajar">⬇️ Traer cambios</button></div>`
+    : `<p class="hint" style="margin:0 0 8px">Si se te pierde o se daña el celular, pierdes tu agenda y tus ${T.pers}. Con <b>PRO</b> todo queda guardado en la nube y lo usas en varios celulares.</p><button class="btn gold wide" data-pro="nube">👑 Activar copia en la nube</button>`}</div>
+  <div class="card"><h3>⚙️ Ajustes</h3>
+    <div class="grid2" style="margin-bottom:8px"><button class="btn ghost" id="aExp">💾 Copia en archivo</button><button class="btn ghost" id="aImp">📂 Restaurar archivo</button></div>
+    <button class="btn ghost wide" id="aCsv" style="margin-bottom:8px">📄 Exportar ${T.pers} y citas a Excel</button>
+    <button class="btn ghost wide dl-only" id="aInstall" style="margin-bottom:8px">📲 Instalar la app en el celular</button>
+    <a class="btn wa wide" style="margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Necesito ayuda con ${APP}`)}">💬 Soporte por WhatsApp</a>
+    <button class="btn ghost wide sm" id="aBorrar" style="color:var(--red)">🗑️ Borrar todos los datos de este celular</button>
+  </div>
+  ${esAdminCel() ? `<button class="btn wide" id="aAdmin" style="background:#1f2937;margin-bottom:12px">🛠️ Panel de administrador</button>` : ""}`;
+}
+
+// ================= EVENTOS =================
+const PRO_MSG = {
+  pacientes: () => `El plan Gratis lleva hasta <b>${CFG.GRATIS.pacientes} ${T.pers}</b>. Con <b>PRO</b> tienes ${T.pers} ilimitados, varios profesionales, copia en la nube y reportes completos.`,
+  prof: () => "Con <b>PRO</b> agregas hasta " + CFG.MAX_PROF + " profesionales, cada uno con su propia agenda y sus reportes, sin cruces de horario.",
+  reportes: () => "Con <b>PRO</b> ves 6 meses de reportes: facturación, inasistencias, servicios y profesionales.",
+  nube: () => `Con <b>PRO</b> tu agenda y tus ${T.pers} se guardan solos en la nube y la usas en hasta ${CFG.MAX_CEL} celulares.`
+};
+function montar() {
+  const V = $("#view"), q = s => V.querySelector(s);
+  V.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+  V.querySelectorAll("[data-pac]").forEach(b => b.onclick = () => verPaciente(b.dataset.pac));
+  V.querySelectorAll("[data-wap]").forEach(b => b.onclick = e => { e.stopPropagation(); chatPaciente(b.dataset.wap); });
+  V.querySelectorAll("[data-cita]").forEach(b => b.onclick = e => { if (e.target.closest("button")) return; verCita(b.dataset.cita); });
+  V.querySelectorAll("[data-aten]").forEach(b => b.onclick = e => { e.stopPropagation(); atender(b.dataset.aten); });
+  V.querySelectorAll("[data-recordar]").forEach(b => b.onclick = e => { e.stopPropagation(); recordar(b.dataset.recordar); });
+  V.querySelectorAll("[data-ctl]").forEach(b => b.onclick = e => { e.stopPropagation(); invitarControl(b.dataset.ctl); });
+  V.querySelectorAll("[data-reag]").forEach(b => b.onclick = e => { e.stopPropagation(); reagendarMsg(b.dataset.reag); });
+  V.querySelectorAll("[data-cobro]").forEach(b => b.onclick = e => { e.stopPropagation(); cobrarCita(b.dataset.cobro); });
+  V.querySelectorAll("[data-cumple]").forEach(b => b.onclick = e => { e.stopPropagation(); felicitar(b.dataset.cumple); });
+  V.querySelectorAll("[data-pro]").forEach(b => b.onclick = () => pedirPro(PRO_MSG[b.dataset.pro]()));
+  V.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filtro = b.dataset.f; render(); });
+  V.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { repMes = +b.dataset.rm; render(); });
+  V.querySelectorAll("[data-dia]").forEach(b => b.onclick = () => { diaSel = b.dataset.dia; if (tab !== "agenda") go("agenda"); else render(); });
+  V.querySelectorAll("[data-sem]").forEach(b => b.onclick = () => { diaSel = sumarDias(diaSel, +b.dataset.sem); render(); });
+  V.querySelectorAll("[data-prof]").forEach(b => b.onclick = () => { profSel = b.dataset.prof; render(); });
+  V.querySelectorAll("[data-nueva]").forEach(b => b.onclick = () => formCita({ f: diaSel, h: b.dataset.nueva, pr: variosProf() ? (profSel || PF()[0].id) : undefined }));
+  if (q("#hero") && tab === "inicio") q("#hero").onclick = () => { diaSel = hoy(); go("agenda"); };
+  if (q("#aFecha")) q("#aFecha").onclick = elegirFecha;
+  if (q("#aLibres")) q("#aLibres").onclick = () => enviarLibres(diaSel);
+  if (q("#qCita")) q("#qCita").onclick = () => formCita();
+  if (q("#eCita")) q("#eCita").onclick = () => formCita();
+  if (q("#qPac")) q("#qPac").onclick = () => formPaciente();
+  if (q("#qLibres")) q("#qLibres").onclick = () => enviarLibres(diaAbierto(hoy()) && libres(hoy(), profSel || PF()[0].id, 30).length ? hoy() : siguienteDiaAbierto());
+  if (q("#busca")) { const i = q("#busca"); i.oninput = () => { busca = i.value; const pos = i.selectionStart; render(); const n = $("#busca"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }; }
+  if (q("#aNeg")) q("#aNeg").onclick = editarNegocio;
+  if (q("#aHor")) q("#aHor").onclick = editarHorario;
+  if (q("#aServ")) q("#aServ").onclick = misServicios;
+  if (q("#aProf")) q("#aProf").onclick = misProfesionales;
+  if (q("#avOn")) q("#avOn").onclick = activarAviso;
+  if (q("#avOff")) q("#avOff").onclick = desactivarAviso;
+  if (q("#bAvOn")) q("#bAvOn").onclick = activarAviso;
+  if (q("#bAvNo")) q("#bAvNo").onclick = () => { S.ajustes.avisoNo = true; guardar(false); render(); };
+  if (q("#aDatos")) q("#aDatos").onclick = datosCobro;
+  if (q("#nSubir")) q("#nSubir").onclick = async () => { const ok = await subir(true); toast(ok ? "☁️ Copia guardada en la nube" : "⚠️ No se pudo. Revisa tu internet"); render(); };
+  if (q("#nBajar")) q("#nBajar").onclick = () => bajarNube(false);
+  if (q("#aExp")) q("#aExp").onclick = exportar;
+  if (q("#aImp")) q("#aImp").onclick = importar;
+  if (q("#aCsv")) q("#aCsv").onclick = exportarExcel;
+  if (q("#aBorrar")) q("#aBorrar").onclick = borrarTodo;
+  if (q("#aAdmin")) q("#aAdmin").onclick = abrirAdmin;
+  if (q("#aInstall")) q("#aInstall").onclick = instalar;
+}
+$("#fab").onclick = () => tab === "pacientes" ? formPaciente() : formCita(tab === "agenda" ? { f: diaSel >= hoy() ? diaSel : hoy(), pr: profSel || undefined } : null);
+function siguienteDiaAbierto() { for (let i = 0; i < 14; i++) { const d = masDias(i); if (diaAbierto(d) && libres(d, profSel || PF()[0].id, 30).length) return d; } return masDias(1); }
+function elegirFecha() {
+  openSheet(`<h3>📆 Ir a una fecha</h3><input class="in" type="date" id="gF" value="${diaSel}"><div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Ver agenda</button></div>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    sh.querySelector("[data-ok]").onclick = () => { const v = sh.querySelector("#gF").value; if (v) { diaSel = v; closeSheet(); render(); } };
+  });
+}
+
+// ================= PACIENTES / CLIENTES =================
+function puedePaciente() {
+  if (esPro() || PA().length < CFG.GRATIS.pacientes) return true;
+  pedirPro(PRO_MSG.pacientes()); return false;
+}
+function formPaciente(id, alGuardar, nombreIni) {
+  const p = id ? paciente(id) : null;
+  if (!p && !puedePaciente()) return;
+  const d = p || { n: nombreIni || "", tel: "", doc: "", nac: "", alerg: "", nota: "", acud: "" };
+  openSheet(`<h3>${p ? "✏️ Editar " + T.per : "👤 Nuevo " + T.per}</h3>
+    <label class="fl" for="pN">Nombre completo</label><input class="in" id="pN" maxlength="50" value="${esc(d.n)}" placeholder="Ej: Ana María Gómez">
+    <label class="fl" for="pT">Celular (WhatsApp para confirmar y recordar)</label><input class="in" id="pT" type="tel" inputmode="tel" maxlength="20" value="${esc(d.tel)}" placeholder="Ej: 300 123 4567">
+    <div class="row"><div><label class="fl" for="pD">Documento (opcional)</label><input class="in" id="pD" maxlength="20" value="${esc(d.doc)}" placeholder="C.C."></div>
+    <div><label class="fl" for="pB">Fecha de nacimiento</label><input class="in" id="pB" type="date" max="${hoy()}" value="${esc(d.nac)}"></div></div>
+    ${S.meta.tipo === "vet" ? `<label class="fl" for="pA2">Dueño / acudiente</label><input class="in" id="pA2" maxlength="50" value="${esc(d.acud)}" placeholder="Ej: Carlos Pérez (dueño de Max)">` : `<label class="fl" for="pA2">Acudiente (opcional, para menores)</label><input class="in" id="pA2" maxlength="50" value="${esc(d.acud)}" placeholder="Ej: mamá: Laura Ruiz">`}
+    <label class="fl" for="pA">⚠️ Alergias o condiciones importantes (opcional)</label><input class="in" id="pA" maxlength="120" value="${esc(d.alerg)}" placeholder="Ej: alérgico a la penicilina, hipertenso">
+    <label class="fl" for="pO">Nota (opcional)</label><input class="in" id="pO" maxlength="120" value="${esc(d.nota)}" placeholder="Ej: prefiere citas en la tarde, EPS Sura">
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>${p ? "Guardar" : "Agregar"}</button></div>
+    ${p ? `<button class="btn ghost wide sm" data-del style="margin-top:10px;color:var(--red)">🗑️ Borrar ${T.per}</button>` : ""}`, sh => {
+    sh.querySelector("[data-x]").onclick = () => p ? verPaciente(p.id) : closeSheet();
+    setTimeout(() => !p && sh.querySelector("#pN").focus(), 250);
+    sh.querySelector("[data-ok]").onclick = () => {
+      const n = sh.querySelector("#pN").value.trim(); if (!n) { toast("Escribe el nombre"); return; }
+      const tel = sh.querySelector("#pT").value.trim();
+      const ya = PA().find(x => (!p || x.id !== p.id) && (norm(x.n) === norm(n) || (tel && telWa(x.tel) && telWa(x.tel) === telWa(tel))));
+      if (ya) { toast(`Ya existe: ${ya.n}${ya.tel ? " · " + ya.tel : ""}`); return; }
+      const o = p || { id: uid(), creado: Date.now() };
+      Object.assign(o, { n, tel, doc: sh.querySelector("#pD").value.trim(), nac: sh.querySelector("#pB").value, acud: sh.querySelector("#pA2").value.trim(), alerg: sh.querySelector("#pA").value.trim(), nota: sh.querySelector("#pO").value.trim() }); tocar(o);
+      if (!p) S.pacientes.push(o);
+      guardar(); render(); vibrar(15);
+      if (alGuardar) alGuardar(o); else if (p) verPaciente(o.id); else { closeSheet(); toast(`👤 ${n} agregado`); verPaciente(o.id); }
+    };
+    const del = sh.querySelector("[data-del]");
+    if (del) del.onclick = async () => {
+      const st = statsPaciente(p.id);
+      if (!(await confirmar("🗑️ Borrar " + T.per, `Se borra <b>${esc(p.n)}</b> con sus ${st.cs.length} cita${st.cs.length === 1 ? "" : "s"} y su historial.`, "Borrar", "red"))) { verPaciente(p.id); return; }
+      p.x = 1; tocar(p); vivos(S.citas).filter(c => c.p === p.id).forEach(c => { c.x = 1; tocar(c); }); guardar(); render(); toast(T.Per + " borrado");
+    };
+  });
+}
+function verPaciente(id) {
+  const p = paciente(id); if (!p || p.x) return;
+  const st = statsPaciente(id), pc = proxCita(id), ed = edad(p.nac);
+  const hist = st.cs.slice().sort((a, b) => ordenCitas(b, a));
+  const evos = hist.filter(c => c.evo);
+  openSheet(`<div style="display:flex;align-items:center;gap:10px"><div style="width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:21px;font-weight:900;background:var(--soft);color:var(--teal);flex:none">${inicial(p.n)}</div>
+      <div style="flex:1;min-width:0"><h3 style="margin:0">${esc(p.n)}</h3><div class="mini">${[ed != null && ed + " años", p.doc && "Doc. " + esc(p.doc), p.tel && "📱 " + esc(p.tel)].filter(Boolean).join(" · ") || "Sin datos de contacto"}</div></div></div>
+    ${p.alerg ? `<div class="alerta">⚠️ ${esc(p.alerg)}</div>` : ""}
+    ${p.acud ? `<p class="hint" style="margin:6px 0 0;font-size:12.5px">👪 ${esc(p.acud)}</p>` : ""}
+    ${p.nota ? `<p class="hint" style="margin:6px 0 0;font-size:12.5px">📝 ${esc(p.nota)}</p>` : ""}
+    <div class="rep" style="margin:12px 0 0"><div class="kpi g"><div class="n">${st.aten}</div><div class="t">Atendidas</div></div><div class="kpi r"><div class="n">${st.falto}</div><div class="t">No asistió</div></div><div class="kpi b"><div class="n" style="font-size:16px">${plata(st.pagado)}</div><div class="t">Pagado</div></div></div>
+    ${st.debe ? `<div class="tot"><span>⏳ Debe</span><b style="color:var(--red)">${plata(st.debe)}</b></div>` : ""}
+    ${pc ? `<div class="okbox">📅 Próxima cita: <b>${cuando(pc.f)} · ${h12(pc.h)}</b>${servicio(pc.s) ? " · " + esc(servicio(pc.s).n) : ""}</div>` : p.ctrl ? `<div class="pend">🔁 Control de ${esc(p.ctrlS || "seguimiento")}: ${p.ctrl <= hoy() ? "<b>ya le toca</b>" : "el " + fechaL(p.ctrl)}</div>` : ""}
+    <div class="acts3">
+      <button class="btn" data-a="cita"><span>📅</span>Agendar</button>
+      <button class="btn wa" data-a="wa" ${p.tel ? "" : "disabled"}><span>💬</span>WhatsApp</button>
+      ${p.tel ? `<a class="btn ghost" href="tel:${esc(String(p.tel).replace(/[^\d+]/g, ""))}"><span>📞</span>Llamar</a>` : `<button class="btn ghost" disabled><span>📞</span>Llamar</button>`}
+      <button class="btn ghost" data-a="nota"><span>🗒️</span>Nota clínica</button>
+      <button class="btn ghost" data-a="ed"><span>✏️</span>Editar</button>
+      <button class="btn ghost" data-a="x"><span>✖️</span>Cerrar</button>
+    </div>
+    ${evos.length ? `<h3 style="font-size:15px;margin-top:4px">🗒️ Historial de atención</h3>${evos.slice(0, 15).map(c => `<div class="evo"><small>${fechaC(c.f)} · ${esc(servicio(c.s) ? servicio(c.s).n : c.sn || "Atención")}${variosProf() && prof(c.pr) ? " · " + esc(prof(c.pr).n) : ""}</small>${esc(c.evo).replace(/\n/g, "<br>")}</div>`).join("")}` : ""}
+    <h3 style="font-size:15px;margin-top:8px">🗂️ Citas</h3>
+    ${hist.length ? hist.slice(0, 30).map(c => filaCita(c, { fecha: true })).join("") : `<p class="hint">Aún no tiene citas. Toca <b>📅 Agendar</b>.</p>`}`, sh => {
+    sh.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+      const a = b.dataset.a;
+      if (a === "cita") formCita({ p: id }); else if (a === "wa") chatPaciente(id); else if (a === "ed") formPaciente(id);
+      else if (a === "nota") notaClinica(id); else closeSheet();
+    });
+    sh.querySelectorAll("[data-cita]").forEach(b => b.onclick = () => verCita(b.dataset.cita, () => verPaciente(id)));
+  });
+}
+function notaClinica(pid) {
+  const p = paciente(pid);
+  const ult = CI().filter(c => c.p === pid && c.est === "aten").sort((a, b) => ordenCitas(b, a))[0];
+  openSheet(`<h3>🗒️ Nota de atención</h3><p class="hint">${ult ? `Se guarda en la atención del <b>${fechaC(ult.f)}</b>${servicio(ult.s) ? " (" + esc(servicio(ult.s).n) + ")" : ""}.` : `Se guarda como una atención de hoy de <b>${esc(p.n)}</b>.`}</p>
+    <textarea class="in" id="nE" maxlength="1500" placeholder="Qué se hizo, observaciones, indicaciones…">${ult && ult.evo ? esc(ult.evo) : ""}</textarea>
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Guardar</button></div>`, sh => {
+    sh.querySelector("[data-x]").onclick = () => verPaciente(pid);
+    sh.querySelector("[data-ok]").onclick = () => {
+      const t = sh.querySelector("#nE").value.trim(); if (!t) { verPaciente(pid); return; }
+      if (ult) { ult.evo = t; tocar(ult); }
+      else S.citas.push(tocar({ id: uid(), p: pid, f: hoy(), h: aHM(Math.floor(ahoraMin() / 5) * 5), dur: 30, est: "aten", precio: 0, pago: { v: 0, m: "efectivo" }, evo: t, sn: "Nota de atención", pr: (PF()[0] || {}).id, creado: Date.now() }));
+      guardar(); render(); toast("🗒️ Nota guardada"); verPaciente(pid);
+    };
+  });
+}
+function chatPaciente(pid) {
+  const p = paciente(pid); if (!p || !p.tel) { toast("Este " + T.per + " no tiene celular"); return; }
+  abrirWa(p.tel, `Hola ${nombre1(p)} 👋 Te escribimos de *${S.meta.negocio || "nuestro consultorio"}*.`);
+}
+
+// ================= CITAS =================
+// Formulario: paciente, servicio, profesional, fecha, hora libre y precio
+function formCita(pre, editId) {
+  pre = pre || {};
+  const ed = editId ? cita(editId) : null;
+  if (!PA().length && !ed && !pre.p) { nuevaCitaPacienteNuevo(pre); return; }
+  const st = {
+    p: ed ? ed.p : pre.p || "", s: ed ? ed.s : pre.s || (SV()[0] || {}).id || "", pr: ed ? ed.pr : pre.pr || (variosProf() ? profSel || PF()[0].id : (PF()[0] || {}).id),
+    f: ed ? ed.f : pre.f || (diaAbierto(hoy()) && libres(hoy(), pre.pr || profSel || (PF()[0] || {}).id, 30).length ? hoy() : siguienteDiaAbierto()),
+    h: ed ? ed.h : pre.h || "", dur: ed ? ed.dur : 0, precio: ed ? ed.precio : null, otra: !ed && !!pre.h
+  };
+  const sv = () => servicio(st.s);
+  if (!st.dur) st.dur = sv() ? sv().dur : 30;
+  if (st.precio == null) st.precio = sv() ? sv().precio : 0;
+  const lista = PA().slice().sort((a, b) => a.n.localeCompare(b.n));
+  openSheet(`<h3>${ed ? "📅 Reprogramar / editar cita" : "📅 Nueva cita"}</h3>
+    <label class="fl" for="cP">${T.Per}</label>
+    <div class="row"><select class="in" id="cP"><option value="">— Elige el ${T.per} —</option>${lista.map(p => `<option value="${p.id}" ${p.id === st.p ? "selected" : ""}>${esc(p.n)}${p.tel ? " · " + esc(p.tel) : ""}</option>`).join("")}</select><button class="btn ghost" id="cPN" type="button" style="flex:0 0 52px" aria-label="Nuevo ${T.per}">＋</button></div>
+    <div id="cPA"></div>
+    <label class="fl">Servicio</label>
+    <div class="sgrid" id="cS">${SV().map(s => `<button type="button" class="sb ${s.id === st.s ? "on" : ""}" data-s="${s.id}" style="border-left-color:${s.color}"><b>${esc(s.n)}</b><small>${durTxt(s.dur)} · ${plata(s.precio)}</small></button>`).join("")}</div>
+    ${variosProf() ? `<label class="fl">Profesional</label><div class="chips" id="cPr">${PF().map(p => `<button class="chip ${p.id === st.pr ? "on" : ""}" data-pr="${p.id}"><span class="dot" style="background:${p.color}"></span>${esc(p.n)}</button>`).join("")}</div>` : ""}
+    <label class="fl" for="cF">Fecha</label>
+    <div class="chips" id="cFq">${[0, 1, 2, 3, 4, 5, 6].map(i => masDias(i)).map(d => `<button class="chip ${d === st.f ? "on" : ""}" data-fq="${d}">${d === hoy() ? "Hoy" : d === masDias(1) ? "Mañana" : cap(fechaC(d))}</button>`).join("")}</div>
+    <input class="in" id="cF" type="date" value="${st.f}">
+    <label class="fl">Hora <span class="mini" id="cHi"></span></label>
+    <div class="hgrid" id="cH"></div>
+    <button class="chip" id="cOtra" type="button" style="margin-top:2px">🕐 Otra hora</button>
+    <input class="in hidden" id="cHo" type="time" step="300" value="${st.h || ""}" style="margin-top:6px">
+    <div id="cCh"></div>
+    <div class="row"><div><label class="fl" for="cD">Duración (min)</label><input class="in" id="cD" inputmode="numeric" value="${st.dur}"></div><div><label class="fl" for="cV">Precio</label><input class="in" id="cV" inputmode="numeric" value="${st.precio ? fmt(st.precio) : ""}" placeholder="$0"></div></div>
+    <label class="fl" for="cN">Nota (opcional)</label><input class="in" id="cN" maxlength="120" value="${esc(ed ? ed.nota : "")}" placeholder="Ej: viene con radiografía, primera vez">
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>${ed ? "Guardar cambios" : "📅 Agendar"}</button></div>`, sh => {
+    const q = s => sh.querySelector(s);
+    const pintarPac = () => { const p = paciente(st.p); q("#cPA").innerHTML = p && p.alerg ? `<div class="alerta">⚠️ ${esc(p.alerg)}</div>` : p && proxCita(p.id) && (!ed || proxCita(p.id).id !== ed.id) ? `<div class="pend" style="font-size:12.5px">Ya tiene cita ${cuando(proxCita(p.id).f)} a las ${h12(proxCita(p.id).h)}.</div>` : ""; };
+    const pintarHoras = () => {
+      const L = libres(st.f, st.pr, st.dur, ed && ed.id);
+      if (st.h && !L.includes(aMin(st.h)) && !st.otra && !(ed && ed.f === st.f && ed.h === st.h)) st.h = "";
+      const extra = st.h && !L.includes(aMin(st.h)) ? [aMin(st.h)] : [];
+      const todas = [...new Set([...L, ...extra])].sort((a, b) => a - b);
+      q("#cHi").textContent = !diaAbierto(st.f) ? "· este día no atiendes" : st.f < hoy() ? "· fecha pasada" : `· ${L.length} libre${L.length === 1 ? "" : "s"}`;
+      q("#cH").innerHTML = todas.length ? todas.map(m => `<button type="button" class="hb ${aHM(m) === st.h ? "on" : ""}" data-h="${aHM(m)}">${h12(m).replace(" a. m.", " am").replace(" p. m.", " pm")}</button>`).join("") : `<p class="hint" style="grid-column:1/-1;margin:0">${diaAbierto(st.f) ? "No hay horas libres para este servicio ese día. Elige otra fecha o usa <b>Otra hora</b>." : "Según tu horario este día no atiendes. Usa <b>Otra hora</b> si igual quieres agendar."}</p>`;
+      q("#cH").querySelectorAll("[data-h]").forEach(b => b.onclick = () => { st.h = b.dataset.h; st.otra = false; q("#cHo").value = st.h; pintarHoras(); });
+      pintarChoque();
+    };
+    const pintarChoque = () => {
+      const ch = st.h ? chocan(st.f, st.h, st.dur, st.pr, ed && ed.id) : [];
+      q("#cCh").innerHTML = ch.length ? `<div class="alerta">⚠️ Se cruza con ${ch.map(c => `${esc(paciente(c.p).n)} (${h12(c.h)})`).join(", ")}</div>` : "";
+    };
+    q("#cP").onchange = () => { if (q("#cP").value) { st.p = q("#cP").value; pintarPac(); } };
+    q("#cPN").onclick = () => {
+      const guardado = Object.assign({}, st);
+      formPaciente(null, o => formCita(Object.assign({}, pre, { p: o.id, s: guardado.s, pr: guardado.pr, f: guardado.f, h: guardado.h }), editId));
+    };
+    q("#cS").querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
+      st.s = b.dataset.s; const s = sv(); st.dur = s.dur; st.precio = s.precio; q("#cD").value = st.dur; q("#cV").value = st.precio ? fmt(st.precio) : "";
+      q("#cS").querySelectorAll("[data-s]").forEach(x => x.classList.toggle("on", x === b)); pintarHoras();
+    });
+    sh.querySelectorAll("[data-pr]").forEach(b => b.onclick = () => { st.pr = b.dataset.pr; sh.querySelectorAll("[data-pr]").forEach(x => x.classList.toggle("on", x === b)); pintarHoras(); });
+    const ponerFecha = f => { st.f = f; q("#cF").value = f; sh.querySelectorAll("[data-fq]").forEach(x => x.classList.toggle("on", x.dataset.fq === f)); pintarHoras(); };
+    sh.querySelectorAll("[data-fq]").forEach(b => b.onclick = () => ponerFecha(b.dataset.fq));
+    q("#cF").onchange = () => q("#cF").value && ponerFecha(q("#cF").value);
+    q("#cOtra").onclick = () => { q("#cHo").classList.remove("hidden"); q("#cHo").focus(); };
+    q("#cHo").onchange = () => { if (q("#cHo").value) { st.h = q("#cHo").value; st.otra = true; pintarHoras(); } };
+    q("#cD").oninput = () => { st.dur = Math.max(5, Math.min(600, parseInt(q("#cD").value) || 30)); pintarHoras(); };
+    const cv = q("#cV"); cv.oninput = () => { const v = num(cv.value); cv.value = v ? fmt(v) : ""; };
+    q("[data-x]").onclick = () => ed ? verCita(ed.id) : closeSheet();
+    pintarPac(); pintarHoras();
+    q("[data-ok]").onclick = async () => {
+      if (!st.p) { toast("Elige el " + T.per); q("#cP").focus(); return; }
+      if (!st.f) { toast("Elige la fecha"); return; }
+      if (!st.h) { toast("Elige la hora"); q("#cH").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+      const ch = chocan(st.f, st.h, st.dur, st.pr, ed && ed.id);
+      const dat = Object.assign({}, st), nota = q("#cN").value.trim(), precio = num(cv.value);
+      if (ch.length && !(await confirmar("⚠️ Cruce de horario", `A esa hora ya está ${ch.map(c => `<b>${esc(paciente(c.p).n)}</b> (${h12(c.h)} – ${h12(finCita(c))})`).join(", ")}. ¿Agendar de todas formas?`, "Sí, agendar"))) { formCita(pre, editId); return; }
+      const s = servicio(dat.s);
+      const o = ed || { id: uid(), est: "pend", creado: Date.now() };
+      const cambio = ed && (ed.f !== dat.f || ed.h !== dat.h);
+      Object.assign(o, { p: dat.p, s: dat.s, sn: s ? s.n : "", pr: dat.pr, f: dat.f, h: dat.h, dur: dat.dur, precio, nota });
+      if (cambio) { o.est = "pend"; o.rec = 0; }
+      tocar(o); if (!ed) S.citas.push(o);
+      const pac = paciente(dat.p); if (pac && pac.ctrl && pac.ctrl <= sumarDias(dat.f, 30)) { delete pac.ctrl; tocar(pac); }
+      guardar(); vibrar(20); diaSel = dat.f; render();
+      despuesDeAgendar(o, !!ed);
+    };
+  });
+}
+// Sin pacientes todavía: se crea el primero y sigue a la cita
+function nuevaCitaPacienteNuevo(pre) { formPaciente(null, o => formCita(Object.assign({}, pre, { p: o.id }))); }
+function despuesDeAgendar(c, editada) {
+  const p = paciente(c.p);
+  openSheet(`<div style="text-align:center;font-size:50px">✅</div><h3 style="text-align:center">${editada ? "Cita actualizada" : "¡Cita agendada!"}</h3>
+    <p class="hint" style="text-align:center"><b>${esc(p.n)}</b> · ${cuando(c.f)} a las <b>${h12(c.h)}</b>${servicio(c.s) ? "<br>" + esc(servicio(c.s).n) : ""}</p>
+    ${p.tel ? `<button class="btn wa wide" data-env>📲 Enviar confirmación por WhatsApp</button><p class="hint" style="font-size:12px;text-align:center;margin:6px 0 0">Le llega la fecha, la hora y la dirección, y le pedimos que confirme.</p>` : `<div class="pend">Este ${T.per} no tiene celular. Agrégalo para enviarle la confirmación y el recordatorio.</div>`}
+    <button class="btn ghost wide" style="margin-top:10px" data-x>Listo</button>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    const e = sh.querySelector("[data-env]"); if (e) e.onclick = () => { abrirWa(p.tel, msgConfirmacion(c)); c.confMsg = Date.now(); tocar(c); guardar(); closeSheet(); toast("📲 Confirmación enviada"); };
+  });
+}
+function verCita(id, volver) {
+  const c = cita(id); if (!c || c.x) return;
+  const p = paciente(c.p), s = servicio(c.s), pr = prof(c.pr), activa = c.est === "pend" || c.est === "conf";
+  openSheet(`<div style="display:flex;align-items:center;gap:10px"><div style="width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--soft);flex:none">📅</div>
+      <div style="flex:1;min-width:0"><h3 style="margin:0" data-pac2="1">${esc(p.n)} ›</h3><div>${stTag(c)}</div></div></div>
+    <div class="tot" style="margin-top:12px"><span>${cap(fechaL(c.f))}</span><b style="font-size:16px">${h12(c.h)}</b></div>
+    <p class="hint" style="margin:4px 0 0">🩺 ${esc(s ? s.n : c.sn || "Cita")} · ${durTxt(c.dur || 30)} (hasta ${h12(finCita(c))})${c.precio ? " · " + plata(c.precio) : ""}${variosProf() && pr ? `<br>👩‍⚕️ ${esc(pr.n)}` : ""}${c.nota ? `<br>📝 ${esc(c.nota)}` : ""}</p>
+    ${p.alerg ? `<div class="alerta">⚠️ ${esc(p.alerg)}</div>` : ""}
+    ${c.rec || c.confMsg ? `<p class="mini" style="margin:6px 0 0">${c.confMsg ? `📨 Confirmación enviada ${hace(c.confMsg)}` : ""}${c.confMsg && c.rec ? " · " : ""}${c.rec ? `🔔 Recordada ${hace(c.rec)}` : ""}</p>` : ""}
+    ${c.est === "aten" && c.pago ? `<div class="okbox">🟢 Atendida · ${c.pago.m === "debe" ? `<b>quedó debiendo ${plata(c.pago.v)}</b>` : `pagó <b>${plata(c.pago.v)}</b> (${metN(c.pago.m)})`}</div>` : ""}
+    ${c.evo ? `<div class="evo"><small>🗒️ Nota de atención</small>${esc(c.evo).replace(/\n/g, "<br>")}</div>` : ""}
+    <div class="acts3">
+      ${activa ? `<button class="btn ok" data-a="aten"><span>🟢</span>Atender</button>
+      <button class="btn" data-a="conf" ${c.est === "conf" ? "disabled" : ""} style="background:#2563eb"><span>✅</span>${c.est === "conf" ? "Confirmada" : "Confirmó"}</button>
+      <button class="btn wa" data-a="rec" ${p.tel ? "" : "disabled"}><span>📲</span>Recordar</button>
+      <button class="btn ghost" data-a="mover"><span>🔄</span>Reprogramar</button>
+      <button class="btn ghost" data-a="falto"><span>❌</span>No vino</button>
+      <button class="btn ghost" data-a="canc"><span>🚫</span>Cancelar</button>`
+    : `${c.est === "aten" ? `<button class="btn ghost" data-a="aten"><span>✏️</span>Pago y nota</button>` : `<button class="btn ghost" data-a="reac"><span>↩️</span>Reactivar</button>`}
+      <button class="btn" data-a="nueva"><span>📅</span>Nueva cita</button>
+      ${c.est === "aten" && c.pago && c.pago.m === "debe" ? `<button class="btn ok" data-a="pagado"><span>💵</span>Ya pagó</button>` : c.est !== "aten" ? `<button class="btn wa" data-a="reag" ${p.tel ? "" : "disabled"}><span>🔄</span>Reagendar</button>` : `<button class="btn wa" data-a="gracias" ${p.tel ? "" : "disabled"}><span>💬</span>Agradecer</button>`}`}
+    </div>
+    <div class="grid2"><button class="btn ghost sm" data-a="del" style="color:var(--red)">🗑️ Borrar cita</button><button class="btn ghost sm" data-a="x">Cerrar</button></div>`, sh => {
+    sh.querySelector("[data-pac2]").onclick = () => verPaciente(p.id);
+    sh.querySelectorAll("[data-a]").forEach(b => b.onclick = async () => {
+      const a = b.dataset.a;
+      if (a === "aten") atender(id);
+      else if (a === "conf") { c.est = "conf"; tocar(c); guardar(); render(); toast("✅ Cita confirmada"); verCita(id, volver); }
+      else if (a === "rec") recordar(id);
+      else if (a === "mover") formCita(null, id);
+      else if (a === "falto") { c.est = "falto"; tocar(c); guardar(); render(); closeSheet(); ofrecerReagendar(c, "No asistió"); }
+      else if (a === "canc") { if (await confirmar("🚫 Cancelar cita", `¿Cancelar la cita de <b>${esc(p.n)}</b> ${cuando(c.f)} a las ${h12(c.h)}? El espacio queda libre.`, "Sí, cancelar", "red")) { c.est = "canc"; tocar(c); guardar(); render(); ofrecerReagendar(c, "Cita cancelada"); } else verCita(id, volver); }
+      else if (a === "reac") { c.est = c.f >= hoy() ? "pend" : "aten"; tocar(c); guardar(); render(); verCita(id, volver); }
+      else if (a === "nueva") formCita({ p: c.p, s: c.s, pr: c.pr });
+      else if (a === "reag") reagendarMsg(id);
+      else if (a === "pagado") { cobrarRegistrar(c, volver); }
+      else if (a === "gracias") { abrirWa(p.tel, msgGracias(c)); }
+      else if (a === "del") { if (await confirmar("🗑️ Borrar cita", `Se borra la cita de <b>${esc(p.n)}</b> del ${fechaC(c.f)}. Si solo no vino o canceló, mejor márcala así para tus reportes.`, "Borrar", "red")) { c.x = 1; tocar(c); guardar(); render(); toast("Cita borrada"); if (volver) volver(); } else verCita(id, volver); }
+      else { if (volver) volver(); else closeSheet(); }
+    });
+  });
+}
+function ofrecerReagendar(c, titulo) {
+  const p = paciente(c.p);
+  openSheet(`<h3>${c.est === "falto" ? "❌" : "🚫"} ${titulo}</h3><p class="hint">${c.est === "falto" ? `Quedó en tus reportes de inasistencias.` : "El espacio quedó libre en tu agenda."} ¿Le ofreces un nuevo horario a <b>${esc(p.n)}</b>?</p>
+    <div class="acts"><button class="btn ghost" data-x>Ahora no</button>${p.tel ? `<button class="btn wa" data-w>📲 Ofrecer horarios</button>` : ""}<button class="btn" data-n>📅 Agendar</button></div>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    sh.querySelector("[data-n]").onclick = () => formCita({ p: c.p, s: c.s, pr: c.pr });
+    const w = sh.querySelector("[data-w]"); if (w) w.onclick = () => { closeSheet(); reagendarMsg(c.id); };
+  });
+}
+// ===== Atender: pago, nota de atención y próximo control =====
+const CTRL = [["No", 0], ["8 días", 8], ["15 días", 15], ["1 mes", 30], ["3 meses", 90], ["6 meses", 180], ["1 año", 365]];
+function atender(id) {
+  const c = cita(id); if (!c) return;
+  const p = paciente(c.p), s = servicio(c.s), yaAt = c.est === "aten";
+  let met = (c.pago && c.pago.m) || S.ajustes.met || "efectivo";
+  let ctrl = yaAt ? -1 : (s && s.ctrl) || 0;
+  openSheet(`<h3>🟢 ${yaAt ? "Pago y nota de la cita" : "Atender a " + esc(p.n.split(" ")[0])}</h3>
+    ${p.alerg ? `<div class="alerta">⚠️ ${esc(p.alerg)}</div>` : ""}
+    <label class="fl" for="aV">💵 Valor cobrado</label><input class="in" id="aV" inputmode="numeric" value="${fmt((c.pago && c.pago.v) || c.precio || 0)}" style="font-size:21px;font-weight:900">
+    <label class="fl">¿Cómo pagó?</label><div class="chips" id="aM">${METODOS.map(([k, t]) => `<button class="chip ${met === k ? "on" : ""}" data-m="${k}">${t}</button>`).join("")}</div>
+    <label class="fl" for="aE">🗒️ Nota de atención (opcional)</label><textarea class="in short" id="aE" maxlength="1500" placeholder="Qué se hizo, observaciones, indicaciones…">${esc(c.evo || "")}</textarea>
+    ${yaAt ? "" : `<label class="fl">🔁 ¿Cuándo debe volver? <span class="mini">(te lo recordamos)</span></label><div class="chips" id="aC">${CTRL.map(([t, d]) => `<button class="chip ${ctrl === d ? "on" : ""}" data-c="${d}">${t}</button>`).join("")}</div>`}
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn ok" data-ok>${yaAt ? "Guardar" : "🟢 Marcar atendida"}</button></div>`, sh => {
+    const v = sh.querySelector("#aV"); v.oninput = () => { const n = num(v.value); v.value = n ? fmt(n) : ""; };
+    sh.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { met = b.dataset.m; sh.querySelectorAll("[data-m]").forEach(x => x.classList.toggle("on", x === b)); });
+    sh.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { ctrl = +b.dataset.c; sh.querySelectorAll("[data-c]").forEach(x => x.classList.toggle("on", x === b)); });
+    sh.querySelector("[data-x]").onclick = () => verCita(id);
+    sh.querySelector("[data-ok]").onclick = () => {
+      c.est = "aten"; c.pago = { v: num(v.value), m: met }; c.evo = sh.querySelector("#aE").value.trim(); tocar(c);
+      if (met !== "debe") S.ajustes.met = met;
+      if (ctrl > 0) { p.ctrl = sumarDias(c.f, ctrl); p.ctrlS = s ? s.n : c.sn || "control"; tocar(p); }
+      else if (ctrl === 0 && !yaAt && p.ctrl && p.ctrl <= hoy()) { delete p.ctrl; tocar(p); }
+      guardar(); render(); vibrar(25);
+      if (!yaAt && ctrl > 0) {
+        openSheet(`<div style="text-align:center;font-size:48px">🟢</div><h3 style="text-align:center">¡Cita atendida!</h3>
+          <p class="hint" style="text-align:center">Su próximo control queda para el <b>${fechaL(p.ctrl)}</b>. Una semana antes te aparece en <b>📲 Recordar</b> para invitarlo.</p>
+          <button class="btn wide" data-n>📅 Agendarle el control de una vez</button><button class="btn ghost wide" style="margin-top:8px" data-x>Listo</button>`, sh2 => {
+          sh2.querySelector("[data-x]").onclick = closeSheet;
+          sh2.querySelector("[data-n]").onclick = () => formCita({ p: p.id, s: c.s, pr: c.pr, f: p.ctrl < hoy() ? hoy() : p.ctrl });
+        });
+      } else { closeSheet(); toast(yaAt ? "💾 Guardado" : `🟢 ${p.n.split(" ")[0]} atendido${met === "debe" ? " · quedó debiendo" : " · " + plata(c.pago.v)}`); }
+    };
+  });
+}
+function cobrarRegistrar(c, volver) {
+  const p = paciente(c.p); let met = S.ajustes.met || "efectivo";
+  openSheet(`<h3>💵 Registrar pago</h3><p class="hint"><b>${esc(p.n)}</b> debía <b>${plata(c.pago.v)}</b> de la cita del ${fechaC(c.f)}.</p>
+    <label class="fl">¿Cómo pagó?</label><div class="chips">${METODOS.filter(m => m[0] !== "debe").map(([k, t]) => `<button class="chip ${met === k ? "on" : ""}" data-m="${k}">${t}</button>`).join("")}</div>
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn ok" data-ok>💵 Pagó</button></div>`, sh => {
+    sh.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { met = b.dataset.m; sh.querySelectorAll("[data-m]").forEach(x => x.classList.toggle("on", x === b)); });
+    sh.querySelector("[data-x]").onclick = () => verCita(c.id, volver);
+    sh.querySelector("[data-ok]").onclick = () => { c.pago.m = met; c.pago.pf = hoy(); tocar(c); guardar(); render(); toast("💵 Pago registrado"); verCita(c.id, volver); };
+  });
+}
+
+// ================= MENSAJES DE WHATSAPP =================
+const nombre1 = p => String(p.n || "").trim().split(" ")[0];
+const txt = s => String(s || "");
+function pie() { return esPro() ? "" : `\n\n_Agendado con DL CITAS PRO 📅 ${URL_PUBLICA}_`; }
+function lineaLugar() { return [S.meta.dir && `📍 ${S.meta.dir}`, S.meta.tel && `☎️ ${S.meta.tel}`].filter(Boolean).join("\n"); }
+function detalleCita(c) {
+  const s = servicio(c.s), pr = prof(c.pr);
+  return [`📅 *${fechaL(c.f)}*`, `🕐 *${h12(c.h)}*`, `${tipo().e} ${txt(s ? s.n : c.sn || "Cita")}`, variosProf() && pr ? `👩‍⚕️ ${txt(pr.n)}` : "", lineaLugar()].filter(Boolean).join("\n");
+}
+function msgConfirmacion(c) {
+  const p = paciente(c.p);
+  return `Hola ${nombre1(p)} 👋 Te confirmamos tu cita en *${txt(S.meta.negocio)}*:\n\n${detalleCita(c)}\n\nPor favor responde *SÍ* para confirmar. Si no puedes asistir, avísanos con tiempo para darle el espacio a otra persona. ¡Te esperamos! 😊${pie()}`;
+}
+function msgRecordatorio(c) {
+  const p = paciente(c.p), cu = cuando(c.f);
+  return `Hola ${nombre1(p)} 👋 Te recordamos tu cita ${cu === "hoy" || cu === "mañana" ? "de *" + cu + "*" : ""} en *${txt(S.meta.negocio)}*:\n\n${detalleCita(c)}\n\n¿Nos confirmas tu asistencia? Responde *SÍ* para confirmar o escríbenos si necesitas cambiar la hora. 🙏${c.nota ? "" : ""}${pie()}`;
+}
+function horasTexto(f, pr, dur) {
+  return libres(f, pr, dur).slice(0, 12).map(m => h12(m)).join(" · ");
+}
+function msgLibres(f, pr) {
+  const L = libres(f, pr, 30);
+  return `📅 *Horarios disponibles en ${txt(S.meta.negocio)}*\n${cuando(f) === "hoy" ? "Hoy, " : cuando(f) === "mañana" ? "Mañana, " : ""}${fechaL(f)}:\n\n${L.slice(0, 16).map(m => "🟢 " + h12(m)).join("\n")}\n\n${lineaLugar() ? lineaLugar() + "\n\n" : ""}Respóndenos con la hora que prefieras y te la reservamos 🙌${pie()}`;
+}
+function msgReagendar(c) {
+  const p = paciente(c.p), f = siguienteDiaLibre(c.pr);
+  return `Hola ${nombre1(p)} 👋 Te escribimos de *${txt(S.meta.negocio)}*. ${c.est === "falto" ? `Te esperábamos el ${fechaL(c.f)} y no pudiste venir. ¡No te preocupes!` : "Vimos que cancelaste tu cita."} ¿Te agendamos un nuevo horario para tu ${txt(servicio(c.s) ? servicio(c.s).n.toLowerCase() : "cita")}?${f ? `\n\nTenemos disponible ${cuando(f) === "mañana" || cuando(f) === "hoy" ? "*" + cuando(f) + "*" : "el *" + fechaL(f) + "*"}: ${horasTexto(f, c.pr, c.dur || 30)}` : ""}\n\nResponde con el día y la hora que te sirvan 😊${pie()}`;
+}
+function msgControl(p) {
+  const pr = (PF()[0] || {}).id, f = siguienteDiaLibre(pr);
+  return `Hola ${nombre1(p)} 👋 Te escribimos de *${txt(S.meta.negocio)}*. ${p.ctrl <= hoy() ? "Ya" : "Pronto"} es momento de tu *${txt(p.ctrlS || "control").toLowerCase()}* 🗓️. Mantener tus controles al día es la mejor forma de cuidarte.${f ? `\n\nTenemos disponible ${cuando(f) === "mañana" || cuando(f) === "hoy" ? "*" + cuando(f) + "*" : "el *" + fechaL(f) + "*"}: ${horasTexto(f, pr, 30)}` : ""}\n\n¿Te reservamos un espacio? 😊${pie()}`;
+}
+function msgCumple(p) { return `¡Feliz cumpleaños, ${nombre1(p)}! 🎂🎉 Todo el equipo de *${txt(S.meta.negocio)}* te desea un día maravilloso, lleno de salud y alegría. ¡Gracias por confiar en nosotros! 💙`; }
+function msgGracias(c) { const p = paciente(c.p); return `Hola ${nombre1(p)} 👋 Gracias por visitarnos hoy en *${txt(S.meta.negocio)}* 💙. Cualquier duda o molestia, escríbenos por aquí. ¡Que tengas un excelente día!${p.ctrl ? `\n\n🔁 Tu próximo control es el *${fechaL(p.ctrl)}*. Te avisaremos.` : ""}${pie()}`; }
+function msgCobro(c) {
+  const p = paciente(c.p), l = [];
+  if (S.meta.nequi) l.push(`• Nequi: *${S.meta.nequi}*`); if (S.meta.llave) l.push(`• Llave Bre-B: *${S.meta.llave}*`);
+  return `Hola ${nombre1(p)} 👋 Te escribimos de *${txt(S.meta.negocio)}*. Te recordamos que tienes pendiente *${plata(c.pago.v)}* de tu ${txt(servicio(c.s) ? servicio(c.s).n.toLowerCase() : "cita")} del ${fechaL(c.f)}.${l.length ? `\n\nPuedes pagar por:\n${l.join("\n")}\n\nNos envías el comprobante por aquí 🙏` : ""}\n\n¡Muchas gracias!`;
+}
+function siguienteDiaLibre(pr) { pr = pr || (PF()[0] || {}).id; for (let i = 0; i < 21; i++) { const d = masDias(i); if (diaAbierto(d) && libres(d, pr, 30).length) return d; } return ""; }
+// Antes de enviar se puede editar el mensaje
+function enviarMsg(tel, titulo, texto, alEnviar) {
+  if (!telWa(tel)) { avisar("📵 Sin celular", `Agrega el celular del ${T.per} para enviarle mensajes por WhatsApp.`); return; }
+  openSheet(`<h3>${titulo}</h3><textarea class="in" id="mT">${esc(texto)}</textarea><p class="hint" style="font-size:12px;margin:6px 0 0">Puedes cambiar el mensaje antes de enviarlo.</p>
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn wa" data-ok>📲 Abrir WhatsApp</button></div>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    sh.querySelector("[data-ok]").onclick = () => { abrirWa(tel, sh.querySelector("#mT").value); if (alEnviar) alEnviar(); closeSheet(); };
+  });
+}
+function recordar(id) {
+  const c = cita(id), p = paciente(c.p);
+  enviarMsg(p.tel, `📲 Recordar a ${esc(p.n.split(" ")[0])}`, msgRecordatorio(c), () => { c.rec = Date.now(); tocar(c); guardar(); render(); toast("🔔 Recordatorio enviado. Cuando responda SÍ, márcala ✅ Confirmó"); });
+}
+function invitarControl(pid) { const p = paciente(pid); enviarMsg(p.tel, `🔁 Invitar a su control`, msgControl(p), () => { p.ctrlInv = Date.now(); tocar(p); guardar(); render(); }); }
+function reagendarMsg(id) { const c = cita(id), p = paciente(c.p); enviarMsg(p.tel, `🔄 Ofrecer nuevo horario`, msgReagendar(c), () => { c.reag = Date.now(); tocar(c); guardar(); render(); }); }
+function cobrarCita(id) { const c = cita(id), p = paciente(c.p); enviarMsg(p.tel, `💰 Recordar pago`, msgCobro(c)); }
+function felicitar(pid) { const p = paciente(pid); enviarMsg(p.tel, `🎂 Felicitar`, msgCumple(p), () => { p.felic = hoy(); tocar(p); guardar(); }); }
+function enviarLibres(f) {
+  const pr = variosProf() ? (profSel || PF()[0].id) : (PF()[0] || {}).id;
+  if (!libres(f, pr, 30).length) { avisar("📅 Sin horarios libres", `No hay espacios libres ${cuando(f)}. Revisa otro día en la Agenda.`); return; }
+  openSheet(`<h3>📤 Horarios libres · ${cuando(f)}</h3><p class="hint">Mándalo a un ${T.per} o a tu estado de WhatsApp para llenar la agenda.</p><textarea class="in" id="mT">${esc(msgLibres(f, pr))}</textarea>
+    <div class="grid2" style="margin-top:10px"><button class="btn ghost" data-cp>📋 Copiar</button><button class="btn wa" data-ok>📲 WhatsApp</button></div><button class="btn ghost wide" style="margin-top:8px" data-x>Cerrar</button>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    sh.querySelector("[data-cp]").onclick = async () => { try { await navigator.clipboard.writeText(sh.querySelector("#mT").value); toast("📋 Copiado. Pégalo en tu estado de WhatsApp"); } catch (e) { toast("No se pudo copiar"); } };
+    sh.querySelector("[data-ok]").onclick = () => { window.open(`https://wa.me/?text=${encodeURIComponent(sh.querySelector("#mT").value)}`, "_blank", "noopener"); closeSheet(); };
+  });
+}
+
+// ================= NEGOCIO, HORARIO, SERVICIOS Y PROFESIONALES =================
+function editarNegocio() {
+  let tp = S.meta.tipo;
+  openSheet(`<h3>🏪 Mi negocio</h3><p class="hint">El nombre, la dirección y el teléfono salen en las confirmaciones y recordatorios.</p>
+    <label class="fl" for="nN">Nombre</label><input class="in" id="nN" maxlength="40" value="${esc(S.meta.negocio)}">
+    <label class="fl" for="nD">Dirección (opcional)</label><input class="in" id="nD" maxlength="90" value="${esc(S.meta.dir)}" placeholder="Ej: Cra 45 #10-20, consultorio 302, Medellín">
+    <label class="fl" for="nT">Teléfono del negocio (opcional)</label><input class="in" id="nT" type="tel" maxlength="20" value="${esc(S.meta.tel)}" placeholder="Ej: 604 444 5566">
+    <label class="fl">Tipo de negocio</label><div class="tipos">${Object.entries(TIPOS).map(([k, t]) => `<button type="button" class="cg ${tp === k ? "on" : ""}" data-tipo="${k}"><span>${t.e}</span>${t.n}</button>`).join("")}</div>
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Guardar</button></div>`, sh => {
+    sh.querySelectorAll("[data-tipo]").forEach(b => b.onclick = () => { tp = b.dataset.tipo; sh.querySelectorAll("[data-tipo]").forEach(x => x.classList.toggle("on", x === b)); });
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    sh.querySelector("[data-ok]").onclick = () => { Object.assign(S.meta, { negocio: sh.querySelector("#nN").value.trim() || "Mi negocio", dir: sh.querySelector("#nD").value.trim(), tel: sh.querySelector("#nT").value.trim(), tipo: tp }); tocar(S.meta); guardar(); closeSheet(); render(); toast("🏪 Guardado"); };
+  });
+}
+function editarHorario() {
+  const H = Object.assign({}, S.horario, { dias: S.horario.dias.slice() }), DN = [[1, "L"], [2, "M"], [3, "M"], [4, "J"], [5, "V"], [6, "S"], [0, "D"]];
+  openSheet(`<h3>🕐 Horario de atención</h3><p class="hint">Con esto la app arma tu agenda y te muestra los espacios libres.</p>
+    <label class="fl">Días que atiendes</label><div class="dias">${DN.map(([d, t]) => `<button type="button" class="${H.dias.includes(d) ? "on" : ""}" data-d="${d}">${t}</button>`).join("")}</div>
+    <div class="row"><div><label class="fl" for="hI">Abre</label><input class="in" type="time" id="hI" value="${H.ini}"></div><div><label class="fl" for="hF">Cierra</label><input class="in" type="time" id="hF" value="${H.fin}"></div></div>
+    <label class="fl"><input type="checkbox" id="hA" ${H.alm ? "checked" : ""}> 🍽️ Cierro al mediodía (almuerzo)</label>
+    <div class="row" id="hAl"><div><input class="in" type="time" id="hAI" value="${H.almIni}"></div><div><input class="in" type="time" id="hAF" value="${H.almFin}"></div></div>
+    <label class="fl">Espacios de la agenda cada</label><div class="chips">${[10, 15, 20, 30, 45, 60].map(m => `<button class="chip ${H.paso === m ? "on" : ""}" data-p="${m}">${m} min</button>`).join("")}</div>
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Guardar</button></div>`, sh => {
+    sh.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { const d = +b.dataset.d; H.dias = H.dias.includes(d) ? H.dias.filter(x => x !== d) : [...H.dias, d]; b.classList.toggle("on"); });
+    sh.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { H.paso = +b.dataset.p; sh.querySelectorAll("[data-p]").forEach(x => x.classList.toggle("on", x === b)); });
+    const al = () => sh.querySelector("#hAl").classList.toggle("hidden", !sh.querySelector("#hA").checked); sh.querySelector("#hA").onchange = al; al();
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    sh.querySelector("[data-ok]").onclick = () => {
+      const ini = sh.querySelector("#hI").value, fin = sh.querySelector("#hF").value;
+      if (!ini || !fin || aMin(fin) <= aMin(ini)) { toast("La hora de cierre debe ser después de la de apertura"); return; }
+      if (!H.dias.length) { toast("Elige al menos un día"); return; }
+      Object.assign(S.horario, H, { ini, fin, alm: sh.querySelector("#hA").checked, almIni: sh.querySelector("#hAI").value || "12:00", almFin: sh.querySelector("#hAF").value || "14:00" }); tocar(S.horario);
+      guardar(); closeSheet(); render(); toast("🕐 Horario guardado");
+    };
+  });
+}
+function misServicios() {
+  openSheet(`<h3>🩺 Mis servicios</h3><p class="hint">Toca uno para cambiar su nombre, duración, precio o cada cuánto debe volver el ${T.per}.</p>
+    ${SV().map(s => `<div class="li"><div class="em" style="background:${s.color}22;color:${s.color}">●</div><div class="tx" data-sv="${s.id}"><b>${esc(s.n)}</b><small>${durTxt(s.dur)} · ${plata(s.precio)}${s.ctrl ? " · vuelve en " + (CTRL.find(x => x[1] === s.ctrl) || [s.ctrl + " días"])[0] : ""}</small></div></div>`).join("") || `<p class="hint">Aún no tienes servicios.</p>`}
+    <button class="btn wide" data-n style="margin-top:10px">＋ Agregar servicio</button><button class="btn ghost wide" data-x style="margin-top:8px">Cerrar</button>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    sh.querySelector("[data-n]").onclick = () => editarServicio();
+    sh.querySelectorAll("[data-sv]").forEach(b => b.onclick = () => editarServicio(b.dataset.sv));
+  });
+}
+function editarServicio(id) {
+  const s = id ? servicio(id) : null, d = s || { n: "", dur: 30, precio: 0, ctrl: 0, color: COLORES[SV().length % COLORES.length] };
+  let color = d.color, ctrl = d.ctrl || 0;
+  openSheet(`<h3>${s ? "✏️ Editar servicio" : "＋ Nuevo servicio"}</h3>
+    <label class="fl" for="sN">Nombre</label><input class="in" id="sN" maxlength="40" value="${esc(d.n)}" placeholder="Ej: Limpieza dental">
+    <div class="row"><div><label class="fl" for="sD">Duración (min)</label><input class="in" id="sD" inputmode="numeric" value="${d.dur}"></div><div><label class="fl" for="sP">Precio</label><input class="in" id="sP" inputmode="numeric" value="${d.precio ? fmt(d.precio) : ""}" placeholder="$0"></div></div>
+    <label class="fl">🔁 ¿Cada cuánto debe volver?</label><div class="chips">${CTRL.map(([t, v]) => `<button class="chip ${ctrl === v ? "on" : ""}" data-c="${v}">${t}</button>`).join("")}</div>
+    <label class="fl">Color en la agenda</label><div class="colors">${COLORES.map(c => `<button type="button" style="background:${c}" class="${c === color ? "on" : ""}" data-col="${c}" aria-label="Color"></button>`).join("")}</div>
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Guardar</button></div>
+    ${s ? `<button class="btn ghost wide sm" data-del style="margin-top:10px;color:var(--red)">🗑️ Borrar servicio</button>` : ""}`, sh => {
+    const sp = sh.querySelector("#sP"); sp.oninput = () => { const v = num(sp.value); sp.value = v ? fmt(v) : ""; };
+    sh.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { ctrl = +b.dataset.c; sh.querySelectorAll("[data-c]").forEach(x => x.classList.toggle("on", x === b)); });
+    sh.querySelectorAll("[data-col]").forEach(b => b.onclick = () => { color = b.dataset.col; sh.querySelectorAll("[data-col]").forEach(x => x.classList.toggle("on", x === b)); });
+    sh.querySelector("[data-x]").onclick = misServicios;
+    sh.querySelector("[data-ok]").onclick = () => {
+      const n = sh.querySelector("#sN").value.trim(); if (!n) { toast("Escribe el nombre del servicio"); return; }
+      const o = s || { id: uid() };
+      Object.assign(o, { n, dur: Math.max(5, Math.min(600, parseInt(sh.querySelector("#sD").value) || 30)), precio: num(sp.value), ctrl, color }); tocar(o);
+      if (!s) S.servicios.push(o); guardar(); render(); misServicios();
+    };
+    const del = sh.querySelector("[data-del]");
+    if (del) del.onclick = async () => { if (SV().length <= 1) { toast("Debes tener al menos un servicio"); return; } if (await confirmar("🗑️ Borrar servicio", `¿Borrar <b>${esc(s.n)}</b>? Las citas ya agendadas no se borran.`, "Borrar", "red")) { s.x = 1; tocar(s); guardar(); render(); } misServicios(); };
+  });
+}
+function misProfesionales() {
+  openSheet(`<h3>👩‍⚕️ Profesionales</h3><p class="hint">Cada profesional tiene su propia agenda: dos personas pueden atender a la misma hora sin cruces.${esPro() ? "" : " <b>Con PRO</b> puedes tener hasta " + CFG.MAX_PROF + "."}</p>
+    ${PF().map(p => `<div class="li"><div class="em" style="background:${p.color}22;color:${p.color};font-weight:900">${inicial(p.n)}</div><div class="tx" data-pf="${p.id}"><b>${esc(p.n)}</b><small>${CI().filter(c => c.pr === p.id && c.f >= hoy() && ocupa(c)).length} citas próximas</small></div></div>`).join("")}
+    <button class="btn ${esPro() ? "" : "gold"} wide" data-n style="margin-top:10px">${esPro() ? "＋ Agregar profesional" : "👑 Agregar profesional (PRO)"}</button><button class="btn ghost wide" data-x style="margin-top:8px">Cerrar</button>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    sh.querySelector("[data-n]").onclick = () => {
+      if (!esPro() && PF().length >= CFG.GRATIS.profesionales) { pedirPro(PRO_MSG.prof()); return; }
+      if (PF().length >= CFG.MAX_PROF) { toast("Máximo " + CFG.MAX_PROF + " profesionales"); return; }
+      editarProf();
+    };
+    sh.querySelectorAll("[data-pf]").forEach(b => b.onclick = () => editarProf(b.dataset.pf));
+  });
+}
+function editarProf(id) {
+  const p = id ? prof(id) : null; let color = p ? p.color : COLORES[PF().length % COLORES.length];
+  openSheet(`<h3>${p ? "✏️ Editar profesional" : "＋ Nuevo profesional"}</h3>
+    <label class="fl" for="fN">Nombre</label><input class="in" id="fN" maxlength="40" value="${esc(p ? p.n : "")}" placeholder="Ej: Dra. Laura Gómez">
+    <label class="fl">Color</label><div class="colors">${COLORES.map(c => `<button type="button" style="background:${c}" class="${c === color ? "on" : ""}" data-col="${c}" aria-label="Color"></button>`).join("")}</div>
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Guardar</button></div>
+    ${p && PF().length > 1 ? `<button class="btn ghost wide sm" data-del style="margin-top:10px;color:var(--red)">🗑️ Quitar profesional</button>` : ""}`, sh => {
+    sh.querySelectorAll("[data-col]").forEach(b => b.onclick = () => { color = b.dataset.col; sh.querySelectorAll("[data-col]").forEach(x => x.classList.toggle("on", x === b)); });
+    sh.querySelector("[data-x]").onclick = misProfesionales;
+    sh.querySelector("[data-ok]").onclick = () => {
+      const n = sh.querySelector("#fN").value.trim(); if (!n) { toast("Escribe el nombre"); return; }
+      const o = p || { id: uid() }; Object.assign(o, { n, color }); tocar(o); if (!p) S.profs.push(o); guardar(); render(); misProfesionales();
+    };
+    const del = sh.querySelector("[data-del]");
+    if (del) del.onclick = async () => {
+      const prox = CI().filter(c => c.pr === p.id && c.f >= hoy() && ocupa(c)).length;
+      if (prox) { avisar("⚠️ Tiene citas", `${esc(p.n)} tiene ${prox} cita${prox === 1 ? "" : "s"} próxima${prox === 1 ? "" : "s"}. Reprográmalas o cancélalas primero.`); return; }
+      if (await confirmar("🗑️ Quitar profesional", `¿Quitar a <b>${esc(p.n)}</b>? Su historial se conserva en los reportes.`, "Quitar", "red")) { p.x = 1; tocar(p); if (profSel === p.id) profSel = ""; guardar(); render(); }
+      misProfesionales();
+    };
+  });
+}
+function datosCobro(despues) {
+  openSheet(`<h3>💳 Datos de pago</h3><p class="hint">Salen en el mensaje para recordar pagos pendientes. Déjalos vacíos si solo recibes efectivo o datáfono.</p>
+    <label class="fl" for="dN">Número de Nequi</label><input class="in" id="dN" inputmode="tel" maxlength="20" value="${esc(S.meta.nequi)}" placeholder="Ej: 300 123 4567">
+    <label class="fl" for="dL">Llave Bre-B</label><input class="in" id="dL" maxlength="60" value="${esc(S.meta.llave)}" placeholder="Ej: @miconsultorio, tu celular o tu cédula">
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Guardar</button></div>`, sh => {
+    sh.querySelector("[data-x]").onclick = () => typeof despues === "function" ? despues() : closeSheet();
+    sh.querySelector("[data-ok]").onclick = () => { S.meta.nequi = sh.querySelector("#dN").value.trim(); S.meta.llave = sh.querySelector("#dL").value.trim(); tocar(S.meta); guardar(); render(); toast("💳 Datos guardados"); if (typeof despues === "function") despues(); else closeSheet(); };
+  });
+}
+
+// ================= AVISO DIARIO DE CITAS =================
+// La app deja la agenda de los próximos días para que el service worker avise aunque la app esté cerrada.
+const CACHE_DATOS = "dl-citas-datos";
+let resumenT = null;
+function guardarResumenAviso() {
+  clearTimeout(resumenT);
+  resumenT = setTimeout(async () => {
+    try {
+      if (!("caches" in window)) return;
+      const hasta = masDias(8);
+      const items = CI().filter(c => c.f >= hoy() && c.f <= hasta && ocupa(c) && c.est !== "aten").map(c => ({ f: c.f, h: c.h, n: paciente(c.p).n, e: c.est, r: c.rec ? 1 : 0 }));
+      const c = await caches.open(CACHE_DATOS);
+      await c.put("aviso.json", new Response(JSON.stringify({ on: !!S.ajustes.aviso, neg: S.meta.negocio || "", items }), { headers: { "Content-Type": "application/json" } }));
+    } catch (e) {}
+  }, 500);
+}
+const swListo = () => Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 4000))]);
+async function activarAviso() {
+  if (!("Notification" in window) || !("serviceWorker" in navigator)) { avisar("🔔 Aviso diario", "Este celular o navegador no permite notificaciones. Te mostraremos la agenda del día cada vez que abras la app."); S.ajustes.aviso = true; guardar(false); render(); return; }
+  let perm = Notification.permission;
+  if (perm !== "granted") { try { perm = await Notification.requestPermission(); } catch (e) {} }
+  if (perm !== "granted") { avisar("🔕 Notificaciones bloqueadas", "Para recibir el aviso diario, permite las notificaciones de DL CITAS PRO en los ajustes de tu celular (Ajustes → Apps → DL CITAS PRO → Notificaciones) y vuelve a intentarlo."); return; }
+  S.ajustes.aviso = true; S.ajustes.avisoNo = false; guardar(false); guardarResumenAviso();
+  let periodico = false;
+  try {
+    const reg = await swListo(); if (!reg) throw 0;
+    if ("periodicSync" in reg) {
+      let ok = true;
+      try { const st = await navigator.permissions.query({ name: "periodic-background-sync" }); ok = st.state === "granted"; } catch (e) {}
+      if (ok) { await reg.periodicSync.register("citas-aviso", { minInterval: 12 * 3600e3 }); periodico = true; }
+    }
+    const n = citasDia(hoy()).filter(c => ocupa(c) && c.est !== "aten");
+    reg.showNotification("🔔 Aviso diario activado", { body: n.length ? `Hoy tienes ${n.length} cita${n.length === 1 ? "" : "s"}. La primera: ${h12(n[0].h)} · ${paciente(n[0].p).n}.` : "Cada mañana te avisaremos tus citas del día.", icon: "icon-192.png", badge: "icon-192.png", tag: "citas-aviso", data: { url: "./?ver=agenda" } });
+  } catch (e) {}
+  render();
+  avisar("🔔 ¡Aviso activado!", periodico
+    ? "Cada mañana te llega una notificación con tus citas del día y las de mañana por recordar, aunque no abras la app."
+    : `Te mostraremos tu agenda la primera vez que abras la app cada día.${deferredInstall ? " <b>Instala la app</b> en tu celular para recibir el aviso aunque no la abras." : " Para recibirlo con la app cerrada, instálala desde Chrome en Android."}`);
+}
+async function desactivarAviso() {
+  S.ajustes.aviso = false; guardar(false);
+  try { const reg = await swListo(); if (reg && reg.periodicSync) await reg.periodicSync.unregister("citas-aviso"); const c = await caches.open(CACHE_DATOS); await c.delete("aviso.json"); } catch (e) {}
+  render(); toast("🔕 Aviso desactivado");
+}
+// Resumen dentro de la app: la primera vez que se abre cada día
+function resumenDelDia() {
+  if (!S.setup || !S.ajustes.aviso || S.ajustes.ultResumen === hoy()) return;
+  const n = citasDia(hoy()).filter(c => ocupa(c) && c.est !== "aten"); S.ajustes.ultResumen = hoy(); guardar(false);
+  const rm = porRecordarManana();
+  if (!n.length && !rm.length) return;
+  openSheet(`<div style="text-align:center;font-size:46px">☀️</div><h3 style="text-align:center">Tu agenda de hoy</h3>
+    <p class="hint" style="text-align:center">${n.length ? `${n.length} cita${n.length === 1 ? "" : "s"}` : "Sin citas hoy"}${rm.length ? ` · ${rm.length} de mañana por recordar` : ""}</p>
+    ${n.slice(0, 6).map(c => filaCita(c)).join("")}
+    <div class="acts"><button class="btn ghost" data-x>Después</button>${rm.length ? `<button class="btn wa" data-r>📲 Recordar</button>` : ""}<button class="btn" data-ir>📅 Agenda</button></div>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    sh.querySelector("[data-ir]").onclick = () => { closeSheet(); diaSel = hoy(); go("agenda"); };
+    const r = sh.querySelector("[data-r]"); if (r) r.onclick = () => { closeSheet(); go("recordar"); };
+    sh.querySelectorAll("[data-cita]").forEach(b => b.onclick = () => verCita(b.dataset.cita));
+  });
+}
+
+// ================= COPIAS Y AJUSTES =================
+const datosNegocio = () => ({ meta: S.meta, horario: S.horario, servicios: S.servicios, profs: S.profs, pacientes: S.pacientes, citas: S.citas });
+// Une dos copias: por cada registro gana el cambio más reciente
+function mezclar(d) {
+  const une = (a, b) => { const m = new Map((a || []).map(x => [x.id, x])); (b || []).forEach(x => { const y = m.get(x.id); if (!y || (x.t || 0) > (y.t || 0)) m.set(x.id, x); }); return [...m.values()]; };
+  ["servicios", "profs", "pacientes", "citas"].forEach(k => { S[k] = une(S[k], d[k]); });
+  if (d.meta && (d.meta.t || 0) > (S.meta.t || 0)) S.meta = Object.assign(S.meta, d.meta);
+  if (d.horario && (d.horario.t || 0) > (S.horario.t || 0)) S.horario = Object.assign(S.horario, d.horario);
+}
+function descargar(nombre, contenido, tipoMime) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([contenido], { type: tipoMime }));
+  a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
+}
+function exportar() {
+  descargar(`dl-citas-copia-${hoy()}.json`, JSON.stringify(Object.assign({}, datosNegocio(), { _app: APP, _fecha: new Date().toISOString() })), "application/json");
+  toast("💾 Copia descargada");
+}
+function exportarExcel() {
+  const c = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+  const filas = [["Fecha", "Hora", T.Per, "Celular", "Documento", "Servicio", "Profesional", "Estado", "Precio", "Pagado", "Forma de pago", "Nota de atención"].map(c).join(";")];
+  CI().slice().sort(ordenCitas).forEach(x => { const p = paciente(x.p), s = servicio(x.s), pr = prof(x.pr);
+    filas.push([x.f, x.h, p.n, p.tel, p.doc, s ? s.n : x.sn, pr ? pr.n : "", EST[x.est].t, x.precio || 0, x.pago ? x.pago.v : "", x.pago ? metN(x.pago.m).replace(/^\S+\s/, "") : "", x.evo].map(c).join(";")); });
+  const pacs = [[T.Per, "Celular", "Documento", "Nacimiento", "Alergias / condiciones", "Nota", "Próximo control"].map(c).join(";")];
+  PA().sort((a, b) => a.n.localeCompare(b.n)).forEach(p => pacs.push([p.n, p.tel, p.doc, p.nac, p.alerg, p.nota, p.ctrl].map(c).join(";")));
+  descargar(`dl-citas-${hoy()}.csv`, "﻿" + filas.join("\n") + "\n\n" + pacs.join("\n"), "text/csv;charset=utf-8");
+  toast("📄 Archivo listo: ábrelo con Excel");
+}
+function importar() {
+  const i = document.createElement("input"); i.type = "file"; i.accept = "application/json,.json";
+  i.onchange = async () => {
+    const f = i.files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (d._app !== APP || !Array.isArray(d.citas)) throw 0;
+      if (!(await confirmar("📂 Restaurar copia", `Se unirán los datos de la copia del <b>${esc(new Date(d._fecha).toLocaleDateString("es-CO"))}</b> con los de este celular.`, "Restaurar"))) return;
+      mezclar(d); S.setup = true; guardar(); render(); toast("✅ Copia restaurada");
+    } catch (e) { avisar("⚠️ Archivo no válido", "Ese archivo no es una copia de DL CITAS PRO."); }
+  };
+  i.click();
+}
+async function borrarTodo() {
+  if (!(await confirmar("🗑️ Borrar todo", `Se borran la agenda, los ${T.pers} y los servicios <b>de este celular</b>. Tu plan PRO se mantiene` + (S.pro ? " y la copia en la nube no se borra." : "."), "Borrar todo", "red"))) return;
+  clearTimeout(nubeTimer);
+  const pro = S.pro, device = S.device, tema = S.ajustes.tema;
+  S = nuevoEstado(); S.pro = pro; S.device = device; S.ajustes.tema = tema; guardar(false); tab = "inicio"; render(); toast("Datos borrados");
+}
+// ================= COPIA EN LA NUBE (PRO) =================
+async function rpc(fn, args) {
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY }, body: JSON.stringify(args) });
+  const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {}
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || ("Error " + r.status));
+  return j;
+}
+let subiendo = false;
+async function subir(forzar) {
+  if (!S.pro || subiendo || !navigator.onLine || !S.setup) return false;
+  if (!forzar && !S.nubeSucia) return true;
+  subiendo = true;
+  try {
+        const r = await rpc("citas_respaldo_guardar", { p_codigo: S.pro.codigo, p_dispositivo: S.device, p_data: datosNegocio(), p_negocio: S.meta.negocio || "", p_clientes: PA().length, p_por_cobrar: Math.round(mesData(0).ingresos) });
+    if (r && r.ok) { S.nube = { ts: Date.now() }; S.nubeSucia = false; guardar(false); return true; }
+    if (r && r.msg && /no activo/i.test(r.msg)) revisarPro(true);
+    return false;
+  } catch (e) { return false; } finally { subiendo = false; }
+}
+async function bajarNube(silencioso) {
+  if (!S.pro) return;
+  try {
+    const r = await rpc("citas_respaldo_leer", { p_codigo: S.pro.codigo, p_dispositivo: S.device });
+    if (!r || !r.ok) { if (!silencioso) avisar("⚠️ No se pudo", esc((r && r.msg) || "Intenta de nuevo.")); return false; }
+    if (!r.data) { if (!silencioso) avisar("☁️ Copia en la nube", "Todavía no hay una copia guardada con tu código."); return false; }
+    if (!silencioso && !(await confirmar("⬇️ Recuperar de la nube", `Se unen los datos de la copia guardada <b>${hace(r.ts)}</b> con los de este celular. No se pierde nada.`, "Recuperar"))) return false;
+    mezclar(r.data); if (!S.setup) { S.setup = true; } S.nube = { ts: new Date(r.ts).getTime() }; guardar(); render();
+    if (!silencioso) toast("✅ Datos recuperados");
+    return true;
+  } catch (e) { if (!silencioso) avisar("📶 Sin conexión", "Revisa tu internet e intenta de nuevo."); return false; }
+}
+function recuperarConCodigo() {
+  openSheet(`<h3>☁️ Recuperar mis datos</h3><p class="hint">Escribe tu código PRO. Traemos tu agenda, tus pacientes o clientes y su historial desde la nube.</p>
+    <input class="in" id="rCod" placeholder="XXXXX-XXXXXX" autocapitalize="characters" maxlength="14" style="text-transform:uppercase;letter-spacing:1px">
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn gold" data-ok>Recuperar</button></div>
+    <p class="hint" style="font-size:12px;margin:10px 0 0">¿Perdiste el código? Escríbenos por <a target="_blank" rel="noopener" style="color:var(--teal)" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Perdí mi código PRO y quiero recuperar mis datos.`)}">WhatsApp</a>.</p>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    const b = sh.querySelector("[data-ok]");
+    b.onclick = async () => {
+      b.disabled = true; b.textContent = "…";
+      const ok = await canjearCodigo(sh.querySelector("#rCod").value, true);
+      if (!ok) { if ($("[data-ok]")) { b.disabled = false; b.textContent = "Recuperar"; } return; }
+      const trajo = await bajarNube(true);
+      if (!trajo) { S.setup = true; guardar(); render(); }
+      closeSheet(); render();
+      avisar(trajo ? "✅ ¡Datos recuperados!" : "👑 PRO activado", trajo ? `Ya tienes de nuevo tus ${PA().length} ${PA().length === 1 ? T.per : T.pers} y tu agenda.` : "No encontramos una copia en la nube con ese código, pero tu PRO ya está activo en este celular.");
+    };
+  });
+}
+
+// ================= TEMA CLARO / OSCURO =================
+function aplicarTema() {
+  const oscuro = S.ajustes.tema ? S.ajustes.tema === "oscuro" : (matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.body.classList.toggle("dark", oscuro);
+  $("#temaBtn").textContent = oscuro ? "☀️" : "🌙";
+}
+$("#temaBtn").onclick = () => { S.ajustes.tema = document.body.classList.contains("dark") ? "claro" : "oscuro"; guardar(false); aplicarTema(); };
+
+// ================= PLANES Y CÓDIGOS PRO =================
+const urlApp = () => location.origin + location.pathname;
+function pedirPro(msg) {
+  openSheet(`<h3>👑 Función PRO</h3><p class="hint">${msg}</p><div class="acts"><button class="btn ghost" data-n>Ahora no</button><button class="btn gold" data-y>👑 Ver planes</button></div>`,
+    sh => { sh.querySelector("[data-n]").onclick = closeSheet; sh.querySelector("[data-y]").onclick = () => { closeSheet(); setTimeout(abrirPlanes, 150); }; });
+}
+function abrirPlanes() {
+  const pro = !!S.pro;
+  openSheet(`<h3>👑 Planes de DL CITAS PRO</h3><p class="hint">Empieza gratis. Pásate a PRO con un <b>pago único</b>, sin mensualidades. Si evitas una sola cita perdida, ya se pagó sola.</p>
+    <div class="plans">
+      <div class="plan"><h5>Gratis</h5><div class="pr">$0<small>para siempre</small></div><ul><li>👥 Hasta ${CFG.GRATIS.pacientes} ${T.pers}</li><li>📅 Agenda y horarios libres</li><li>📲 Recordatorios por WhatsApp</li><li>🗒️ Historial de atención</li><li>👩‍⚕️ 1 profesional</li><li>📱 Solo en este celular</li></ul></div>
+      <div class="plan pro"><h5>PRO 👑</h5><div class="pr">${EN_CO ? `$${fmt(CFG.PRECIO_PRO)}<small>pago único · COP</small><small style="color:#b45309">🌎 Latinoamérica: US$${CFG.PRECIO_USD}</small>` : `US$${CFG.PRECIO_USD}<small>pago único · dólares</small><small style="color:#b45309">🇨🇴 Colombia: $${fmt(CFG.PRECIO_PRO)} COP</small>`}</div><ul><li>♾️ ${T.Pers} ilimitados</li><li>👩‍⚕️ Hasta ${CFG.MAX_PROF} profesionales</li><li>☁️ Copia en la nube</li><li>📊 Reportes de 6 meses</li><li>✨ Mensajes sin publicidad</li><li>📲 Hasta ${CFG.MAX_CEL} celulares</li></ul></div>
+    </div>
+    ${pro && S.pro.dueno ? `<div class="okbox">👑 <b>Plan ilimitado de DL COMPANY</b> (dueño) activo en este celular.</div>` : pro ? `<div class="okbox">✅ PRO activo en este celular · Código <b>${esc(S.pro.codigo)}</b></div>` : ""}
+    ${pro ? "" : `
+    <label class="fl" for="paisPago">🌎 ¿Desde qué país pagas?</label>
+    <select class="in" id="paisPago">${PAISES.map(g => g[0] ? `<optgroup label="${g[0]}">${g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}</option>`).join("")}</optgroup>` : g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}${x[1] === "Colombia" ? " (pago en pesos)" : ""}</option>`).join("")).join("")}</select>
+    <div id="pagoBox" style="margin-top:10px"></div>
+    <label class="fl" for="codIn">🎟️ ¿Ya pagaste? Activar membresía</label>
+    <div class="row"><input class="in" id="codIn" placeholder="XXXXX-XXXXXX" autocapitalize="characters" maxlength="14" style="text-transform:uppercase;letter-spacing:1px"><button class="btn gold" id="codBtn" style="flex:none">Activar</button></div>`}
+    <p class="hint" style="margin:12px 0 0;font-size:12px">Consulta la <a href="legal.html#reembolsos" target="_blank" rel="noopener" style="color:var(--teal)">política de reembolsos</a>.</p>
+    <button class="btn ghost wide" style="margin-top:12px" data-x>Cerrar</button>`, sh => {
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      const sel = sh.querySelector("#paisPago");
+      if (sel) { sel.onchange = () => { try { localStorage.setItem("dlcit_pais", sel.value); } catch (e) {} pintarPago(sel.value); }; pintarPago(sel.value); }
+      const b = sh.querySelector("#codBtn");
+      if (b) b.onclick = async () => { b.disabled = true; b.textContent = "…"; const ok = await canjearCodigo(sh.querySelector("#codIn").value); if (!ok && $("#codBtn")) { $("#codBtn").disabled = false; $("#codBtn").textContent = "Activar"; } };
+    });
+}
+function pintarPago(pais) {
+  const box = $("#pagoBox"); if (!box) return;
+  if (pais === "Colombia") {
+    box.innerHTML = `<a class="btn wa wide" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en COLOMBIA y quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} COP pago único). ¿Cómo pago?`)}">🇨🇴 Quiero PRO · $${fmt(CFG.PRECIO_PRO)} COP</a>
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>💳 ¿Cómo pagas desde Colombia?</b> Por <b>Nequi</b> o <b>llave Bre-B</b> (desde cualquier banco). Toca el botón, nos escribes por WhatsApp, te enviamos los datos de pago y apenas nos mandas el comprobante te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo en <b>Activar membresía</b> y listo.</p>`;
+  } else {
+    box.innerHTML = `<button class="btn wide" type="button" id="payDodo" style="background:linear-gradient(135deg,#60a5fa,#8b5cf6)">💳 Pagar con tarjeta · US$${CFG.PRECIO_USD}${pais !== "Otro país" ? ` desde ${esc(pais)}` : ""}</button>
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} una sola vez</b> con tarjeta de crédito o débito. Al terminar, <b>vuelve a la app y PRO se activa solo</b> en este celular.</p>`;
+    $("#payDodo").onclick = () => {
+      if (CFG.DODO_LINK) window.open(CFG.DODO_LINK + (CFG.DODO_LINK.includes("?") ? "&" : "?") + "metadata_app=DL_CITAS&metadata_ref=" + pagoRef(true).ref + "&metadata_pais=" + encodeURIComponent(pais) + "&redirect_url=" + encodeURIComponent(urlApp() + "?pago=ok"), "_blank", "noopener");
+      else window.open(waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en ${pais.toUpperCase()} y quiero pagar con tarjeta el plan PRO (US$${CFG.PRECIO_USD} pago único).`), "_blank", "noopener");
+    };
+  }
+}
+async function canjearCodigo(codigo, callado) {
+  codigo = String(codigo || "").toUpperCase().replace(/\s/g, "");
+  if (/^[A-Z0-9]{11}$/.test(codigo)) codigo = codigo.slice(0, 5) + "-" + codigo.slice(5);
+  if (!/^[A-Z0-9]{5}-[A-Z0-9]{6}$/.test(codigo)) { toast("⚠️ El código tiene este formato: XXXXX-XXXXXX"); return false; }
+  if (!navigator.onLine) { toast("📶 Necesitas internet para activar PRO"); return false; }
+  try {
+    const r = await rpc("citas_canjear", { p_codigo: codigo, p_dispositivo: S.device });
+    if (r && r.ok) {
+      S.pro = { codigo, ts: Date.now(), check: Date.now() }; guardar(false); vibrar([30, 40, 30]);
+      if (callado) return true;
+      closeSheet(); render();
+      const hayNube = await bajarNube(true);
+      if (!hayNube) subir(true);
+      openSheet(`<div style="text-align:center;font-size:56px">👑</div><h3 style="text-align:center">¡Ya tienes el plan PRO!</h3><p class="hint" style="text-align:center">${T.Pers} ilimitados, varios profesionales, reportes completos y tu agenda guardada en la nube.${hayNube ? " Ya trajimos tu copia de la nube." : ""}</p><button class="btn wide" data-x>¡Listo!</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; });
+      return true;
+    }
+    toast("❌ " + ((r && r.msg) || "Código no válido."));
+  } catch (e) { toast("⚠️ Sin conexión. Intenta de nuevo."); }
+  return false;
+}
+async function revisarPro(ya) {
+  if (!S.pro || !navigator.onLine) return;
+  if (!ya && Date.now() - (S.pro.check || 0) < 3 * 864e5) return;
+  try {
+    const ok = await rpc("citas_verificar", { p_codigo: S.pro.codigo, p_dispositivo: S.device });
+    if (ok === true) { S.pro.check = Date.now(); guardar(false); }
+    else if (ok === false) { S.pro = null; guardar(false); render(); toast("Tu código PRO ya no está activo en este celular"); }
+  } catch (e) {}
+}
+// ===== Pago con tarjeta (Dodo): activación automática =====
+// Antes de pagar se crea una referencia secreta en este celular; Dodo la devuelve a la
+// función de pagos, que crea el código PRO. La app lo pregunta y se activa sola.
+const PAGO_REF_KEY = "dl_pagoref_citas";
+function borrarPagoRef() { try { localStorage.removeItem(PAGO_REF_KEY); } catch (e) {} }
+function pagoRef(nuevo) {
+  let r = null; try { r = JSON.parse(localStorage.getItem(PAGO_REF_KEY) || "null"); } catch (e) {}
+  if (nuevo && (!r || !r.ref || Date.now() - r.ts > 30 * 864e5)) {
+    const a = new Uint8Array(18); crypto.getRandomValues(a);
+    r = { ref: Array.from(a, b => b.toString(16).padStart(2, "0")).join(""), ts: Date.now() };
+    try { localStorage.setItem(PAGO_REF_KEY, JSON.stringify(r)); } catch (e) {}
+  }
+  return r || { ref: "" };
+}
+let buscandoPago = false;
+async function buscarPagoTarjeta(intentos) {
+  const r = pagoRef(false);
+  if (!r.ref || buscandoPago || !navigator.onLine) return false;
+  if (S.pro || Date.now() - r.ts > 30 * 864e5) { borrarPagoRef(); return false; }
+  buscandoPago = true;
+  try {
+    for (let i = 0; i < (intentos || 1); i++) {
+      if (i) await new Promise(ok => setTimeout(ok, 5000));
+      let j = null; try { j = await rpc("pago_tarjeta_codigo", { p_app: "citas", p_ref: r.ref }); } catch (e) {}
+      if (j && j.ok && j.codigo) {
+        closeSheet();
+        const ok = await canjearCodigo(j.codigo);
+        if (ok) { borrarPagoRef(); setTimeout(() => toast("💳 Pago recibido · Tu código: " + j.codigo), 2800); }
+        return ok;
+      }
+    }
+  } finally { buscandoPago = false; }
+  return false;
+}
+// Al volver de la página de pago (?pago=ok) o al regresar a la app
+function revisarRegresoPago() {
+  let ok = false; try { ok = new URLSearchParams(location.search).get("pago") === "ok"; } catch (e) {}
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") buscarPagoTarjeta(3); });
+  if (!ok) { setTimeout(() => buscarPagoTarjeta(1), 2500); return; }
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  setTimeout(async () => {
+    openSheet(`<div style="text-align:center;font-size:56px">⏳</div><h3 style="text-align:center">¡Gracias por tu pago!</h3>
+      <p class="hint" style="text-align:center">Estamos confirmando tu pago para activar el <b>plan PRO</b> en este celular. Tarda unos segundos…</p>`, null);
+    if (await buscarPagoTarjeta(14)) return;
+    if (S.pro) { closeSheet(); return; }
+    closeSheet();
+    openSheet(`<div style="text-align:center;font-size:56px">🎉</div><h3 style="text-align:center">¡Gracias por tu pago!</h3>
+      <p class="hint" style="text-align:center">Tu pago aún se está confirmando. <b>El plan PRO se activará solo</b> en unos minutos cuando vuelvas a abrir la app en este celular. Si no se activa, escríbenos y te ayudamos.</p>
+      <a class="btn wa wide" style="margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL CITAS PRO. Ya pagué con tarjeta el plan PRO (US$${CFG.PRECIO_USD}) y no se activó solo. ¿Me ayudan?`)}">💬 Escribir por WhatsApp</a>
+      <button class="btn ghost wide" data-x>Listo</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; });
+  }, 1200);
+}
+$("#plansBtn").onclick = abrirPlanes;
+$("#fPlans").onclick = abrirPlanes;
+
+// ================= PANEL DE ADMINISTRADOR DL COMPANY =================
+// Se abre tocando 5 veces el logo de DL COMPANY (pie de página), con ?admin en el enlace,
+// o desde Más → Panel de administrador (aparece en el celular donde ya entraste una vez).
+let logoTaps = 0, logoT = 0;
+// Entrada secreta: 5 toques seguidos al logo de DL CITAS PRO (encabezado) o al de DL COMPANY (pie de página)
+const tapsLogo = () => { if (Date.now() - logoT > 1500) logoTaps = 0; logoT = Date.now(); if (++logoTaps >= 5) { logoTaps = 0; abrirAdmin(); } };
+$("#dlfLogo").addEventListener("click", tapsLogo);
+$("#topLogo").addEventListener("click", tapsLogo);
+// Botón 🛠️ del encabezado: solo aparece en el celular donde el administrador ya ingresó
+function pintarAdmBtn() { $("#admBtn").classList.toggle("hidden", !esAdminCel()); }
+$("#admBtn").onclick = () => abrirAdmin();
+// Mensaje de entrega del código (mismo formato en todas las apps de DL COMPANY)
+function msgCodigo(c) {
+  return `¡Listo! ✅ Recibí tu pago, muchas gracias 🙌\n\nTu plan 👑 *PRO* de *DL CITAS PRO* ya está listo 🎉 Este es tu código de activación:\n\n*${c}*\n\n👉 Abre la app (${urlApp()}), toca *👑 Ver planes* y escribe el código en *Activar membresía*. El plan PRO es de pago único: queda activo para siempre.\n\nSi no ves el cambio, cierra y vuelve a abrir la app.\n\nGracias por confiar en nosotros 💚\n*DL COMPANY -TECHNOLOGY-*`;
+}
+function visita(ev, porDia) {
+  try {
+    if (localStorage.getItem("dl_notrack") === "1") return;
+    const d = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10), k = "dlfv_" + ev + (porDia ? "_" + d : ""), St = porDia ? localStorage : sessionStorage;
+    if (St.getItem(k)) return; St.setItem(k, "1");
+    rpc("anotar_visita", { p_app: "citas", p_evento: ev }).catch(() => {});
+  } catch (e) {}
+}
+// Si la nota tiene un celular colombiano, el botón Enviar abre el chat de ese cliente
+function telDe(nota) { const d = String(nota || "").replace(/\D/g, ""); const m = d.match(/(?:57)?(3\d{9})/); return m ? "57" + m[1] : ""; }
+function waA(tel, msg) { return `https://wa.me/${tel || ""}?text=${encodeURIComponent(msg)}`; }
+const fCorta = ts => ts ? new Date(ts).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "2-digit" }) : "—";
+// El correo del administrador no va en el código: se recuerda en este celular después del primer ingreso.
+const ADMIN_EMAIL = (() => { try { return localStorage.getItem("dl_admin_correo") || ""; } catch (e) { return ""; } })();
+const ADM = { ses: null, vista: "resumen", codigos: null, filtro: "todos", busca: "", nuevos: [] };
+try { ADM.ses = JSON.parse(localStorage.getItem("dlcit_adm_ses")) || null; } catch (e) {}
+const esAdminCel = () => !!ADM.ses || (() => { try { return localStorage.getItem("dlcit_admin") === "1"; } catch (e) { return false; } })();
+function guardarSes(j) {
+  ADM.ses = { token: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000 - 60000, email: (j.user && j.user.email) || ADMIN_EMAIL };
+  try { if (ADM.ses.email) localStorage.setItem("dl_admin_correo", ADM.ses.email); localStorage.setItem("dlcit_adm_ses", JSON.stringify(ADM.ses)); localStorage.setItem("dlcit_admin", "1"); localStorage.setItem("dl_notrack", "1"); } catch (e) {}
+}
+function borrarSes() { ADM.ses = null; try { localStorage.removeItem("dlcit_adm_ses"); } catch (e) {} }
+async function authPost(grant, body) {
+  const r = await fetch(`${CFG.SUPABASE_URL}/auth/v1/token?grant_type=${grant}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(/invalid/i.test(j.error_description || j.msg || j.error || "") ? "Correo o contraseña incorrectos." : (j.error_description || j.msg || "No se pudo ingresar."));
+  return j;
+}
+async function tokenAdmin() {
+  if (!ADM.ses) throw new Error("sesion");
+  if (Date.now() < ADM.ses.exp) return ADM.ses.token;
+  try { guardarSes(await authPost("refresh_token", { refresh_token: ADM.ses.refresh })); return ADM.ses.token; }
+  catch (e) { borrarSes(); loginAdmin("Tu sesión se venció. Ingresa de nuevo."); throw new Error("sesion"); }
+}
+async function admRpc(fn, args) {
+  const t = await tokenAdmin();
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY, Authorization: "Bearer " + t }, body: JSON.stringify(Object.assign({ p_clave: null }, args || {})) });
+  const tx = await r.text(); let j = null; try { j = JSON.parse(tx); } catch (e) {}
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || ("Error " + r.status));
+  if (j && j.ok === false && /Clave|Solo/.test(j.msg || "")) { borrarSes(); loginAdmin("Esta cuenta no es administradora de DL COMPANY."); throw new Error("sesion"); }
+  return j;
+}
+// Plan ilimitado del dueño en este celular
+async function activarProDueno() {
+  try {
+    const r = await admRpc("citas_admin_pro", { p_dispositivo: S.device });
+    if (r && r.ok) { const nuevo = !S.pro || S.pro.codigo !== r.codigo; S.pro = { codigo: r.codigo, ts: Date.now(), check: Date.now(), dueno: true }; guardar(false); if (nuevo) toast("👑 Plan ilimitado de DL COMPANY activo en este celular"); }
+  } catch (e) {}
+}
+function abrirAdmin() {
+  if (TOUR) endTour();
+  if ($("#scrim").classList.contains("on")) closeSheet();
+  $("#adm").classList.add("on"); document.body.style.overflow = "hidden";
+  if (ADM.ses) { pintarAdmin(); activarProDueno(); } else loginAdmin();
+}
+function cerrarAdmin() { $("#adm").classList.remove("on"); document.body.style.overflow = ""; render(); pintarAdmBtn(); }
+$("#admClose").onclick = cerrarAdmin;
+function loginAdmin(msg) {
+  $("#admTabs").classList.add("hidden"); $("#admSalir").classList.add("hidden");
+  $("#admBody").innerHTML = `<div class="card" style="max-width:420px;margin:24px auto">
+    <img src="dl-company.png" alt="" style="width:86px;height:86px;border-radius:16px;margin:4px auto 10px;display:block">
+    <h3 style="justify-content:center">🔐 Ingreso de administrador</h3>
+    <p class="hint" style="text-align:center">Solo para DL COMPANY -TECHNOLOGY-. Usa el mismo correo y contraseña de tu cuenta de DL COMANDA PRO.</p>
+    ${msg ? `<div class="pend">${esc(msg)}</div>` : ""}
+    <label class="fl" for="amEmail">Correo</label>
+    <input class="in" id="amEmail" type="email" autocomplete="username" inputmode="email" value="${esc(ADMIN_EMAIL)}" placeholder="Correo de la cuenta de DL COMPANY">
+    <label class="fl" for="amPass">Contraseña</label>
+    <div class="row"><input class="in" id="amPass" type="password" autocomplete="current-password" placeholder="Tu contraseña"><button class="btn ghost" id="amVer" type="button" style="flex:0 0 52px" aria-label="Ver contraseña">👁️</button></div>
+    <button class="btn wide" id="amBtn" style="margin-top:12px">Ingresar</button>
+    <p class="hint" style="font-size:12px;text-align:center;margin:10px 0 0">¿Olvidaste la contraseña? Cámbiala desde DL COMANDA PRO y úsala aquí.</p></div>`;
+  const e = $("#amEmail"), p = $("#amPass"), b = $("#amBtn");
+  $("#amVer").onclick = () => { p.type = p.type === "password" ? "text" : "password"; };
+  setTimeout(() => (e.value ? p : e).focus(), 200);
+  const entrar = async () => {
+    if (!e.value.trim() || !p.value) { toast("Escribe tu correo y contraseña"); return; }
+    if (!navigator.onLine) { toast("📶 Necesitas internet"); return; }
+    b.disabled = true; b.textContent = "Ingresando…";
+    try {
+      guardarSes(await authPost("password", { email: e.value.trim().toLowerCase(), password: p.value }));
+      const r = await admRpc("citas_admin_resumen");
+      ADM.resumen = r; ADM.vista = "resumen";
+      await activarProDueno();
+      pintarAdmin(true); pintarAdmBtn(); toast("👋 Bienvenido, administrador");
+    } catch (er) { if (er.message !== "sesion") loginAdmin(er.message || "Sin conexión"); }
+  };
+  b.onclick = entrar; p.onkeydown = ev => { if (ev.key === "Enter") entrar(); };
+}
+$("#admSalir").onclick = async () => { if (await confirmar("🚪 Cerrar sesión", "Sales del panel de administrador en este celular. Tu plan ilimitado sigue activo.", "Cerrar sesión")) { borrarSes(); ADM.codigos = null; loginAdmin(); } };
+document.querySelectorAll("#admTabs [data-av]").forEach(b => b.onclick = () => { ADM.vista = b.dataset.av; pintarAdmin(); });
+async function pintarAdmin(yaTengoResumen) {
+  $("#admTabs").classList.remove("hidden"); $("#admSalir").classList.remove("hidden");
+  document.querySelectorAll("#admTabs [data-av]").forEach(b => b.classList.toggle("on", b.dataset.av === ADM.vista));
+  const body = $("#admBody");
+  body.innerHTML = `<p class="hint" style="text-align:center;margin-top:30px">Cargando…</p>`;
+  try {
+    if (ADM.vista === "resumen") { if (!yaTengoResumen || !ADM.resumen) ADM.resumen = await admRpc("citas_admin_resumen"); body.innerHTML = admResumen(ADM.resumen); }
+    else if (ADM.vista === "codigos") { const r = await admRpc("citas_codigos_lista"); ADM.codigos = r.codigos || []; body.innerHTML = admCodigos(); }
+    else if (ADM.vista === "visitas") body.innerHTML = `<div class="card">${await visitasHTML()}</div>`;
+    montarAdmin();
+  } catch (e) { if (e.message !== "sesion") body.innerHTML = `<div class="pend">⚠️ ${esc(e.message || "Sin conexión")}. <button class="btn sm" id="admReint">Reintentar</button></div>`; const b = $("#admReint"); if (b) b.onclick = () => pintarAdmin(); }
+}
+const tileA = (n, t, c) => `<div class="kpi ${c || ""}" style="cursor:default"><div class="n" style="font-size:22px">${n}</div><div class="t">${t}</div></div>`;
+function admResumen(r) {
+  const meses = r.por_mes || [], mx = Math.max(1, ...meses.map(m => m.n));
+  const nombreMes = k => new Date(k + "-15T12:00").toLocaleDateString("es-CO", { month: "short", year: "2-digit" });
+  return `<div class="card" style="background:linear-gradient(135deg,#16a34a,#0f766e);color:#fff;border:0">
+      <div style="font-size:12.5px;font-weight:800;opacity:.9">💰 Ventas del plan PRO de DL CITAS PRO (códigos activados)</div>
+      <div style="font-size:30px;font-weight:900;margin:2px 0">${plata(r.activados * CFG.PRECIO_PRO)}</div>
+      <div style="font-size:12.5px;opacity:.9">${r.activados} venta${r.activados === 1 ? "" : "s"} × ${plata(CFG.PRECIO_PRO)} · valor estimado en pesos${r.activados_hoy ? ` · <b>${r.activados_hoy} hoy</b>` : ""}</div>
+    </div>
+    <button class="btn gold wide" id="admNuevo" style="margin-bottom:12px">➕ Generar código para un cliente</button>
+    <div class="kpis">
+      ${tileA(r.codigos, "🎟️ Códigos generados" + (r.generados_hoy ? ` · ${r.generados_hoy} hoy` : ""), "b")}
+      ${tileA(r.activados, "✅ Activados (clientes PRO)", "g")}
+      ${tileA(r.sin_usar, "⏳ Entregados sin activar", r.sin_usar ? "o" : "")}
+      ${tileA(r.anulados, "⛔ Anulados", r.anulados ? "r" : "")}
+      ${tileA(r.celulares, "📲 Celulares con PRO", "b")}
+      ${tileA(`${r.nube}<small style="font-size:12px;color:var(--mid)"> · ${r.nube_7d} activos</small>`, "☁️ Negocios con copia en la nube", "g")}
+    </div>
+    <div class="card"><h3>📅 Activaciones por mes</h3>
+      ${meses.length ? meses.map(m => `<div style="margin:6px 0"><small style="font-weight:800;color:var(--mid)">${nombreMes(m.mes)}</small><b style="float:right">${m.n} · ${plata(m.n * CFG.PRECIO_PRO)}</b><div class="bar"><i style="width:${m.n * 100 / mx}%"></i></div></div>`).join("") : `<p class="hint" style="margin:0">Aún no hay códigos activados. Cuando un cliente active su código aparecerá aquí.</p>`}
+    </div>
+    <div class="card"><h3>🧾 Cómo vender un código</h3>
+      <p class="hint" style="margin:0">1) El cliente te escribe por WhatsApp desde la app. 2) Te paga por <b>Nequi</b> o <b>llave Bre-B</b>. 3) Aquí tocas <b>Generar código</b>, pones su nombre y celular en la nota y tocas <b>Enviar</b>: se abre su chat con el mensaje listo. 4) Él lo escribe en <b>Activar membresía</b>.</p>
+    </div>`;
+}
+function admCodigos() {
+  const q = norm(ADM.busca), f = ADM.filtro;
+  const est = c => !c.activo ? "anulado" : c.primer_uso ? "activado" : "sinusar";
+  const lista = (ADM.codigos || []).filter(c => (f === "todos" || est(c) === f) && (!q || norm(c.codigo + " " + (c.nota || "") + " " + (c.negocio || "")).includes(q)));
+  const n = k => (ADM.codigos || []).filter(c => k === "todos" || est(c) === k).length;
+  return `<div class="card"><h3>➕ Generar códigos</h3>
+      <div class="row"><input class="in" id="gNota" maxlength="80" placeholder="Cliente y celular (ej: Ana 3001234567)"><input class="in" id="gCant" type="number" min="1" max="50" value="1" style="flex:0 0 70px;text-align:center" aria-label="Cantidad"></div>
+      <button class="btn gold wide" id="gBtn" style="margin-top:8px">🎟️ Generar</button>
+      <div id="gOut">${ADM.nuevos.length ? nuevosHTML() : ""}</div>
+    </div>
+    <div class="search"><input class="in" id="cBusca" placeholder="🔎 Buscar por código, cliente o celular" value="${esc(ADM.busca)}"></div>
+    <div class="chips">${[["todos", "Todos"], ["sinusar", "⏳ Sin activar"], ["activado", "✅ Activados"], ["anulado", "⛔ Anulados"]].map(([k, t]) => `<button class="chip ${f === k ? "on" : ""}" data-cf="${k}">${t} · ${n(k)}</button>`).join("")}</div>
+    <div class="card">${lista.length ? lista.map(c => `<div class="li" style="align-items:flex-start">
+        <div class="tx" style="cursor:default"><b style="letter-spacing:1px">${esc(c.codigo)}</b>
+          <small>${esc(c.nota || "sin nota")}</small>
+          <small>${est(c) === "anulado" ? `<span class="tag r">⛔ Anulado</span>` : est(c) === "activado" ? `<span class="tag g">✅ Activado ${fCorta(c.primer_uso)}</span>` : `<span class="tag o">⏳ Sin activar</span>`}<span class="tag k">📲 ${c.usos}/${c.max_dispositivos}</span>${c.nube ? `<span class="tag b">☁️ ${esc(c.negocio || "Nube")} · ${c.clientes} pacientes · ${hace(c.actualizado)}</span>` : ""}<span style="font-size:11px">Creado ${fCorta(c.creado)}</span></small>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn wa sm" target="_blank" rel="noopener" href="${waA(telDe(c.nota), msgCodigo(c.codigo))}">📤 Enviar</a>
+            <button class="btn ghost sm" data-cp="${esc(c.codigo)}">📋</button>
+            <button class="btn ghost sm" data-nt="${esc(c.codigo)}" title="Editar nota">✏️</button>
+            ${c.usos ? `<button class="btn ghost sm" data-lib="${esc(c.codigo)}" title="Liberar celulares">♻️ Liberar</button>` : ""}
+            <button class="btn ${c.activo ? "ghost" : ""} sm" data-act="${esc(c.codigo)}|${c.activo ? 0 : 1}" ${c.activo ? `style="color:var(--red)"` : ""}>${c.activo ? "⛔ Anular" : "✔ Reactivar"}</button>
+          </div></div></div>`).join("") : `<div class="empty"><div class="big">🎟️</div><p>${ADM.codigos.length ? "No hay códigos con ese filtro." : "Aún no has generado códigos."}</p></div>`}</div>`;
+}
+function nuevosHTML() {
+  return `<div class="okbox" style="margin-top:10px"><b>✅ Códigos nuevos</b> (ya copiados)</div>${ADM.nuevos.map(x => `<div class="li"><div class="tx" style="cursor:default"><b style="letter-spacing:1px;font-size:17px">${x.c}</b><small>${esc(x.nota || "")}</small></div><a class="btn wa sm" target="_blank" rel="noopener" href="${waA(telDe(x.nota), msgCodigo(x.c))}">📤 Enviar</a></div>`).join("")}`;
+}
+function montarAdmin() {
+  const b = $("#admBody"), q = s => b.querySelector(s);
+  if (q("#admNuevo")) q("#admNuevo").onclick = () => { ADM.vista = "codigos"; pintarAdmin().then(() => { const n = $("#gNota"); n && n.focus(); }); };
+  if (q("#gBtn")) q("#gBtn").onclick = async () => {
+    const g = q("#gBtn"), nota = q("#gNota").value.trim();
+    g.disabled = true; g.textContent = "Generando…";
+    try {
+      const r = await admRpc("citas_generar", { p_cantidad: parseInt(q("#gCant").value) || 1, p_nota: nota });
+      if (!r.ok) { toast(r.msg || "No se pudo"); g.disabled = false; g.textContent = "🎟️ Generar"; return; }
+      ADM.nuevos = r.codigos.map(c => ({ c, nota })); ADM.resumen = null;
+      try { await navigator.clipboard.writeText(r.codigos.join("\n")); } catch (e) {}
+      vibrar(30); await pintarAdmin(); toast("🎟️ Código listo para enviar");
+    } catch (e) { if (e.message !== "sesion") { toast("⚠️ Sin conexión"); g.disabled = false; g.textContent = "🎟️ Generar"; } }
+  };
+  if (q("#cBusca")) { const i = q("#cBusca"); i.oninput = () => { ADM.busca = i.value; const pos = i.selectionStart; $("#admBody").innerHTML = admCodigos(); montarAdmin(); const n = $("#cBusca"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }; }
+  b.querySelectorAll("[data-cf]").forEach(x => x.onclick = () => { ADM.filtro = x.dataset.cf; $("#admBody").innerHTML = admCodigos(); montarAdmin(); });
+  b.querySelectorAll("[data-cp]").forEach(x => x.onclick = async () => { try { await navigator.clipboard.writeText(x.dataset.cp); toast("📋 Copiado"); } catch (e) { toast(x.dataset.cp); } });
+  b.querySelectorAll("[data-nt]").forEach(x => x.onclick = () => {
+    const c = ADM.codigos.find(k => k.codigo === x.dataset.nt);
+    openSheet(`<h3>✏️ Nota de ${esc(c.codigo)}</h3><p class="hint">Nombre y celular del cliente. Si pones el celular, el botón Enviar abre su chat directo.</p><input class="in" id="ntIn" maxlength="80" value="${esc(c.nota || "")}"><div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Guardar</button></div>`, sh => {
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      sh.querySelector("[data-ok]").onclick = async () => { try { await admRpc("citas_nota", { p_codigo: c.codigo, p_nota: sh.querySelector("#ntIn").value.trim() }); closeSheet(); pintarAdmin(); } catch (e) { toast("No se pudo"); } };
+    });
+  });
+  b.querySelectorAll("[data-lib]").forEach(x => x.onclick = async () => {
+    if (!(await confirmar("♻️ Liberar celulares", `El código <b>${esc(x.dataset.lib)}</b> se podrá activar de nuevo en ${CFG.MAX_CEL} celulares (útil si el cliente cambió de celular).`, "Liberar"))) return;
+    try { const r = await admRpc("citas_liberar", { p_codigo: x.dataset.lib }); toast(r.ok ? "♻️ Celulares liberados" : "No se pudo"); pintarAdmin(); } catch (e) {}
+  });
+  b.querySelectorAll("[data-act]").forEach(x => x.onclick = async () => {
+    const [c, a] = x.dataset.act.split("|");
+    if (a === "0" && !(await confirmar("⛔ Anular código", `El cliente con el código <b>${esc(c)}</b> vuelve al plan Gratis y su copia en la nube deja de actualizarse. Úsalo si se reembolsó o se compartió el código.`, "Anular", "red"))) return;
+    try { const r = await admRpc("citas_desactivar", { p_codigo: c, p_activo: a === "1" }); ADM.resumen = null; toast(r.ok ? (a === "1" ? "✔ Reactivado" : "⛔ Anulado") : "No se pudo"); pintarAdmin(); } catch (e) {}
+  });
+}
+async function visitasHTML() {
+  const t = await tokenAdmin();
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/visitas_resumen`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY, Authorization: "Bearer " + t }, body: JSON.stringify({ p_app: "citas", p_dias: 30 }) });
+  if (!r.ok) return `<div class="pend">No se pudieron cargar las visitas. Revisa tu conexión.</div>`;
+  const data = await r.json(), by = {}, K = ["visitas", "anuncio", "cuenta", "activos"], tot = { visitas: 0, anuncio: 0, cuenta: 0, activos: 0 };
+  (data || []).forEach(x => { (by[x.dia] = by[x.dia] || {})[x.evento] = x.n; if (x.evento in tot) tot[x.evento] += x.n; });
+  const dias = Object.keys(by).sort().reverse(), fd = d => new Date(d + "T12:00").toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" });
+  const tile = (n, t) => `<div class="kpi" style="text-align:center;padding:8px 4px;cursor:default"><div class="n" style="font-size:19px">${n}</div><div class="t" style="font-size:11px">${t}</div></div>`;
+  return `<h3>📈 Visitas y registros · 30 días</h3><p class="hint">Tus visitas como administrador no se cuentan. <b>Registros</b> = negocios que crearon su agenda.</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px">${tile(tot.visitas, "Visitas")}${tile(tot.anuncio, "De anuncios")}${tile(tot.cuenta, "Registros")}${tile(tot.activos, "Activos")}</div>
+    ${dias.length ? `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:center"><thead><tr style="color:var(--mid);font-size:11px"><th style="text-align:left">Día</th><th>Visitas</th><th>Anuncio</th><th>Registros</th><th>Activos</th></tr></thead><tbody>${dias.map(d => `<tr style="border-top:1px solid var(--line)"><td style="text-align:left;padding:6px 0">${fd(d)}</td>${K.map(k => `<td>${by[d][k] || 0}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="hint">Aún no hay visitas registradas.</p>`}`;
+}
+
+// ================= VOZ DE LA GUÍA =================
+// Lee cada paso en voz alta y avanza sola al terminar. Sin voz (silenciada o sin permiso del celular) avanza al ritmo de lectura.
+const GV = { ok: "speechSynthesis" in window && "SpeechSynthesisUtterance" in window, on: true, voz: null, tok: 0, t: null, bloq: false };
+try { GV.on = localStorage.getItem("dlcit_tour_voz") !== "0"; } catch (e) {}
+function elegirVoz() { if (!GV.ok) return; const L = speechSynthesis.getVoices() || []; for (const p of ["es-co", "es-us", "es-419", "es-mx", "es-es", "es"]) { const v = L.find(x => (x.lang || "").replace("_", "-").toLowerCase().startsWith(p)); if (v) { GV.voz = v; return; } } }
+if (GV.ok) { elegirVoz(); try { speechSynthesis.addEventListener("voiceschanged", elegirVoz); } catch (e) {} }
+function guiaCallar() { GV.tok++; clearTimeout(GV.t); try { if (GV.ok) speechSynthesis.cancel(); } catch (e) {} }
+function guiaVoz(s, i, last) {
+  guiaCallar(); const tok = GV.tok;
+  const texto = (s.t + ". " + s.p).replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, "").replace(/[›‹·•]/g, ", ").replace(/\s+/g, " ").replace(/\s+([,.;:])/g, "$1").trim();
+  const palabras = texto.split(" ").length, bar = document.querySelector("#tour .tbar i");
+  const sig = (ms, barra) => {
+    if (last) return; clearTimeout(GV.t);
+    if (bar && barra) { bar.style.transition = "none"; bar.style.width = "0"; void bar.offsetWidth; bar.style.transition = "width " + ms + "ms linear"; bar.style.width = "100%"; }
+    GV.t = setTimeout(() => { if (tok === GV.tok && TOUR && TOUR.i === i) { TOUR.i++; showStep(); } }, ms);
+  };
+  const porLectura = () => sig(Math.max(4000, palabras * 280 + 1500), true);
+  if (!GV.ok || !GV.on) { porLectura(); return; }
+  let empezo = false;
+  try {
+    const u = new SpeechSynthesisUtterance(texto); u.lang = GV.voz ? GV.voz.lang : "es-CO"; if (GV.voz) u.voice = GV.voz; u.rate = 1.02;
+    u.onstart = () => { if (tok !== GV.tok) return; empezo = true; const ms = palabras * 400 + 1200; if (bar) { bar.style.transition = "none"; bar.style.width = "0"; void bar.offsetWidth; bar.style.transition = "width " + ms + "ms linear"; bar.style.width = "100%"; } clearTimeout(GV.t); GV.t = setTimeout(() => { if (tok === GV.tok && TOUR && TOUR.i === i && !last) { TOUR.i++; showStep(); } }, palabras * 520 + 6000); };
+    u.onend = () => { if (tok === GV.tok && empezo) sig(900); };
+    u.onerror = e => { if (tok !== GV.tok || empezo) return; if (e && e.error === "not-allowed") GV.bloq = true; porLectura(); };
+    speechSynthesis.speak(u);
+  } catch (e) { porLectura(); return; }
+  setTimeout(() => { if (tok === GV.tok && !empezo) { GV.bloq = true; porLectura(); } }, 1800);
+}
+// El celular solo deja hablar después de un toque: al primer toque se lee el paso actual
+document.addEventListener("pointerdown", () => { if (!GV.bloq || !TOUR) return; GV.bloq = false; const i = TOUR.i; setTimeout(() => { if (TOUR && TOUR.i === i) guiaVoz(TOUR.steps[i], i, i === TOUR.steps.length - 1); }, 60); }, true);
+let TOUR = null;
+const tourVisto = k => { try { return localStorage.getItem("dlcit_tour_" + k) === "1"; } catch (e) { return false; } };
+function startTour(kind) {
+  if ($("#scrim").classList.contains("on")) closeSheet();
+  TOUR = { kind, steps: GUIAS[kind](), i: 0 };
+  $("#tour").classList.add("on"); showStep();
+}
+function endTour() {
+  if (!TOUR) return;
+  try { localStorage.setItem("dlcit_tour_" + TOUR.kind, "1"); } catch (e) {}
+  TOUR = null; $("#tour").classList.remove("on");
+  guiaCallar();
+}
+function showStep() {
+  const { steps, i } = TOUR, s = steps[i], n = steps.length, last = i === n - 1;
+  if (s.before) s.before();
+  const spot = $("#tour .tspot"), tip = $("#tour .ttip");
+  tip.innerHTML = `${GV.ok ? `<button class="tvoz" type="button" data-tv aria-label="${GV.on ? "Silenciar la guía" : "Activar la voz"}">${GV.on ? "🔊" : "🔇"}</button>` : ""}<div class="tstep">Guía · ${i + 1} de ${n}</div>${s.big ? `<div class="big">${s.big}</div>` : ""}<h5>${s.t}</h5><p>${s.p}</p>
+    <div class="tacts">${last ? "" : `<button class="tskip" type="button" data-ts>Saltar guía</button>`}${i > 0 ? `<button class="tb" type="button" data-tp>‹</button>` : ""}<button class="tb tn" type="button" data-tn>${last ? (s.fin || "¡Listo!") : "Siguiente ›"}</button></div>
+    <div class="tdots">${steps.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>${last ? "" : `<div class="tbar"><i></i></div>`}`;
+  const pintar = () => {
+    const el = s.el && document.querySelector(s.el);
+    if (el && el.offsetParent !== null || (el && getComputedStyle(el).position === "fixed")) {
+      const r = el.getBoundingClientRect(), pad = 6;
+      Object.assign(spot.style, { left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + pad * 2 + "px", height: r.height + pad * 2 + "px" });
+      spot.classList.remove("none");
+      const abajo = r.bottom + 14, alto = tip.offsetHeight || 200;
+      tip.style.top = (abajo + alto < innerHeight - 10 ? abajo : Math.max(10, r.top - alto - 14)) + "px";
+    } else { spot.classList.add("none"); spot.removeAttribute("style"); tip.style.top = Math.max(20, (innerHeight - (tip.offsetHeight || 220)) / 2) + "px"; }
+  };
+  const el = s.el && document.querySelector(s.el);
+  if (el && getComputedStyle(el).position !== "fixed" && !el.closest("header")) { const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 90) el.scrollIntoView({ block: "center" }); }
+  pintar(); setTimeout(pintar, 350);
+  tip.querySelector("[data-tn]").onclick = () => { if (last) { const f = s.finAct, k = TOUR.kind; endTour(); if (f) setTimeout(f, 200); } else { TOUR.i++; showStep(); } };
+  const tp = tip.querySelector("[data-tp]"); if (tp) tp.onclick = () => { TOUR.i--; showStep(); };
+  const ts = tip.querySelector("[data-ts]"); if (ts) ts.onclick = endTour;
+  const tv = tip.querySelector("[data-tv]"); if (tv) tv.onclick = () => { GV.on = !GV.on; try { localStorage.setItem("dlcit_tour_voz", GV.on ? "1" : "0"); } catch (e) {} showStep(); };
+  guiaVoz(s, i, last);
+}
+addEventListener("resize", () => { if (TOUR) showStep(); });
+$("#guiaBtn").onclick = () => { if (!TOUR) startTour(S.setup ? "app" : "inicio"); };
+
+// ================= INSTALAR APP =================
+let deferredInstall = null;
+// ================= DESCARGAR / INSTALAR LA APP =================
+// El botón siempre se ve (menos cuando ya se abre la app instalada). Si el celular deja instalar con un toque, se instala;
+// si no (iPhone, o abierta desde WhatsApp/Instagram), se muestran los pasos para ese celular.
+const esInstalada = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+const UA_ = navigator.userAgent || "";
+const esIOS = /iphone|ipad|ipod/i.test(UA_) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const enOtraApp = /FBAN|FBAV|Instagram|Line\/|WhatsApp|TikTok|musical_ly|; wv\)/i.test(UA_);
+function marcarInstalada() { document.body.classList.toggle("standalone", esInstalada()); }
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; });
+addEventListener("appinstalled", () => { deferredInstall = null; marcarInstalada(); toast("📲 App instalada. Búscala en tu pantalla de inicio"); });
+async function instalar() {
+  if (esInstalada()) { toast("Ya estás usando la app instalada ✓"); return; }
+  if (deferredInstall) { const e = deferredInstall; deferredInstall = null; try { await e.prompt(); const r = await e.userChoice; if (r && r.outcome === "accepted") toast("📲 Instalando DL CITAS PRO…"); } catch (x) { ayudaInstalar(); } return; }
+  ayudaInstalar();
+}
+function ayudaInstalar() {
+  const pasos = enOtraApp
+    ? `<li>Estás dentro de otra app (WhatsApp, Instagram…). Toca los <b>⋮</b> o <b>···</b> y elige <b>Abrir en el navegador</b> (Chrome o Safari).</li><li>Ya en el navegador, toca otra vez <b>📲 Descargar app</b>.</li>`
+    : esIOS
+    ? `<li>Abre esta página en <b>Safari</b>.</li><li>Toca el botón <b>Compartir</b> ⬆️ (abajo en el centro).</li><li>Baja y toca <b>Agregar a inicio</b>.</li><li>Toca <b>Agregar</b>. El ícono de DL CITAS PRO queda en tu pantalla de inicio.</li>`
+    : `<li>Abre esta página en <b>Google Chrome</b>.</li><li>Toca los <b>⋮</b> (arriba a la derecha).</li><li>Toca <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li><li>Confirma con <b>Instalar</b>. La app queda con su ícono, como cualquier otra.</li>`;
+  openSheet(`<div style="text-align:center"><img src="icon-192.png" alt="" style="width:72px;height:72px;border-radius:18px"></div><h3 style="text-align:center">📲 Descargar DL CITAS PRO</h3>
+    <p class="hint" style="text-align:center">Queda como una app en tu celular: se abre en pantalla completa, funciona más rápido y se actualiza sola.</p>
+    <ol class="dlsteps">${pasos}</ol>
+    <button class="btn ghost wide" data-cp style="margin-top:10px">🔗 Copiar enlace de la app</button>
+    <button class="btn wide" style="margin-top:8px" data-x>Entendido</button>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    sh.querySelector("[data-cp]").onclick = async () => { const u = location.origin + location.pathname.replace(/[^/]*$/, ""); try { await navigator.clipboard.writeText(u); toast("🔗 Enlace copiado"); } catch (e) { toast(u); } };
+  });
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-install]"); if (b) { e.preventDefault(); instalar(); } });
+marcarInstalada();
+$("#fInstall").onclick = instalar;
+if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
+// ================= GUÍA (se activa sola la primera vez) =================
+const GUIAS = {
+  inicio: () => [
+    { big: "📅", t: "¡Bienvenido a DL CITAS PRO!", p: "Te muestro en un minuto cómo funciona. Empezamos creando tu agenda: no necesitas cuenta ni correo." },
+    { el: "#wTipos", t: "🏷️ Tu tipo de negocio", p: "Elige el tuyo: odontología, fisioterapia, estética, uñas, barbería, psicología… Te dejamos <b>servicios de ejemplo</b> con su duración y precio, que puedes cambiar." },
+    { el: "#wNegocio", t: "🏪 El nombre de tu negocio", p: "Por ejemplo <b>Consultorio Dental Sonrisa</b>. Sale en las confirmaciones y recordatorios que les llegan a tus pacientes por WhatsApp." },
+    { el: "#wEmpezar", t: "📅 Crea tu agenda", p: "Toca aquí para entrar. Después agendas tu primera cita en segundos." },
+    { el: "#wRecuperar", t: "☁️ ¿Cambiaste de celular?", p: "Si ya tenías el plan <b>PRO</b>, toca aquí y escribe tu código: traemos tu agenda y tus pacientes desde la nube." },
+    { el: "#guiaBtn", t: "🧭 La guía siempre a la mano", p: "Cuando quieras volver a ver esta guía, toca <b>🧭 Guía</b> aquí arriba.", fin: "¡Empezar!" }
+  ],
+  app: () => [
+    { big: "🎉", t: "¡Tu agenda está lista!", p: "Ahora te muestro los botones principales." },
+    { el: "#hero", before: () => go("inicio"), t: "📅 Tu día de un vistazo", p: "Cuántas citas tienes hoy, cuántas están confirmadas y quién sigue. Tócalo para abrir la agenda." },
+    { el: "#kpis", t: "📲 Recordar y facturar", p: "A la izquierda, las citas que te falta recordar. A la derecha, lo que has facturado este mes." },
+    { el: "#quick", t: "⚡ Botones rápidos", p: "<b>Nueva cita</b>, <b>nuevo " + T.per + "</b> y <b>enviar horarios libres</b>: un mensaje con tus espacios disponibles para mandar por WhatsApp o subir a tu estado." },
+    { el: "#week", before: () => { diaSel = hoy(); go("agenda"); }, t: "📅 Agenda", p: "Elige el día en la semana. Cada día muestra cuántas citas tiene." },
+    { el: "#cDia", t: "🕐 Espacios del día", p: "Tu horario en bloques. Toca un espacio <b>＋ Libre</b> para agendar ahí mismo. La app no te deja cruzar citas sin avisarte." },
+    { el: "#tabPacientes", before: () => go("pacientes"), t: `👥 Tus ${T.pers}`, p: "La ficha de cada uno: celular, alergias, historial de atención, cuánto ha pagado y si ha faltado." },
+    { el: "#fab", t: "➕ Agregar", p: "Con este botón agregas un " + T.per + " nuevo. En la agenda, el mismo botón agenda una cita." },
+    { el: "#tabRecordar", before: () => go("recordar"), t: "📲 Recordar", p: "El secreto para que no te dejen la silla vacía: recuerda las citas de mañana con un toque. Se abre WhatsApp con el mensaje listo y la dirección." },
+    { el: "#cCtl", t: "🔁 Controles", p: "Cuando atiendes una cita eliges cuándo debe volver. Una semana antes te aparece aquí para invitarlo, con tus horarios libres." },
+    { el: "#cServ", before: () => go("mas"), t: "🩺 Servicios y horario", p: "Ajusta tus servicios, precios y tu horario de atención. Con eso la app calcula los espacios libres." },
+    { el: "#cProf", t: "👩‍⚕️ Varios profesionales", p: "Si atienden varias personas, cada una tiene su propia agenda sin cruces." },
+    { el: "#planBar", t: "👑 Planes", p: `Con <b>Gratis</b> llevas hasta ${CFG.GRATIS.pacientes} ${T.pers}. Con <b>PRO</b> son ilimitados, con varios profesionales y copia en la nube, por un pago único de <b>${precioTxt()}</b>.`, fin: "Ver planes", finAct: () => { go("inicio"); abrirPlanes(); } }
+  ]
+};
+
+// ================= INICIO =================
+cargar();
+$("#year").textContent = new Date().getFullYear();
+render();
+pintarAdmBtn();
+addEventListener("visibilitychange", () => { if (document.hidden) { if (S.pro && S.nubeSucia) { clearTimeout(nubeTimer); subir(); } return; } if (S.setup && !$("#scrim").classList.contains("on") && !TOUR && !$("#adm").classList.contains("on")) { render(); resumenDelDia(); } });
+// La agenda se refresca sola cada minuto (la hora actual cambia qué espacios están libres)
+setInterval(() => { if (S.setup && !document.hidden && !$("#scrim").classList.contains("on") && !TOUR && !$("#adm").classList.contains("on") && !(document.activeElement && document.activeElement.id === "busca")) render(); }, 60000);
+(() => {
+  let adm = false; try { adm = new URLSearchParams(location.search).has("admin"); } catch (e) {}
+  if (adm) { try { history.replaceState(null, "", location.pathname); } catch (e) {} setTimeout(abrirAdmin, 300); return; }
+  setTimeout(() => {
+    if (TOUR || $("#scrim").classList.contains("on")) return;
+    if (!S.setup && !tourVisto("inicio")) startTour("inicio");
+    else if (S.setup && !tourVisto("app")) startTour("app");
+  }, 900);
+})();
+setTimeout(() => revisarPro(), 2500);
+setTimeout(() => { if (S.pro && S.nubeSucia) subir(); }, 4000);
+(() => { let v = ""; try { v = new URLSearchParams(location.search).get("ver") || ""; } catch (e) {} if ((v === "agenda" || v === "recordar") && S.setup) { tab = v; diaSel = hoy(); try { history.replaceState(null, "", location.pathname); } catch (e) {} render(); } })();
+if (S.ajustes.aviso) guardarResumenAviso();
+setTimeout(() => { if (!TOUR && !$("#scrim").classList.contains("on")) resumenDelDia(); }, 1500);
+
+// ================= ARIA: arranque guiado (primeros pasos y resumen de la agenda) =================
+window.DL_ARRANQUE = function () {
+  if (!S || !S.setup || TOUR) return null;
+  const cs = CI();
+  const pasos = [
+    { id: "horario", t: "Ajusta tu horario de atención", hecho: !!S.horario.t, irTexto: "Poner mi horario", ir: () => editarHorario(),
+      ayuda: "Elige los *días* que atiendes, la hora de *apertura y cierre* y si cierras al almuerzo. Con eso la app arma tu agenda y te muestra los *espacios libres*." },
+    { id: "servicios", t: "Revisa tus servicios y precios", hecho: S.servicios.some(s => s.t && s.t > (S.meta.t || 0) + 1000) || SV().length !== tipo().sv.length, irTexto: "Ver mis servicios", ir: () => misServicios(),
+      ayuda: "Te dejamos servicios de ejemplo. Cambia el *nombre*, la *duración*, el *precio* y *cada cuánto debe volver* el " + T.per + " (para que la app te recuerde su control)." },
+    { id: "paciente", t: "Agrega a tus " + T.pers, hecho: PA().length >= 3, irTexto: "Agregar " + T.per, ir: () => formPaciente(),
+      ayuda: "Nombre y *WhatsApp* de cada uno. Con el WhatsApp le llegan la confirmación y el recordatorio de su cita." + (PA().length && PA().length < 3 ? "\n\nVas con *" + PA().length + "* de 3." : "") },
+    { id: "cita", t: "Agenda una cita y envía la confirmación", hecho: cs.some(c => c.confMsg), irTexto: "Agendar una cita", ir: () => formCita(),
+      ayuda: "Elige el " + T.per + ", el servicio y una *hora libre*. Al guardar, toca *Enviar confirmación por WhatsApp*: le llega la fecha, la hora y la dirección." },
+    { id: "recordar", t: "Recuerda las citas de mañana", hecho: cs.some(c => c.rec), irTexto: "Ir a Recordar", ir: () => go("recordar"),
+      ayuda: "En *📲 Recordar* ves las citas de mañana. Tocas 📲 y sale el recordatorio listo. Es la forma más fácil de bajar las *inasistencias*." }
+  ];
+  let resumen = null;
+  if (cs.length) {
+    const hoyL = citasDia(hoy()).filter(ocupa), m = mesData(0), l = [];
+    l.push("📅 Hoy: *" + hoyL.length + "* cita(s)" + (hoyL.length ? " · " + hoyL.filter(c => c.est === "conf").length + " confirmada(s)" : ""));
+    const rm = porRecordarManana(); if (rm.length) l.push("📲 Mañana por recordar: *" + rm.length + "*");
+    if (m.aten) l.push("💵 Facturado este mes: *" + plata(m.ingresos) + "* (" + m.aten + " atendidas)");
+    if (m.tasa != null) l.push("❌ Inasistencia del mes: *" + m.tasa + "%*" + (m.perdida ? " (" + plata(m.perdida) + " sin facturar)" : ""));
+    const ctl = controlesPend(); if (ctl.length) l.push("🔁 *" + ctl.length + "* " + T.per + "(s) para su control");
+    const acciones = [];
+    if (rm.length) acciones.push({ t: "📲 Recordar citas", ir: () => go("recordar") });
+    acciones.push({ t: "📅 Nueva cita", ir: () => formCita() });
+    resumen = { texto: l.join("\n"), acciones };
+  }
+  return { titulo: "Llena tu agenda en 5 pasos", que: "agenda", pasos, resumen, avisoResumen: !S.ajustes.aviso };
+};
+revisarRegresoPago();
+visita("visitas"); if (/[?&](utm_source|fbclid)/i.test(location.search)) visita("anuncio"); visita("activos", true);
+</script>
+<!-- ARIA · asistente de soporte de DL COMPANY (atiende los botones de WhatsApp de la app) -->
+<script>window.DL_CHAT_APP='citas';</script>
+<script src="https://dl-company-technology.github.io/chat/dl-chat.js?v=3" async></script>
+</body>
+</html>

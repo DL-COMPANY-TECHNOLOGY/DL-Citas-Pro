@@ -1,0 +1,18 @@
+{
+  "name": "DL CITAS PRO · Tu agenda llena, sin inasistencias",
+  "short_name": "DL CITAS PRO",
+  "description": "Agenda de citas, pacientes y recordatorios por WhatsApp para consultorios y negocios. Una app de DL COMPANY -TECHNOLOGY-.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6fb",
+  "theme_color": "#1e40af",
+  "lang": "es-CO",
+  "categories": ["business", "medical", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
