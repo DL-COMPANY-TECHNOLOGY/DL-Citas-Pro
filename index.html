@@ -626,7 +626,7 @@ function filaCita(c, opt) {
     <div class="hr">${opt.fecha ? `<small>${fechaD(c.f)}</small>` : ""}${h12c(c.h)}</div>
     <div class="bd" style="border-left-color:${color}"><b>${esc(p ? p.n : "—")}</b>
       <small>${esc(s ? s.n : c.sn || "Cita")} · ${durTxt(c.dur || 30)}${variosProf() && pr ? " · " + esc(pr.n) : ""}</small>
-      <small>${stTag(c)}${c.rec && c.est === "pend" ? ` <span class="mini">📨 recordada</span>` : ""}${p && p.alerg ? ` <span class="st falto">⚠️ Alergias</span>` : ""}</small></div>
+      <small>${stTag(c)}${c.rec && c.est === "pend" ? ` <span class="mini">📨 recordada</span>` : ""}${p && p.alerg ? ` <span class="st falto">⚠️ Alerta</span>` : ""}</small></div>
     ${opt.btn || ""}</div>`;
 }
 function filaPaciente(p, extra) {
@@ -697,7 +697,7 @@ function vistaAgenda() {
       ${!abierto ? `<p class="hint" style="margin:0 0 6px">🔒 Según tu horario este día no atiendes. Igual puedes agendar si lo necesitas.</p>` : ""}
       ${filas.length ? filas.map(x => {
         if (x.c) { const c = x.c, p = paciente(c.p), s = servicio(c.s);
-          return `<div class="slot"><div class="hr">${h12c(c.h)}</div><div class="ccard ${c.est === "canc" || c.est === "falto" ? "x" : ""}" data-cita="${c.id}" style="border-left-color:${(s && s.color) || "var(--teal)"}"><b>${esc(p.n)}</b><small>${esc(s ? s.n : c.sn || "Cita")} · ${h12(c.h)} – ${h12(finCita(c))}</small><small>${stTag(c)}${p.alerg ? ` <span class="st falto">⚠️ Alergias</span>` : ""}</small></div></div>`; }
+          return `<div class="slot"><div class="hr">${h12c(c.h)}</div><div class="ccard ${c.est === "canc" || c.est === "falto" ? "x" : ""}" data-cita="${c.id}" style="border-left-color:${(s && s.color) || "var(--teal)"}"><b>${esc(p.n)}</b><small>${esc(s ? s.n : c.sn || "Cita")} · ${h12(c.h)} – ${h12(finCita(c))}</small><small>${stTag(c)}${p.alerg ? ` <span class="st falto">⚠️ Alerta</span>` : ""}</small></div></div>`; }
         if (x.cont) return `<div class="slot"><div class="hr">${h12c(x.m)}</div><div class="ccard cont" data-cita="${x.cont.id}"><small>↳ ${esc(paciente(x.cont.p).n)} (continúa)</small></div></div>`;
         if (x.alm) return `<div class="slot alm"><div class="hr">${h12c(x.m)}</div><div class="libre">🍽️ Almuerzo</div></div>`;
         if (pasado || x.m <= ya) return `<div class="slot alm"><div class="hr">${h12c(x.m)}</div><div class="libre">—</div></div>`;
