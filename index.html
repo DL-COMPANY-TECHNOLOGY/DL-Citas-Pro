@@ -1529,20 +1529,54 @@ $("#temaBtn").onclick = () => { S.ajustes.tema = document.body.classList.contain
 
 // ================= PLANES Y CÓDIGOS PRO =================
 const urlApp = () => location.origin + location.pathname;
+// ===== OFERTA DE 24 HORAS: paga 1 mes y te damos el año =====
+// Empieza la primera vez que el cliente llega a un límite del plan Gratis o abre los planes.
+// Durante 24 horas, pagando por Nequi o llave Bre-B: PRO por 12 meses al precio de 1 mes.
+// Después del año sigue a mitad de precio. La suscripción con tarjeta sigue siendo mensual.
+const OFERTA = { MS: 24 * 3600e3, KEY: "dl_oferta_citas", RENUEVA: 10000, RENUEVA_USD: 3 };
+const ofertaInicio = () => { try { return +localStorage.getItem(OFERTA.KEY) || 0; } catch (e) { return 0; } };
+function iniciarOferta() { if (esPro() || ofertaInicio()) return; try { localStorage.setItem(OFERTA.KEY, String(Date.now())); } catch (e) {} }
+const ofertaFin = () => ofertaInicio() ? ofertaInicio() + OFERTA.MS : 0;
+const enOferta = () => !esPro() && !proVencido() && ofertaFin() > Date.now();
+function restaOferta() { const ms = Math.max(0, ofertaFin() - Date.now()), h = Math.floor(ms / 3600e3), m = Math.floor(ms % 3600e3 / 6e4), x = Math.floor(ms % 6e4 / 1e3); return `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}`; }
+const horaFinOferta = () => new Date(ofertaFin()).toLocaleString("es-CO", { weekday: "long", hour: "numeric", minute: "2-digit" });
+const precioRenueva = () => S.pro && S.pro.anual ? (EN_CO ? `$${fmt(OFERTA.RENUEVA)} COP al mes` : `US$${OFERTA.RENUEVA_USD} al mes`) : precioTxt();
+let relojOferta = 0;
+function correrRelojOferta() {
+  clearInterval(relojOferta);
+  relojOferta = setInterval(() => {
+    const el = $("#ofReloj");
+    if (!el) { clearInterval(relojOferta); return; }
+    if (!enOferta()) { clearInterval(relojOferta); closeSheet(); setTimeout(abrirPlanes, 250); return; }
+    el.textContent = restaOferta();
+  }, 1000);
+}
+function ofertaHTML() {
+  if (!enOferta()) return "";
+  return `<div style="margin:0 0 12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;text-align:center;box-shadow:0 8px 24px rgba(239,68,68,.3)">
+    <div style="font-size:12px;font-weight:900;letter-spacing:1.5px">🎁 OFERTA SOLO POR HOY</div>
+    <div style="font-size:19px;font-weight:900;margin:4px 0">Paga 1 mes y te damos el AÑO completo</div>
+    <div style="font-size:13px;opacity:.95">PRO por 12 meses a $${fmt(CFG.PRECIO_PRO)} COP pagando por Nequi o llave Bre-B. Después sigues a mitad de precio: $${fmt(OFERTA.RENUEVA)} al mes.</div>
+    <div style="margin-top:8px;font-size:12px;font-weight:800">Se acaba en</div>
+    <div id="ofReloj" style="font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:1px">${restaOferta()}</div>
+  </div>`;
+}
 function pedirPro(msg) {
+  iniciarOferta();
   openSheet(`<h3>👑 Función PRO</h3><p class="hint">${msg}</p><div class="acts"><button class="btn ghost" data-n>Ahora no</button><button class="btn gold" data-y>👑 Ver planes</button></div>`,
     sh => { sh.querySelector("[data-n]").onclick = closeSheet; sh.querySelector("[data-y]").onclick = () => { closeSheet(); setTimeout(abrirPlanes, 150); }; });
 }
 function abrirPlanes() {
+  iniciarOferta();
   const pro = esPro(), venc = proVencido(), renovar = venc || (pro && !S.pro.dueno && !S.pro.auto && S.pro.vence);
-  openSheet(`<h3>👑 Planes de DL CITAS PRO</h3><p class="hint">Empieza gratis. Pásate a PRO con una <b>suscripción mensual</b> y cancela cuando quieras. Con una sola cita que no se pierda al mes, ya se pagó.</p>
+  openSheet(`<h3>👑 Planes de DL CITAS PRO</h3>${ofertaHTML()}<p class="hint">Empieza gratis. Pásate a PRO con una <b>suscripción mensual</b> y cancela cuando quieras. Con una sola cita que no se pierda al mes, ya se pagó.</p>
     <div class="plans">
       <div class="plan"><h5>Gratis</h5><div class="pr">$0<small>para siempre</small></div><ul><li>👥 Hasta ${CFG.GRATIS.pacientes} ${T.pers}</li><li>📅 Agenda y horarios libres</li><li>📲 Recordatorios por WhatsApp</li><li>🗒️ Historial de atención</li><li>👩‍⚕️ 1 profesional</li><li>📱 Solo en este celular</li></ul></div>
-      <div class="plan pro"><h5>PRO 👑</h5><div class="pr">${EN_CO ? `$${fmt(CFG.PRECIO_PRO)}<small>al mes · COP</small><small style="color:#b45309">🌎 Latinoamérica: US$${CFG.PRECIO_USD}</small>` : `US$${CFG.PRECIO_USD}<small>al mes · dólares</small><small style="color:#b45309">🇨🇴 Colombia: $${fmt(CFG.PRECIO_PRO)} COP</small>`}</div><ul><li>♾️ ${T.Pers} ilimitados</li><li>👩‍⚕️ Hasta ${CFG.MAX_PROF} profesionales</li><li>☁️ Copia en la nube</li><li>📊 Reportes de 6 meses</li><li>✨ Mensajes sin publicidad</li><li>📲 Hasta ${CFG.MAX_CEL} celulares</li></ul></div>
+      <div class="plan pro"><h5>PRO 👑</h5><div class="pr">${EN_CO ? `$${fmt(CFG.PRECIO_PRO)}<small>${enOferta() ? "🎁 por 1 año" : "al mes"} · COP</small><small style="color:#b45309">🌎 Latinoamérica: US$${CFG.PRECIO_USD}</small>` : `US$${CFG.PRECIO_USD}<small>al mes · dólares</small><small style="color:#b45309">🇨🇴 Colombia: $${fmt(CFG.PRECIO_PRO)} COP</small>`}</div><ul><li>♾️ ${T.Pers} ilimitados</li><li>👩‍⚕️ Hasta ${CFG.MAX_PROF} profesionales</li><li>☁️ Copia en la nube</li><li>📊 Reportes de 6 meses</li><li>✨ Mensajes sin publicidad</li><li>📲 Hasta ${CFG.MAX_CEL} celulares</li></ul></div>
     </div>
     ${pro && S.pro.dueno ? `<div class="okbox">👑 <b>Plan ilimitado de DL COMPANY</b> (dueño) activo en este celular.</div>` : venc ? `<div class="alerta">⚠️ Tu plan PRO <b>venció el ${fechaVence()}</b>. Tus datos siguen en este celular y en la nube: renueva y sigue con el mismo código <b>${esc(S.pro.codigo)}</b>.</div>`
       : pro ? `<div class="okbox">✅ PRO activo en este celular · Código <b>${esc(S.pro.codigo)}</b>${S.pro.auto ? `<br>💳 Suscripción con tarjeta: se renueva sola cada mes. Próximo cobro: <b>${fechaVence()}</b>. Para cancelarla, escríbenos por WhatsApp.` : S.pro.vence ? `<br>📅 Activo hasta el <b>${fechaVence()}</b>` : ""}</div>` : ""}
-    ${renovar ? `<button class="btn ${venc ? "gold" : "ghost"} wide" id="renBtn" style="margin-top:6px">🔄 Renovar mi PRO · ${precioTxt()}</button>
+    ${renovar ? `<button class="btn ${venc ? "gold" : "ghost"} wide" id="renBtn" style="margin-top:6px">🔄 Renovar mi PRO · ${precioRenueva()}</button>
       <p class="hint" style="margin:6px 0 0;font-size:12.5px">Nos escribes por WhatsApp, pagas por <b>Nequi</b> o <b>llave Bre-B</b> (o con tarjeta desde otro país) y te sumamos un mes más al <b>mismo código</b>. No tienes que escribir nada nuevo.</p>` : ""}
     ${pro ? "" : `
     <label class="fl" for="paisPago">🌎 ¿Desde qué país pagas?</label>
@@ -1555,7 +1589,8 @@ function abrirPlanes() {
       sh.querySelector("[data-x]").onclick = closeSheet;
       if (venc) ["#paisPago", "#pagoBox", "label[for=paisPago]"].forEach(k => { const e = sh.querySelector(k); if (e) e.remove(); });
       const rb = sh.querySelector("#renBtn");
-      if (rb) rb.onclick = () => { window.open(waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Quiero renovar mi plan PRO (${precioTxt()}). Mi código es ${S.pro.codigo}.`), "_blank", "noopener"); setTimeout(() => revisarPro(true), 60000); };
+      if (rb) rb.onclick = () => { window.open(waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Quiero renovar mi plan PRO (${precioRenueva()}). Mi código es ${S.pro.codigo}.`), "_blank", "noopener"); setTimeout(() => revisarPro(true), 60000); };
+      if (enOferta()) correrRelojOferta();
       const sel = sh.querySelector("#paisPago");
       if (sel) { sel.onchange = () => { try { localStorage.setItem("dlcit_pais", sel.value); } catch (e) {} pintarPago(sel.value); }; pintarPago(sel.value); }
       const b = sh.querySelector("#codBtn");
@@ -1565,11 +1600,11 @@ function abrirPlanes() {
 function pintarPago(pais) {
   const box = $("#pagoBox"); if (!box) return;
   if (pais === "Colombia") {
-    box.innerHTML = `<a class="btn wa wide" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en COLOMBIA y quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} COP al mes). ¿Cómo pago?`)}">🇨🇴 Quiero PRO · $${fmt(CFG.PRECIO_PRO)} COP al mes</a>
-      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>💳 ¿Cómo pagas desde Colombia?</b> Por <b>Nequi</b> o <b>llave Bre-B</b> (desde cualquier banco). Toca el botón, nos escribes por WhatsApp, te enviamos los datos de pago y apenas nos mandas el comprobante te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo en <b>Activar membresía</b> y listo. Cada mes renuevas y te sumamos otro mes al mismo código.</p>`;
+    box.innerHTML = `<a class="btn wa wide" target="_blank" rel="noopener" href="${waLink(enOferta() ? `Hola DL Company 👋 Vengo de la app ${APP}. Estoy en COLOMBIA y quiero la OFERTA de hoy: PRO por 1 año a $${fmt(CFG.PRECIO_PRO)} COP (válida hasta el ${horaFinOferta()}). ¿Cómo pago?` : `Hola DL Company 👋 Vengo de la app ${APP}. Estoy en COLOMBIA y quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} COP al mes). ¿Cómo pago?`)}">🇨🇴 ${enOferta() ? `🎁 Quiero el año de PRO · $${fmt(CFG.PRECIO_PRO)} COP` : `Quiero PRO · $${fmt(CFG.PRECIO_PRO)} COP al mes`}</a>
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>💳 ¿Cómo pagas desde Colombia?</b> Por <b>Nequi</b> o <b>llave Bre-B</b> (desde cualquier banco). Toca el botón, nos escribes por WhatsApp, te enviamos los datos de pago y apenas nos mandas el comprobante te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo en <b>Activar membresía</b> y listo. ${enOferta() ? "Con la oferta tu código trae <b>12 meses</b>; después renuevas por $" + fmt(OFERTA.RENUEVA) + " al mes." : "Cada mes renuevas y te sumamos otro mes al mismo código."}</p>`;
   } else {
     box.innerHTML = `<button class="btn wide" type="button" id="payDodo" style="background:linear-gradient(135deg,#60a5fa,#8b5cf6)">💳 Suscribirme con tarjeta · US$${CFG.PRECIO_USD}/mes${pais !== "Otro país" ? ` desde ${esc(pais)}` : ""}</button>
-      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} al mes</b> con tarjeta de crédito o débito y cancelas cuando quieras. Se cobra solo cada mes y no tienes que escribirnos. Al terminar, <b>vuelve a la app y PRO se activa solo</b> en este celular.</p>`;
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} al mes</b> con tarjeta de crédito o débito y cancelas cuando quieras. Se cobra solo cada mes y no tienes que escribirnos. Al terminar, <b>vuelve a la app y PRO se activa solo</b> en este celular.${enOferta() ? " <b>🎁 La oferta de 1 año aplica pagando por Nequi o llave Bre-B</b> (Colombia)." : ""}</p>`;
     $("#payDodo").onclick = () => {
       if (CFG.DODO_LINK) window.open(CFG.DODO_LINK + (CFG.DODO_LINK.includes("?") ? "&" : "?") + "metadata_app=DL_CITAS&metadata_ref=" + pagoRef(true).ref + "&metadata_pais=" + encodeURIComponent(pais) + "&redirect_url=" + encodeURIComponent(urlApp() + "?pago=ok"), "_blank", "noopener");
       else window.open(waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en ${pais.toUpperCase()} y quiero pagar con tarjeta el plan PRO (US$${CFG.PRECIO_USD} al mes).`), "_blank", "noopener");
@@ -1584,7 +1619,8 @@ async function canjearCodigo(codigo, callado) {
   try {
     const r = await rpc("citas_canjear", { p_codigo: codigo, p_dispositivo: S.device });
     if (r && r.ok) {
-      S.pro = { codigo, ts: Date.now(), check: Date.now(), vence: r.vence || null }; guardar(false); vibrar([30, 40, 30]);
+      const venceMs = r.vence ? new Date(r.vence).getTime() : 0;
+      S.pro = { codigo, ts: Date.now(), check: Date.now(), vence: r.vence || null, anual: !!venceMs && venceMs - Date.now() > 200 * 864e5 }; guardar(false); vibrar([30, 40, 30]);
       if (callado) return true;
       closeSheet(); render();
       const hayNube = await bajarNube(true);
@@ -1679,8 +1715,9 @@ $("#topLogo").addEventListener("click", tapsLogo);
 function pintarAdmBtn() { $("#admBtn").classList.toggle("hidden", !esAdminCel()); }
 $("#admBtn").onclick = () => abrirAdmin();
 // Mensaje de entrega del código (mismo formato en todas las apps de DL COMPANY)
-function msgCodigo(c) {
-  return `¡Listo! ✅ Recibí tu pago, muchas gracias 🙌\n\nTu plan 👑 *PRO* de *DL CITAS PRO* ya está listo 🎉 Este es tu código de activación:\n\n*${c}*\n\n👉 Abre la app (${urlApp()}), toca *👑 Ver planes* y escribe el código en *Activar membresía*. El plan PRO es una suscripción mensual: cada mes renuevas con nosotros y te sumamos otro mes a este mismo código.\n\nSi no ves el cambio, cierra y vuelve a abrir la app.\n\nGracias por confiar en nosotros 💚\n*DL COMPANY -TECHNOLOGY-*`;
+function msgCodigo(c, meses) {
+  meses = meses || 1;
+  return `¡Listo! ✅ Recibí tu pago, muchas gracias 🙌\n\nTu plan 👑 *PRO* de *DL CITAS PRO* ya está listo 🎉 Este es tu código de activación:\n\n*${c}*\n\n👉 Abre la app (${urlApp()}), toca *👑 Ver planes* y escribe el código en *Activar membresía*. ${meses >= 12 ? `Con la oferta tu plan PRO queda activo por *12 meses* desde que lo actives 🎁. Después sigues por solo *$${fmt(OFERTA.RENUEVA)} al mes* (mitad de precio) con este mismo código.` : `Tu plan PRO queda activo por *${meses} ${meses === 1 ? "mes" : "meses"}*. Cada vez que renuevas te sumamos más tiempo a este mismo código.`}\n\nSi no ves el cambio, cierra y vuelve a abrir la app.\n\nGracias por confiar en nosotros 💚\n*DL COMPANY -TECHNOLOGY-*`;
 }
 function msgRenovado(c, vence) {
   const f = new Date(vence).toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
@@ -1823,7 +1860,7 @@ function admCodigos() {
   const n = k => (ADM.codigos || []).filter(c => k === "todos" || est(c) === k).length;
   return `<div class="card"><h3>➕ Generar códigos</h3>
       <div class="row"><input class="in" id="gNota" maxlength="80" placeholder="Cliente y celular (ej: Ana 3001234567)"><input class="in" id="gCant" type="number" min="1" max="50" value="1" style="flex:0 0 70px;text-align:center" aria-label="Cantidad"></div>
-      <label class="fl">Meses pagados</label><div class="chips" id="gMeses">${[1, 2, 3, 6, 12].map(m => `<button class="chip ${(ADM.meses || 1) === m ? "on" : ""}" data-gm="${m}">${m} ${m === 1 ? "mes" : "meses"}</button>`).join("")}</div>
+      <label class="fl">Meses pagados</label><div class="chips" id="gMeses">${[1, 2, 3, 6, 12].map(m => `<button class="chip ${(ADM.meses || 1) === m ? "on" : ""}" data-gm="${m}">${m === 12 ? "🎁 Oferta: 1 año" : m + (m === 1 ? " mes" : " meses")}</button>`).join("")}</div>
       <button class="btn gold wide" id="gBtn" style="margin-top:8px">🎟️ Generar</button>
       <div id="gOut">${ADM.nuevos.length ? nuevosHTML() : ""}</div>
     </div>
@@ -1834,7 +1871,7 @@ function admCodigos() {
           <small>${esc(c.nota || "sin nota")}</small>
           <small>${est(c) === "anulado" ? `<span class="tag r">⛔ Anulado</span>` : est(c) === "activado" ? `<span class="tag g">✅ Al día hasta ${fCorta(c.vence)}</span>` : est(c) === "vencido" ? `<span class="tag r">⚠️ Venció ${fCorta(c.vence)}</span>` : `<span class="tag o">⏳ Sin activar · ${c.meses || 1} ${c.meses > 1 ? "meses" : "mes"}</span>`}<span class="tag k">📲 ${c.usos}/${c.max_dispositivos}</span>${c.nube ? `<span class="tag b">☁️ ${esc(c.negocio || "Nube")} · ${c.clientes} pacientes · ${hace(c.actualizado)}</span>` : ""}<span style="font-size:11px">Creado ${fCorta(c.creado)}</span></small>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
-            <a class="btn wa sm" target="_blank" rel="noopener" href="${waA(telDe(c.nota), c.vence ? msgRenovado(c.codigo, c.vence) : msgCodigo(c.codigo))}">📤 Enviar</a>
+            <a class="btn wa sm" target="_blank" rel="noopener" href="${waA(telDe(c.nota), c.vence ? msgRenovado(c.codigo, c.vence) : msgCodigo(c.codigo, c.meses))}">📤 Enviar</a>
             <button class="btn gold sm" data-ren="${esc(c.codigo)}" title="Sumar un mes">➕ 1 mes</button>
             <button class="btn ghost sm" data-cp="${esc(c.codigo)}">📋</button>
             <button class="btn ghost sm" data-nt="${esc(c.codigo)}" title="Editar nota">✏️</button>
@@ -1843,7 +1880,7 @@ function admCodigos() {
           </div></div></div>`).join("") : `<div class="empty"><div class="big">🎟️</div><p>${ADM.codigos.length ? "No hay códigos con ese filtro." : "Aún no has generado códigos."}</p></div>`}</div>`;
 }
 function nuevosHTML() {
-  return `<div class="okbox" style="margin-top:10px"><b>✅ Códigos nuevos</b> (ya copiados)</div>${ADM.nuevos.map(x => `<div class="li"><div class="tx" style="cursor:default"><b style="letter-spacing:1px;font-size:17px">${x.c}</b><small>${esc(x.nota || "")}</small></div><a class="btn wa sm" target="_blank" rel="noopener" href="${waA(telDe(x.nota), msgCodigo(x.c))}">📤 Enviar</a></div>`).join("")}`;
+  return `<div class="okbox" style="margin-top:10px"><b>✅ Códigos nuevos</b> (ya copiados)</div>${ADM.nuevos.map(x => `<div class="li"><div class="tx" style="cursor:default"><b style="letter-spacing:1px;font-size:17px">${x.c}</b><small>${esc(x.nota || "")}</small></div><a class="btn wa sm" target="_blank" rel="noopener" href="${waA(telDe(x.nota), msgCodigo(x.c, x.meses))}">📤 Enviar</a></div>`).join("")}`;
 }
 function montarAdmin() {
   const b = $("#admBody"), q = s => b.querySelector(s);
@@ -1858,7 +1895,7 @@ function montarAdmin() {
       ADM.resumen = null; vibrar(30); await pintarAdmin();
       const tel = telDe(c.nota);
       openSheet(`<div style="text-align:center;font-size:48px">🔄</div><h3 style="text-align:center">¡Renovado!</h3><p class="hint" style="text-align:center">${r.vence ? `Activo hasta el <b>${fCorta(r.vence)}</b>.` : `El código ahora trae <b>${r.meses} meses</b>.`} La app del cliente se actualiza sola.</p>
-        <a class="btn wa wide" target="_blank" rel="noopener" href="${waA(tel, r.vence ? msgRenovado(c.codigo, r.vence) : msgCodigo(c.codigo))}">📤 Avisarle por WhatsApp</a><button class="btn ghost wide" style="margin-top:8px" data-x>Listo</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; });
+        <a class="btn wa wide" target="_blank" rel="noopener" href="${waA(tel, r.vence ? msgRenovado(c.codigo, r.vence) : msgCodigo(c.codigo, r.meses))}">📤 Avisarle por WhatsApp</a><button class="btn ghost wide" style="margin-top:8px" data-x>Listo</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; });
     } catch (e) { if (e.message !== "sesion") toast("⚠️ Sin conexión"); }
   });
   if (q("#gBtn")) q("#gBtn").onclick = async () => {
@@ -1867,7 +1904,7 @@ function montarAdmin() {
     try {
       const r = await admRpc("citas_generar", { p_cantidad: parseInt(q("#gCant").value) || 1, p_nota: nota, p_meses: ADM.meses || 1 });
       if (!r.ok) { toast(r.msg || "No se pudo"); g.disabled = false; g.textContent = "🎟️ Generar"; return; }
-      ADM.nuevos = r.codigos.map(c => ({ c, nota })); ADM.resumen = null;
+      ADM.nuevos = r.codigos.map(c => ({ c, nota, meses: r.meses || ADM.meses || 1 })); ADM.resumen = null;
       try { await navigator.clipboard.writeText(r.codigos.join("\n")); } catch (e) {}
       vibrar(30); await pintarAdmin(); toast("🎟️ Código listo para enviar");
     } catch (e) { if (e.message !== "sesion") { toast("⚠️ Sin conexión"); g.disabled = false; g.textContent = "🎟️ Generar"; } }
