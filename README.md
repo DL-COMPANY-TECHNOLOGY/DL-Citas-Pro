@@ -11,13 +11,14 @@ App de **DL COMPANY -TECHNOLOGY-** para consultorios y negocios que atienden con
 - **Recordar:** citas de mañana, hoy sin confirmar, controles por agendar (con horarios libres en el mensaje), reagendar a quienes faltaron o cancelaron, pagos pendientes y cumpleaños. Todos los mensajes se pueden editar antes de enviar.
 - **Reportes:** facturado, citas, atendidas, % de inasistencia y plata que se dejó de facturar, servicios más pedidos, por profesional, formas de pago, 6 meses (PRO) y pacientes más fieles.
 - **Más:** negocio (nombre, dirección, teléfono, tipo), horario de atención, servicios, profesionales, datos de pago, aviso diario de citas, copia en la nube (PRO), copia en archivo, exportar a Excel (CSV), soporte.
-- **Planes:** Gratis (hasta 30 pacientes, 1 profesional, mensajes con "Agendado con DL CITAS PRO") y PRO (pago único $20.000 COP / US$7: ilimitado, hasta 10 profesionales, nube, reportes de 6 meses, sin publicidad, hasta 3 celulares).
+- **Planes:** Gratis (hasta 30 pacientes, 1 profesional, mensajes con "Agendado con DL CITAS PRO") y PRO, **suscripción mensual** de $20.000 COP / US$7 al mes: ilimitado, hasta 10 profesionales, nube, reportes de 6 meses, sin publicidad, hasta 3 celulares.
+- **Suscripción con códigos:** cada código trae 1 mes (o los meses que se elijan al generarlo) contados desde que se activa. Para renovar, en el panel se toca **➕ 1 mes** en el código del cliente: se suma al mismo código y la app se actualiza sola. Al vencer hay 3 días de gracia; después la app vuelve a Gratis sin borrar datos y avisa para renovar.
 - **Guía** que se activa sola, con voz, y botón 🧭 Guía siempre visible en el encabezado. **ARIA** atiende los botones de WhatsApp (`DL_CHAT_APP='citas'`).
 - Funciona sin internet e instalable (PWA). Sin cuenta ni correo.
 
 ## Nube (Supabase, proyecto de DL COMANDA PRO)
 Tablas `citas_codigos`, `citas_fallos` y `citas_respaldos` (RLS activo, solo por funciones):
-- Códigos PRO: `citas_canjear`, `citas_verificar`, `citas_generar`, `citas_codigos_lista`, `citas_nota`, `citas_liberar`, `citas_desactivar`.
+- Códigos PRO (columnas `meses` y `vence`): `citas_canjear`, `citas_verificar`, `citas_estado`, `citas_generar(p_meses)`, `citas_renovar`, `citas_codigos_lista`, `citas_nota`, `citas_liberar`, `citas_desactivar`.
 - Copia en la nube: `citas_respaldo_guardar` y `citas_respaldo_leer`.
 - Panel: `citas_admin_resumen`, `citas_admin_pro`. Visitas: `anotar_visita` / `visitas_resumen` con `p_app = 'citas'`. Pago con tarjeta: `pago_tarjeta_registrar` acepta `citas`.
 
@@ -25,7 +26,7 @@ Tablas `citas_codigos`, `citas_fallos` y `citas_respaldos` (RLS activo, solo por
 `?admin` al final del enlace, 5 toques al logo, o **Más → 🛠️ Panel de administrador**. Ingreso con la cuenta súper administradora de DL COMPANY (la de DL COMANDA PRO); el correo se recuerda en el celular después del primer ingreso.
 
 ## Pago internacional
-Cuando exista el producto "DL CITAS PRO" en Dodo Payments, pega el enlace en `CFG.DODO_LINK` (index.html) y agrega `DL_CITAS: "citas"` en `META_APP` de la función `dl-finanzas-pagos`. Mientras esté vacío, el botón abre WhatsApp.
+Cuando exista la suscripción mensual "DL CITAS PRO" (US$7/mes) en Dodo Payments, pega el enlace en `CFG.DODO_LINK` (index.html) y conéctala en la función `dl-finanzas-pagos` para que cada renovación sume un mes al código. Mientras esté vacío, el botón abre WhatsApp.
 
 ## Publicar cambios
 Sube la versión de `CACHE` en `sw.js` cada vez que cambies la app.
