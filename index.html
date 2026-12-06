@@ -367,7 +367,7 @@ const CFG = {
   PRECIO_PRO: 20000,     // Colombia (pesos al mes)
   PRECIO_USD: 7,         // Resto de Latinoamérica (dólares al mes)
   // Enlace de suscripción mensual de Dodo Payments para "DL CITAS PRO". Si está vacío, el botón abre WhatsApp.
-  DODO_LINK: "",
+  DODO_LINK: "https://checkout.dodopayments.com/buy/pdt_0NtTAg7GPhzWOZi0Qbq9y?quantity=1",
   GRATIS: { pacientes: 30, profesionales: 1 },
   MAX_PROF: 10,
   MAX_CEL: 3
@@ -575,9 +575,9 @@ function render() {
   const nr = nRecordar();
   $("#bRec").textContent = nr; $("#bRec").classList.toggle("hidden", !nr);
   const pro = esPro(), dueno = !!(S.pro && S.pro.dueno);
-  const dv = diasPro(), venc = proVencido();
+  const dv = S.pro && S.pro.auto && !proVencido() ? null : diasPro(), venc = proVencido();
   $("#planBarT").textContent = dueno ? "👑 Plan ilimitado · DL COMPANY" : venc ? "⚠️ Tu plan PRO venció" : pro ? (dv != null && dv <= 5 ? `⏳ Tu PRO vence ${dv <= 0 ? "hoy" : dv === 1 ? "mañana" : "en " + dv + " días"}` : "👑 Plan PRO") : "Plan Gratis";
-  $("#planBarS").textContent = dueno ? "Cuenta del dueño: todo ilimitado, sin costo" : venc ? `Venció el ${fechaVence()}. Renueva y sigue con tu agenda en la nube` : pro ? (dv != null ? `Activo hasta el ${fechaVence()} · renueva cada mes` : `${T.Pers} ilimitados, varios profesionales y copia en la nube`) : `${PA().length} de ${CFG.GRATIS.pacientes} ${T.pers} · 1 profesional`;
+  $("#planBarS").textContent = dueno ? "Cuenta del dueño: todo ilimitado, sin costo" : venc ? `Venció el ${fechaVence()}. Renueva y sigue con tu agenda en la nube` : pro ? (S.pro.auto ? "💳 Se renueva solo cada mes con tu tarjeta" : dv != null ? `Activo hasta el ${fechaVence()} · renueva cada mes` : `${T.Pers} ilimitados, varios profesionales y copia en la nube`) : `${PA().length} de ${CFG.GRATIS.pacientes} ${T.pers} · 1 profesional`;
   $("#plansBtn").textContent = venc || (pro && dv != null && dv <= 5) ? "🔄 Renovar" : pro ? "Ver mi plan" : "👑 Ver planes";
   $("#planBar").classList.toggle("venc", venc || (pro && dv != null && dv <= 5));
   const v = { inicio: vistaInicio, agenda: vistaAgenda, pacientes: vistaPacientes, recordar: vistaRecordar, mas: vistaMas, reportes: vistaReportes }[tab] || vistaInicio;
@@ -1534,14 +1534,14 @@ function pedirPro(msg) {
     sh => { sh.querySelector("[data-n]").onclick = closeSheet; sh.querySelector("[data-y]").onclick = () => { closeSheet(); setTimeout(abrirPlanes, 150); }; });
 }
 function abrirPlanes() {
-  const pro = esPro(), venc = proVencido(), renovar = venc || (pro && !S.pro.dueno && S.pro.vence);
+  const pro = esPro(), venc = proVencido(), renovar = venc || (pro && !S.pro.dueno && !S.pro.auto && S.pro.vence);
   openSheet(`<h3>👑 Planes de DL CITAS PRO</h3><p class="hint">Empieza gratis. Pásate a PRO con una <b>suscripción mensual</b> y cancela cuando quieras. Con una sola cita que no se pierda al mes, ya se pagó.</p>
     <div class="plans">
       <div class="plan"><h5>Gratis</h5><div class="pr">$0<small>para siempre</small></div><ul><li>👥 Hasta ${CFG.GRATIS.pacientes} ${T.pers}</li><li>📅 Agenda y horarios libres</li><li>📲 Recordatorios por WhatsApp</li><li>🗒️ Historial de atención</li><li>👩‍⚕️ 1 profesional</li><li>📱 Solo en este celular</li></ul></div>
       <div class="plan pro"><h5>PRO 👑</h5><div class="pr">${EN_CO ? `$${fmt(CFG.PRECIO_PRO)}<small>al mes · COP</small><small style="color:#b45309">🌎 Latinoamérica: US$${CFG.PRECIO_USD}</small>` : `US$${CFG.PRECIO_USD}<small>al mes · dólares</small><small style="color:#b45309">🇨🇴 Colombia: $${fmt(CFG.PRECIO_PRO)} COP</small>`}</div><ul><li>♾️ ${T.Pers} ilimitados</li><li>👩‍⚕️ Hasta ${CFG.MAX_PROF} profesionales</li><li>☁️ Copia en la nube</li><li>📊 Reportes de 6 meses</li><li>✨ Mensajes sin publicidad</li><li>📲 Hasta ${CFG.MAX_CEL} celulares</li></ul></div>
     </div>
     ${pro && S.pro.dueno ? `<div class="okbox">👑 <b>Plan ilimitado de DL COMPANY</b> (dueño) activo en este celular.</div>` : venc ? `<div class="alerta">⚠️ Tu plan PRO <b>venció el ${fechaVence()}</b>. Tus datos siguen en este celular y en la nube: renueva y sigue con el mismo código <b>${esc(S.pro.codigo)}</b>.</div>`
-      : pro ? `<div class="okbox">✅ PRO activo en este celular · Código <b>${esc(S.pro.codigo)}</b>${S.pro.vence ? `<br>📅 Activo hasta el <b>${fechaVence()}</b>` : ""}</div>` : ""}
+      : pro ? `<div class="okbox">✅ PRO activo en este celular · Código <b>${esc(S.pro.codigo)}</b>${S.pro.auto ? `<br>💳 Suscripción con tarjeta: se renueva sola cada mes. Próximo cobro: <b>${fechaVence()}</b>. Para cancelarla, escríbenos por WhatsApp.` : S.pro.vence ? `<br>📅 Activo hasta el <b>${fechaVence()}</b>` : ""}</div>` : ""}
     ${renovar ? `<button class="btn ${venc ? "gold" : "ghost"} wide" id="renBtn" style="margin-top:6px">🔄 Renovar mi PRO · ${precioTxt()}</button>
       <p class="hint" style="margin:6px 0 0;font-size:12.5px">Nos escribes por WhatsApp, pagas por <b>Nequi</b> o <b>llave Bre-B</b> (o con tarjeta desde otro país) y te sumamos un mes más al <b>mismo código</b>. No tienes que escribir nada nuevo.</p>` : ""}
     ${pro ? "" : `
@@ -1569,7 +1569,7 @@ function pintarPago(pais) {
       <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>💳 ¿Cómo pagas desde Colombia?</b> Por <b>Nequi</b> o <b>llave Bre-B</b> (desde cualquier banco). Toca el botón, nos escribes por WhatsApp, te enviamos los datos de pago y apenas nos mandas el comprobante te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo en <b>Activar membresía</b> y listo. Cada mes renuevas y te sumamos otro mes al mismo código.</p>`;
   } else {
     box.innerHTML = `<button class="btn wide" type="button" id="payDodo" style="background:linear-gradient(135deg,#60a5fa,#8b5cf6)">💳 Suscribirme con tarjeta · US$${CFG.PRECIO_USD}/mes${pais !== "Otro país" ? ` desde ${esc(pais)}` : ""}</button>
-      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} al mes</b> con tarjeta de crédito o débito y cancelas cuando quieras. Al terminar, <b>vuelve a la app y PRO se activa solo</b> en este celular.</p>`;
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} al mes</b> con tarjeta de crédito o débito y cancelas cuando quieras. Se cobra solo cada mes y no tienes que escribirnos. Al terminar, <b>vuelve a la app y PRO se activa solo</b> en este celular.</p>`;
     $("#payDodo").onclick = () => {
       if (CFG.DODO_LINK) window.open(CFG.DODO_LINK + (CFG.DODO_LINK.includes("?") ? "&" : "?") + "metadata_app=DL_CITAS&metadata_ref=" + pagoRef(true).ref + "&metadata_pais=" + encodeURIComponent(pais) + "&redirect_url=" + encodeURIComponent(urlApp() + "?pago=ok"), "_blank", "noopener");
       else window.open(waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en ${pais.toUpperCase()} y quiero pagar con tarjeta el plan PRO (US$${CFG.PRECIO_USD} al mes).`), "_blank", "noopener");
@@ -1606,7 +1606,7 @@ async function revisarPro(ya) {
     const r = await rpc("citas_estado", { p_codigo: S.pro.codigo, p_dispositivo: S.device });
     if (r && r.ok) {
       const antes = esPro();
-      S.pro.check = Date.now(); S.pro.vence = r.vence || null; guardar(false);
+      S.pro.check = Date.now(); S.pro.vence = r.vence || null; S.pro.auto = !!r.auto; guardar(false);
       if (!antes && esPro()) { toast("👑 ¡PRO renovado! Activo hasta el " + fechaVence()); if (S.nubeSucia) subir(); }
       render();
     } else if (r && r.ok === false) { S.pro = null; guardar(false); render(); toast("Tu código PRO ya no está activo en este celular"); }
@@ -1639,7 +1639,7 @@ async function buscarPagoTarjeta(intentos) {
       if (j && j.ok && j.codigo) {
         closeSheet();
         const ok = await canjearCodigo(j.codigo);
-        if (ok) { borrarPagoRef(); setTimeout(() => toast("💳 Pago recibido · Tu código: " + j.codigo), 2800); }
+        if (ok) { borrarPagoRef(); S.pro.auto = true; guardar(false); render(); setTimeout(() => toast("💳 Suscripción activa · Tu código: " + j.codigo), 2800); }
         return ok;
       }
     }

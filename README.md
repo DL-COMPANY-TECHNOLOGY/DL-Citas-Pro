@@ -25,8 +25,11 @@ Tablas `citas_codigos`, `citas_fallos` y `citas_respaldos` (RLS activo, solo por
 ## Panel de administrador
 `?admin` al final del enlace, 5 toques al logo, o **Más → 🛠️ Panel de administrador**. Ingreso con la cuenta súper administradora de DL COMPANY (la de DL COMANDA PRO); el correo se recuerda en el celular después del primer ingreso.
 
-## Pago internacional
-Cuando exista la suscripción mensual "DL CITAS PRO" (US$7/mes) en Dodo Payments, pega el enlace en `CFG.DODO_LINK` (index.html) y conéctala en la función `dl-finanzas-pagos` para que cada renovación sume un mes al código. Mientras esté vacío, el botón abre WhatsApp.
+## Pago internacional (Dodo Payments)
+Suscripción mensual "DL CITAS PRO · Plan PRO mensual" (US$7/mes), producto `pdt_0NtTAg7GPhzWOZi0Qbq9y`, en `CFG.DODO_LINK`.
+- El botón abre el enlace con `metadata_app=DL_CITAS`, una referencia secreta del celular y el país.
+- La función `dl-finanzas-pagos` recibe `subscription.active` / `subscription.renewed` y llama a `citas_dodo_sub`: el primer cobro crea el código (con `sub` = id de la suscripción y `vence` = próxima fecha de cobro) y la app lo recoge sola con `pago_tarjeta_codigo`; cada renovación mueve `vence` del mismo código.
+- `citas_estado` devuelve `auto: true` para estos códigos: la app muestra "se renueva solo con tu tarjeta" y no pide renovar por WhatsApp.
 
 ## Publicar cambios
 Sube la versión de `CACHE` en `sw.js` cada vez que cambies la app.

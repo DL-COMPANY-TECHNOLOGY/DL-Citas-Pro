@@ -1,5 +1,5 @@
 // DL CITAS PRO: funciona sin internet. Sube la versión al publicar cambios.
-const CACHE = "dl-citas-v1.1.0";
+const CACHE = "dl-citas-v1.1.1";
 const DATOS = "dl-citas-datos"; // agenda de los próximos días que deja la app para el aviso diario
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "dl-company.png", "legal.html"];
 self.addEventListener("install", e => {
