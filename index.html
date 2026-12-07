@@ -1759,7 +1759,7 @@ async function tokenAdmin() {
 }
 async function admRpc(fn, args) {
   const t = await tokenAdmin();
-  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY, Authorization: "Bearer " + t }, body: JSON.stringify(Object.assign({ p_clave: null }, args || {})) });
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY, Authorization: "Bearer " + t }, body: JSON.stringify(/_admin_pro$/.test(fn) ? (args || {}) : Object.assign({ p_clave: null }, args || {})) });
   const tx = await r.text(); let j = null; try { j = JSON.parse(tx); } catch (e) {}
   if (!r.ok) throw new Error((j && (j.message || j.hint)) || ("Error " + r.status));
   if (j && j.ok === false && /Clave|Solo/.test(j.msg || "")) { borrarSes(); loginAdmin("Esta cuenta no es administradora de DL COMPANY."); throw new Error("sesion"); }
@@ -2134,6 +2134,8 @@ window.DL_ARRANQUE = function () {
 };
 revisarRegresoPago();
 visita("visitas"); if (/[?&](utm_source|fbclid)/i.test(location.search)) visita("anuncio"); visita("activos", true);
+// Plan ilimitado del dueño: si ya hay sesión de administrador, se activa solo al abrir la app
+setTimeout(() => { try { if (ADM.ses && !(S.pro && S.pro.dueno) && navigator.onLine) activarProDueno(); } catch (e) {} }, 1800);
 </script>
 <!-- ARIA · asistente de soporte de DL COMPANY (atiende los botones de WhatsApp de la app) -->
 <script>window.DL_CHAT_APP='citas';</script>
