@@ -1600,8 +1600,9 @@ function abrirPlanes() {
 function pintarPago(pais) {
   const box = $("#pagoBox"); if (!box) return;
   if (pais === "Colombia") {
-    box.innerHTML = `<a class="btn wa wide" target="_blank" rel="noopener" href="${waLink(enOferta() ? `Hola DL Company 👋 Vengo de la app ${APP}. Estoy en COLOMBIA y quiero la OFERTA de hoy: PRO por 1 año a $${fmt(CFG.PRECIO_PRO)} COP (válida hasta el ${horaFinOferta()}). ¿Cómo pago?` : `Hola DL Company 👋 Vengo de la app ${APP}. Estoy en COLOMBIA y quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} COP al mes). ¿Cómo pago?`)}">🇨🇴 ${enOferta() ? `🎁 Quiero el año de PRO · $${fmt(CFG.PRECIO_PRO)} COP` : `Quiero PRO · $${fmt(CFG.PRECIO_PRO)} COP al mes`}</a>
-      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>💳 ¿Cómo pagas desde Colombia?</b> Por <b>Nequi</b> o <b>llave Bre-B</b> (desde cualquier banco). Toca el botón, nos escribes por WhatsApp, te enviamos los datos de pago y apenas nos mandas el comprobante te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo en <b>Activar membresía</b> y listo. ${enOferta() ? "Con la oferta tu código trae <b>12 meses</b>; después renuevas por $" + fmt(OFERTA.RENUEVA) + " al mes." : "Cada mes renuevas y te sumamos otro mes al mismo código."}</p>`;
+    box.innerHTML = `<button class="btn wide" type="button" id="payWompi" style="background:linear-gradient(135deg,#ffc53d,#ffb703);color:#1a1200">🇨🇴 ${enOferta() ? `🎁 Quiero el año de PRO · $${fmt(CFG.PRECIO_PRO)} COP` : `Quiero PRO · $${fmt(CFG.PRECIO_PRO)} COP al mes`}</button>
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>💳 Pago con Wompi:</b> tarjeta, PSE, Nequi o Bancolombia a un toque. Se activa <b>solo</b> apenas se confirma el pago, sin escribirnos ni esperar un código. ${enOferta() ? "Con la oferta tu plan PRO queda activo por <b>12 meses</b>; después renuevas por $" + fmt(OFERTA.RENUEVA) + " al mes." : "Cada mes puedes volver a pagar aquí mismo para renovar."}</p>`;
+    $("#payWompi").onclick = () => pagarConWompiCitas();
   } else {
     box.innerHTML = `<button class="btn wide" type="button" id="payDodo" style="background:linear-gradient(135deg,#60a5fa,#8b5cf6)">💳 Suscribirme con tarjeta · US$${CFG.PRECIO_USD}/mes${pais !== "Otro país" ? ` desde ${esc(pais)}` : ""}</button>
       <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} al mes</b> con tarjeta de crédito o débito y cancelas cuando quieras. Se cobra solo cada mes y no tienes que escribirnos. Al terminar, <b>vuelve a la app y PRO se activa solo</b> en este celular.${enOferta() ? " <b>🎁 La oferta de 1 año aplica pagando por Nequi o llave Bre-B</b> (Colombia)." : ""}</p>`;
@@ -1661,6 +1662,30 @@ function pagoRef(nuevo) {
     try { localStorage.setItem(PAGO_REF_KEY, JSON.stringify(r)); } catch (e) {}
   }
   return r || { ref: "" };
+}
+// ===== Pago con Wompi (Colombia): activación automática =====
+// Reutiliza el mismo "ref" secreto que ya usa el pago con tarjeta (Dodo): la función de pagos
+// lo deja en pagos_tarjeta y buscarPagoTarjeta() lo recoge solo, sin código que escribir a mano.
+const WOMPI_FN = "https://bezuvyjchyyloatnwrad.supabase.co/functions/v1/wompi-pagos";
+async function pagarConWompiCitas() {
+  const meses = enOferta() ? 12 : 1;
+  const ref = pagoRef(true).ref;
+  const codigoActual = (S.pro && S.pro.codigo && !proVencido()) ? S.pro.codigo : "";
+  try {
+    const r = await fetch(`${WOMPI_FN}?app=citas&plan=pro&meses=${meses}&ref=${encodeURIComponent(ref)}&cuenta=${encodeURIComponent(codigoActual)}`);
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "No se pudo generar el pago");
+    const redirect = urlApp() + "?pago=ok";
+    const url = "https://checkout.wompi.co/p/?public-key=" + encodeURIComponent(j.public_key)
+      + "&currency=" + encodeURIComponent(j.currency)
+      + "&amount-in-cents=" + j.amount_in_cents
+      + "&reference=" + encodeURIComponent(j.reference)
+      + "&signature:integrity=" + encodeURIComponent(j.signature)
+      + "&redirect-url=" + encodeURIComponent(redirect);
+    window.open(url, "_blank", "noopener");
+  } catch (e) {
+    toast("⚠️ No se pudo iniciar el pago. Intenta de nuevo.");
+  }
 }
 let buscandoPago = false;
 async function buscarPagoTarjeta(intentos) {
